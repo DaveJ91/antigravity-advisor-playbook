@@ -617,6 +617,31 @@
     line-height: 1.45;
   }
 
+  /* Visual Diagrams */
+  .diagram-wrap {
+    background: #FFFFFF;
+    border: 1px solid var(--ice-border);
+    border-radius: 12px;
+    padding: 12px 10px 10px;
+    margin: 12px 0;
+    box-shadow: var(--shadow);
+  }
+
+  .diagram-caption {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--gold);
+    margin: 0 0 8px 4px;
+  }
+
+  .diagram-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
   /* Shortcuts Grid */
   .shortcuts-box {
     background: var(--navy);
@@ -785,6 +810,70 @@
     <div class="card gold">
       <h3>First: How Is This Different From Gemini Chat?</h3>
       <p>Regular AI chat (like Gemini.google.com or ChatGPT) is a <strong>clever Q&amp;A box</strong>—you paste text in, copy answers out, and start fresh every time. <strong>Google Antigravity</strong> is an <em>AI workspace on your PC</em> that reads whole folders of PDFs, checks Gmail and Drive, writes clean drafts beside your chat, runs morning tasks on a schedule, and dispatches specialist teams who double-check each other.</p>
+      <div class="diagram-wrap" style="border-color: var(--gold-border); margin-top: 10px;">
+        <div class="diagram-caption">Visual Difference: Chat Box vs. Agentic Workspace</div>
+        <svg viewBox="0 0 640 198" role="img" aria-label="Diagram comparing Regular AI Chat against Google Antigravity Workspace">
+          <defs>
+            <marker id="arr-grey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#8A99AA"/>
+            </marker>
+            <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B3958"/>
+            </marker>
+            <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#B68634"/>
+            </marker>
+          </defs>
+          <!-- Top Row: Regular Chat -->
+          <rect x="6" y="6" width="628" height="62" rx="10" fill="#F6F8FA" stroke="#DCE3EC"/>
+          <text x="20" y="24" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#687A8D" letter-spacing="0.6">REGULAR GEMINI / AI CHAT (MANUAL LOOP)</text>
+          <rect x="20" y="32" width="110" height="26" rx="6" fill="#FFFFFF" stroke="#C9D3DF"/>
+          <text x="75" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#465769">You Copy-Paste</text>
+          <line x1="134" y1="45" x2="176" y2="45" stroke="#8A99AA" stroke-width="1.8" marker-end="url(#arr-grey)"/>
+          <rect x="182" y="32" width="136" height="26" rx="6" fill="#FFFFFF" stroke="#C9D3DF"/>
+          <text x="250" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#465769">Single Chat Window</text>
+          <line x1="322" y1="45" x2="364" y2="45" stroke="#8A99AA" stroke-width="1.8" marker-end="url(#arr-grey)"/>
+          <rect x="370" y="32" width="130" height="26" rx="6" fill="#FFFFFF" stroke="#C9D3DF"/>
+          <text x="435" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#465769">One Text Reply</text>
+          <text x="514" y="49" font-family="-apple-system,sans-serif" font-size="11" fill="#7B8B9C">(Repeat manually)</text>
+
+          <!-- Bottom Row: Antigravity -->
+          <rect x="6" y="78" width="628" height="114" rx="10" fill="#EFF4FA" stroke="#C6D6E8"/>
+          <text x="20" y="96" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#0F2338" letter-spacing="0.6">GOOGLE ANTIGRAVITY (AGENTIC WORKSPACE ON YOUR PC &amp; PHONE)</text>
+
+          <!-- Inputs -->
+          <rect x="20" y="106" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#C6D6E8"/>
+          <text x="91" y="121" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1D2B3A">50+ PC PDFs &amp; Folders</text>
+          <rect x="20" y="133" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#C6D6E8"/>
+          <text x="91" y="148" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1D2B3A">Gmail, Calendar &amp; Drive</text>
+          <rect x="20" y="160" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#C6D6E8"/>
+          <text x="91" y="175" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1D2B3A">Voice (PC / Car / Walk)</text>
+
+          <!-- Arrows to Core -->
+          <line x1="166" y1="117" x2="222" y2="136" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+          <line x1="166" y1="144" x2="222" y2="144" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+          <line x1="166" y1="171" x2="222" y2="152" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+
+          <!-- Core Engine -->
+          <rect x="228" y="112" width="176" height="64" rx="10" fill="#0F2338" stroke="#B68634" stroke-width="2"/>
+          <text x="316" y="135" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Antigravity Agents</text>
+          <text x="316" y="152" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#E3C486">Reads • Plans • Cross-Checks</text>
+          <text x="316" y="166" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#C9D8E8">Runs while you’re away</text>
+
+          <!-- Arrows to Outputs -->
+          <line x1="408" y1="136" x2="458" y2="117" stroke="#B68634" stroke-width="1.8" marker-end="url(#arr-gold)"/>
+          <line x1="408" y1="144" x2="458" y2="144" stroke="#B68634" stroke-width="1.8" marker-end="url(#arr-gold)"/>
+          <line x1="408" y1="152" x2="458" y2="171" stroke="#B68634" stroke-width="1.8" marker-end="url(#arr-gold)"/>
+
+          <!-- Outputs -->
+          <rect x="464" y="106" width="156" height="22" rx="5" fill="#ECF7F2" stroke="#BFE2D4"/>
+          <text x="542" y="121" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1B6A50">Cited Timelines &amp; CSVs</text>
+          <rect x="464" y="133" width="156" height="22" rx="5" fill="#ECF7F2" stroke="#BFE2D4"/>
+          <text x="542" y="148" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1B6A50">7:30 AM Briefs &amp; Drafts</text>
+          <rect x="464" y="160" width="156" height="22" rx="5" fill="#ECF7F2" stroke="#BFE2D4"/>
+          <text x="542" y="175" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1B6A50">Interactive Visual Charts</text>
+        </svg>
+      </div>
       <div class="compare-grid">
         <div class="compare-row">
           <div class="compare-label">Files &amp; PDFs</div>
@@ -1029,6 +1118,69 @@
       <span class="tag">Breadth Across Parts + Verifier</span>
       <h3>3. Parallel Specialists &mdash; <span class="cmd">/swarm</span></h3>
       <p>Splits a big dossier across named specialists working simultaneously on a shared board—plus an independent <strong>Verifier</strong> who cross-checks every date, policy number, and euro figure against the source PDFs before handing it back.</p>
+
+      <!-- Visual Diagram: How /swarm Works -->
+      <div class="diagram-wrap" style="background: #FAFBFD;">
+        <div class="diagram-caption">How a /swarm Works (Why It’s Faster &amp; More Accurate)</div>
+        <svg viewBox="0 0 640 245" role="img" aria-label="Diagram showing how an Antigravity Swarm splits a job across parallel specialists and an independent Verifier">
+          <defs>
+            <marker id="sw-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B3958"/>
+            </marker>
+            <marker id="sw-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B6A50"/>
+            </marker>
+          </defs>
+
+          <!-- Step 1: You & Coordinator -->
+          <rect x="10" y="72" width="118" height="96" rx="10" fill="#0F2338"/>
+          <text x="69" y="96" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#E3C486" letter-spacing="0.6">COORDINATOR</text>
+          <text x="69" y="116" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#FFFFFF">Your Chat</text>
+          <text x="69" y="135" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#D2E0EE">Splits big folder</text>
+          <text x="69" y="150" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#D2E0EE">into clean tracks</text>
+
+          <!-- Fan-out Arrows -->
+          <path d="M 130 105 C 155 105, 155 44, 182 44" fill="none" stroke="#1B3958" stroke-width="1.8" marker-end="url(#sw-navy)"/>
+          <line x1="130" y1="120" x2="182" y2="120" stroke="#1B3958" stroke-width="1.8" marker-end="url(#sw-navy)"/>
+          <path d="M 130 135 C 155 135, 155 196, 182 196" fill="none" stroke="#1B3958" stroke-width="1.8" marker-end="url(#sw-navy)"/>
+
+          <!-- Shared Board Container -->
+          <rect x="176" y="8" width="218" height="229" rx="12" fill="#EFF4FA" stroke="#C5D7EA" stroke-dasharray="5 3"/>
+          <text x="285" y="25" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1B3958" letter-spacing="0.7">SHARED TEAM BOARD (@MENTIONS)</text>
+
+          <!-- Specialist 1 -->
+          <rect x="188" y="34" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#B68634" stroke-width="1.5"/>
+          <text x="200" y="53" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">@chronology</text>
+          <text x="200" y="69" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Dates, quotes &amp; exhibit index</text>
+
+          <!-- Specialist 2 -->
+          <rect x="188" y="96" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#B68634" stroke-width="1.5"/>
+          <text x="200" y="115" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">@valuations</text>
+          <text x="200" y="131" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Pensions, transfers &amp; € fees</text>
+
+          <!-- Specialist 3 -->
+          <rect x="188" y="158" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#B68634" stroke-width="1.5"/>
+          <text x="200" y="177" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">@obligations</text>
+          <text x="200" y="193" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Agencies, notices &amp; deadlines</text>
+
+          <text x="285" y="228" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">All 3 work in parallel with fresh memory</text>
+
+          <!-- Fan-in Arrows to Verifier -->
+          <path d="M 384 60 C 410 60, 410 105, 434 105" fill="none" stroke="#1B6A50" stroke-width="1.8" marker-end="url(#sw-sage)"/>
+          <line x1="384" y1="122" x2="434" y2="122" stroke="#1B6A50" stroke-width="1.8" marker-end="url(#sw-sage)"/>
+          <path d="M 384 184 C 410 184, 410 139, 434 139" fill="none" stroke="#1B6A50" stroke-width="1.8" marker-end="url(#sw-sage)"/>
+
+          <!-- Verifier -->
+          <rect x="440" y="64" width="190" height="116" rx="10" fill="#ECF7F2" stroke="#1B6A50" stroke-width="2"/>
+          <text x="535" y="88" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#1B6A50" letter-spacing="0.6">✓ INDEPENDENT VERIFIER</text>
+          <text x="535" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#0F2338">@verifier</text>
+          <text x="535" y="128" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">Audits every date, policy #</text>
+          <text x="535" y="143" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">&amp; € figure against source PDFs</text>
+          <rect x="462" y="153" width="146" height="19" rx="9" fill="#1B6A50"/>
+          <text x="535" y="166" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">DELIVERS VERIFIED PACK</text>
+        </svg>
+      </div>
+
       <div class="prompt-box">
         <div class="prompt-top">
           <span class="prompt-label">Copy-Paste Prompt</span>
@@ -1050,6 +1202,67 @@
         <h3>5. Major Initiatives &mdash; <span class="cmd">/teamwork</span></h3>
         <p>Built for heavy, multi-day jobs like a full client-book transition or deep compliance audit—breaking work into formal milestones with strict independent quality gates at each stage.</p>
       </div>
+    </div>
+
+    <!-- Visual Summary: 4 Patterns at a Glance -->
+    <div class="diagram-wrap" style="margin-top: 12px;">
+      <div class="diagram-caption">Visual Map: Choosing Between the 4 Power Modes</div>
+      <svg viewBox="0 0 640 162" role="img" aria-label="Visual comparison of /automation, /run-workflow, /boost, and /swarm">
+        <!-- Box 1: /automation -->
+        <rect x="4" y="6" width="150" height="150" rx="10" fill="#EFF4FA" stroke="#C6D6E8"/>
+        <text x="79" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#0F2338">/automation</text>
+        <circle cx="79" cy="68" r="22" fill="#FFFFFF" stroke="#B68634" stroke-width="2"/>
+        <line x1="79" y1="68" x2="79" y2="55" stroke="#0F2338" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="79" y1="68" x2="90" y2="68" stroke="#B68634" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="79" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#0F2338">On a Schedule</text>
+        <text x="79" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">7:30 AM inbox briefs</text>
+        <text x="79" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">&amp; Friday chasers</text>
+
+        <!-- Box 2: /run-workflow -->
+        <rect x="164" y="6" width="150" height="150" rx="10" fill="#EFF4FA" stroke="#C6D6E8"/>
+        <text x="239" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#0F2338">/run-workflow</text>
+        <rect x="184" y="50" width="24" height="30" rx="3" fill="#FFFFFF" stroke="#1B3958" stroke-width="1.5"/>
+        <rect x="190" y="55" width="24" height="30" rx="3" fill="#FFFFFF" stroke="#1B3958" stroke-width="1.5"/>
+        <rect x="196" y="60" width="24" height="30" rx="3" fill="#FFFFFF" stroke="#1B3958" stroke-width="1.5"/>
+        <line x1="226" y1="72" x2="254" y2="72" stroke="#B68634" stroke-width="2.2" marker-end="url(#arr-gold)"/>
+        <rect x="260" y="54" width="38" height="34" rx="4" fill="#ECF7F2" stroke="#1B6A50" stroke-width="1.5"/>
+        <line x1="266" y1="64" x2="292" y2="64" stroke="#1B6A50" stroke-width="1.5"/>
+        <line x1="266" y1="72" x2="292" y2="72" stroke="#1B6A50" stroke-width="1.5"/>
+        <line x1="266" y1="80" x2="292" y2="80" stroke="#1B6A50" stroke-width="1.5"/>
+        <text x="239" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#0F2338">Batch 50+ PDFs</text>
+        <text x="239" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">Same checklist across</text>
+        <text x="239" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">every file → 1 CSV</text>
+
+        <!-- Box 3: /boost -->
+        <rect x="324" y="6" width="150" height="150" rx="10" fill="#FAF5EA" stroke="#E5D2AB"/>
+        <text x="399" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#0F2338">/boost</text>
+        <rect x="352" y="48" width="94" height="20" rx="5" fill="#FFFFFF" stroke="#B68634"/>
+        <text x="399" y="62" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#0F2338">Draft &amp; Test</text>
+        <rect x="352" y="74" width="94" height="20" rx="5" fill="#0F2338"/>
+        <text x="399" y="88" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#E3C486">Challenge &amp; Fix</text>
+        <text x="399" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#0F2338">Depth on 1 Problem</text>
+        <text x="399" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">Stress-test affidavits</text>
+        <text x="399" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">&amp; tough court Q&amp;A</text>
+
+        <!-- Box 4: /swarm -->
+        <rect x="484" y="6" width="152" height="150" rx="10" fill="#ECF7F2" stroke="#BFE2D4"/>
+        <text x="560" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#0F2338">/swarm</text>
+        <circle cx="520" cy="68" r="11" fill="#0F2338"/>
+        <circle cx="558" cy="52" r="8" fill="#B68634"/>
+        <circle cx="558" cy="70" r="8" fill="#B68634"/>
+        <circle cx="558" cy="88" r="8" fill="#B68634"/>
+        <circle cx="600" cy="68" r="12" fill="#1B6A50"/>
+        <text x="600" y="72" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">✓</text>
+        <line x1="531" y1="64" x2="549" y2="54" stroke="#1B3958" stroke-width="1.5"/>
+        <line x1="531" y1="68" x2="549" y2="70" stroke="#1B3958" stroke-width="1.5"/>
+        <line x1="531" y1="72" x2="549" y2="86" stroke="#1B3958" stroke-width="1.5"/>
+        <line x1="566" y1="54" x2="588" y2="65" stroke="#1B6A50" stroke-width="1.5"/>
+        <line x1="566" y1="70" x2="588" y2="68" stroke="#1B6A50" stroke-width="1.5"/>
+        <line x1="566" y1="86" x2="588" y2="72" stroke="#1B6A50" stroke-width="1.5"/>
+        <text x="560" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#0F2338">Breadth + Audit</text>
+        <text x="560" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">Parallel specialists +</text>
+        <text x="560" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">independent verifier</text>
+      </svg>
     </div>
   </section>
 
