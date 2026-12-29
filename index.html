@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F2338">
 <title>Levelling Up for the Agentic Age — A Financial Advisor’s Google AI Guide</title>
-<meta name="description" content="A practical, jargon-free guide to Google Antigravity, NotebookLM podcasts, Nano Banana visuals, Irish legal &amp; solicitor prep, automations, and copy-paste prompts for financial advisors.">
+<meta name="description" content="A visual, zero-coding guide to Google’s AI toolkit for financial advisors: Gemini, NotebookLM audio podcasts, Google Antigravity, Nano Banana visuals, Irish legal &amp; solicitor prep, and copy-paste prompts.">
 <style>
   :root {
     --navy: #0F2338;
@@ -13,6 +13,7 @@
     --ink: #1D2B3A;
     --muted: #526477;
     --bg: #F5F7FA;
+    --ivory: #FAF7F0;
     --card: #FFFFFF;
     --gold: #B68634;
     --gold-soft: #FAF5EA;
@@ -23,8 +24,8 @@
     --sage-bg: #ECF7F2;
     --sage-border: #BFE2D4;
     --line: #E1E7EF;
-    --radius: 14px;
-    --shadow: 0 2px 10px rgba(15, 35, 56, 0.05);
+    --radius: 15px;
+    --shadow: 0 3px 14px rgba(15, 35, 56, 0.06);
   }
 
   * {
@@ -56,14 +57,14 @@
 
   /* Hero */
   .hero {
-    background: linear-gradient(150deg, #0B1B2C 0%, #173452 100%);
+    background: linear-gradient(155deg, #0B1B2C 0%, #173554 100%);
     color: #FFFFFF;
-    padding: 28px 18px 24px;
+    padding: 26px 16px 24px;
     border-bottom: 3px solid var(--gold);
   }
 
   .hero-inner {
-    max-width: 740px;
+    max-width: 760px;
     margin: 0 auto;
   }
 
@@ -78,8 +79,8 @@
 
   .hero h1 {
     font-family: "Iowan Old Style", Georgia, "Times New Roman", serif;
-    font-size: clamp(26px, 6.8vw, 36px);
-    line-height: 1.15;
+    font-size: clamp(27px, 7vw, 38px);
+    line-height: 1.13;
     margin: 0 0 10px;
     font-weight: 700;
     letter-spacing: -0.3px;
@@ -90,6 +91,31 @@
     color: #D5E2EF;
     font-size: 15px;
     line-height: 1.5;
+  }
+
+  .hero-art {
+    margin: 16px 0 18px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid rgba(227, 196, 134, 0.45);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    background: var(--ivory);
+  }
+
+  .hero-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-art-cap {
+    background: rgba(15, 35, 56, 0.92);
+    color: #E6D2A6;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 12px;
+    text-align: center;
+    letter-spacing: 0.2px;
   }
 
   .hero-actions {
@@ -114,34 +140,23 @@
     transition: transform 0.12s ease, opacity 0.15s ease;
   }
 
-  .btn:active {
-    transform: scale(0.98);
-  }
-
-  .btn-gold {
-    background: var(--gold);
-    color: #FFFFFF;
-  }
-
-  .btn-ghost {
-    background: rgba(255, 255, 255, 0.12);
-    color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-  }
+  .btn:active { transform: scale(0.98); }
+  .btn-gold { background: var(--gold); color: #FFFFFF; }
+  .btn-ghost { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.28); }
 
   /* Sticky Mobile Nav */
   .nav-wrap {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
 
   .nav-scroll {
-    max-width: 740px;
+    max-width: 760px;
     margin: 0 auto;
     display: flex;
     gap: 6px;
@@ -150,9 +165,7 @@
     scrollbar-width: none;
   }
 
-  .nav-scroll::-webkit-scrollbar {
-    display: none;
-  }
+  .nav-scroll::-webkit-scrollbar { display: none; }
 
   .nav-pill {
     flex: 0 0 auto;
@@ -163,7 +176,6 @@
     padding: 7px 13px;
     border-radius: 99px;
     background: var(--bg);
-    border: 1px solid transparent;
     transition: all 0.15s ease;
   }
 
@@ -175,13 +187,13 @@
 
   /* Container */
   main {
-    max-width: 740px;
+    max-width: 760px;
     margin: 0 auto;
-    padding: 18px 14px 48px;
+    padding: 20px 14px 52px;
   }
 
   section {
-    margin-bottom: 28px;
+    margin-bottom: 32px;
   }
 
   .section-kicker {
@@ -195,7 +207,7 @@
 
   .section-title {
     font-family: "Iowan Old Style", Georgia, serif;
-    font-size: 23px;
+    font-size: 24px;
     line-height: 1.2;
     color: var(--navy);
     margin: 0 0 8px;
@@ -203,8 +215,39 @@
 
   .section-intro {
     color: var(--muted);
-    font-size: 14.5px;
+    font-size: 14.8px;
     margin: 0 0 14px;
+  }
+
+  /* Editorial Illustration Figures */
+  .figure-card {
+    background: var(--ivory);
+    border: 1px solid var(--gold-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 12px 0 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .figure-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .figure-cap {
+    background: #FFFFFF;
+    border-top: 1px solid var(--line);
+    padding: 9px 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .figure-cap strong {
+    color: var(--navy);
   }
 
   /* Cards */
@@ -258,24 +301,16 @@
     margin: 12px 0 6px;
   }
 
-  .card h4:first-child {
-    margin-top: 0;
-  }
-
-  .card p {
-    margin: 0 0 10px;
-  }
-
-  .card p:last-child {
-    margin-bottom: 0;
-  }
+  .card h4:first-child { margin-top: 0; }
+  .card p { margin: 0 0 10px; }
+  .card p:last-child { margin-bottom: 0; }
 
   .badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
+    width: 25px;
+    height: 25px;
     border-radius: 50%;
     background: var(--navy);
     color: #FFFFFF;
@@ -286,9 +321,8 @@
     margin-top: 1px;
   }
 
-  .badge.gold {
-    background: var(--gold);
-  }
+  .badge.gold { background: var(--gold); }
+  .badge.sage { background: var(--sage); }
 
   .tag {
     display: inline-block;
@@ -303,6 +337,24 @@
     border-radius: 99px;
     margin-bottom: 7px;
   }
+
+  /* Icon Pill for Cards */
+  .icon-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--ice);
+    border: 1px solid var(--ice-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-bottom: 8px;
+  }
+
+  .icon-box.gold { background: var(--gold-soft); border-color: var(--gold-border); }
+  .icon-box.sage { background: var(--sage-bg); border-color: var(--sage-border); }
+  .icon-box.navy { background: var(--navy); border-color: var(--navy); }
 
   /* Inline code / keys */
   .cmd {
@@ -331,22 +383,9 @@
   }
 
   /* Lists */
-  ul.clean {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  ul.clean li {
-    position: relative;
-    padding-left: 18px;
-    margin-bottom: 8px;
-  }
-
-  ul.clean li:last-child {
-    margin-bottom: 0;
-  }
-
+  ul.clean { list-style: none; padding: 0; margin: 0; }
+  ul.clean li { position: relative; padding-left: 18px; margin-bottom: 8px; }
+  ul.clean li:last-child { margin-bottom: 0; }
   ul.clean li::before {
     content: "";
     position: absolute;
@@ -357,7 +396,6 @@
     border-radius: 50%;
     background: var(--gold);
   }
-
   ul.check li::before {
     content: "✓";
     top: 0;
@@ -370,40 +408,81 @@
     font-size: 14px;
   }
 
-  /* Compare Cards (Mobile-Friendly Stack) */
-  .compare-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-    margin-top: 10px;
-  }
-
-  .compare-row {
+  /* Visual Diagrams */
+  .diagram-wrap {
     background: #FFFFFF;
-    border: 1px solid var(--gold-border);
-    border-radius: 10px;
-    padding: 10px 12px;
+    border: 1px solid var(--ice-border);
+    border-radius: 13px;
+    padding: 13px 11px 11px;
+    margin: 12px 0;
+    box-shadow: var(--shadow);
   }
 
-  .compare-label {
-    font-size: 11px;
+  .diagram-caption {
+    font-size: 11.5px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.7px;
     color: var(--gold);
-    margin-bottom: 4px;
+    margin: 0 0 8px 4px;
   }
 
-  .compare-old {
-    font-size: 13.5px;
-    color: var(--muted);
-    margin-bottom: 4px;
+  .diagram-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
-  .compare-new {
-    font-size: 14px;
+  /* Tool Intro Cards */
+  .tool-card {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tool-card.featured {
+    border: 1.5px solid var(--navy);
+    background: linear-gradient(180deg, #F6F9FD 0%, #FFFFFF 36%);
+  }
+
+  .tool-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .tool-name {
+    font-family: "Iowan Old Style", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
     color: var(--navy);
-    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .tool-role {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--gold);
+  }
+
+  .tool-card p {
+    font-size: 14px;
+    margin: 0 0 8px;
+  }
+
+  .tool-best {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    font-size: 13px;
+    color: var(--muted);
   }
 
   /* Copyable Prompt Box */
@@ -448,15 +527,8 @@
     transition: all 0.15s ease;
   }
 
-  .copy-btn:active {
-    transform: scale(0.96);
-  }
-
-  .copy-btn.copied {
-    background: var(--sage);
-    color: #FFFFFF;
-    border-color: var(--sage);
-  }
+  .copy-btn:active { transform: scale(0.96); }
+  .copy-btn.copied { background: var(--sage); color: #FFFFFF; border-color: var(--sage); }
 
   .prompt-text {
     font-size: 14px;
@@ -508,7 +580,7 @@
     margin: 0 0 4px;
   }
 
-  /* Mini-cards Grid */
+  /* Grids & Mini-cards */
   .grid-responsive {
     display: grid;
     grid-template-columns: 1fr;
@@ -576,9 +648,7 @@
     transition: all 0.15s ease;
   }
 
-  .check-item:last-child {
-    margin-bottom: 0;
-  }
+  .check-item:last-child { margin-bottom: 0; }
 
   .check-box {
     width: 22px;
@@ -597,50 +667,10 @@
     transition: all 0.15s ease;
   }
 
-  .check-item.done {
-    background: var(--sage-bg);
-    border-color: var(--sage-border);
-  }
-
-  .check-item.done .check-box {
-    background: var(--sage);
-    border-color: var(--sage);
-  }
-
-  .check-item.done .check-body {
-    color: var(--muted);
-    text-decoration: line-through;
-  }
-
-  .check-body {
-    font-size: 14px;
-    line-height: 1.45;
-  }
-
-  /* Visual Diagrams */
-  .diagram-wrap {
-    background: #FFFFFF;
-    border: 1px solid var(--ice-border);
-    border-radius: 12px;
-    padding: 12px 10px 10px;
-    margin: 12px 0;
-    box-shadow: var(--shadow);
-  }
-
-  .diagram-caption {
-    font-size: 11.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.7px;
-    color: var(--gold);
-    margin: 0 0 8px 4px;
-  }
-
-  .diagram-wrap svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
+  .check-item.done { background: var(--sage-bg); border-color: var(--sage-border); }
+  .check-item.done .check-box { background: var(--sage); border-color: var(--sage); }
+  .check-item.done .check-body { color: var(--muted); text-decoration: line-through; }
+  .check-body { font-size: 14px; line-height: 1.45; }
 
   /* Shortcuts Grid */
   .shortcuts-box {
@@ -653,20 +683,10 @@
     gap: 12px;
   }
 
-  .sc-label {
-    font-size: 12px;
-    color: #C7D7E8;
-    margin-bottom: 2px;
-  }
+  .sc-label { font-size: 12px; color: #C7D7E8; margin-bottom: 2px; }
+  .sc-keys { font-family: "SF Mono", Menlo, monospace; font-size: 13px; font-weight: 700; color: #F4DA9F; }
 
-  .sc-keys {
-    font-family: "SF Mono", Menlo, monospace;
-    font-size: 13px;
-    font-weight: 700;
-    color: #F4DA9F;
-  }
-
-  /* Accordion details */
+  /* Accordions */
   details.accordion {
     background: var(--card);
     border: 1px solid var(--line);
@@ -690,74 +710,47 @@
     min-height: 52px;
   }
 
-  details.accordion summary::-webkit-details-marker {
-    display: none;
-  }
-
-  details.accordion summary::after {
-    content: "+";
-    font-size: 20px;
-    font-weight: 500;
-    color: var(--gold);
-    flex-shrink: 0;
-  }
-
-  details.accordion[open] summary::after {
-    content: "−";
-  }
-
-  .accordion-body {
-    padding: 0 16px 15px;
-    border-top: 1px solid var(--line);
-    padding-top: 12px;
-  }
+  details.accordion summary::-webkit-details-marker { display: none; }
+  details.accordion summary::after { content: "+"; font-size: 20px; font-weight: 500; color: var(--gold); flex-shrink: 0; }
+  details.accordion[open] summary::after { content: "−"; }
+  .accordion-body { padding: 12px 16px 15px; border-top: 1px solid var(--line); }
 
   /* Footer */
   footer {
-    max-width: 740px;
+    max-width: 760px;
     margin: 0 auto;
-    padding: 16px 16px 40px;
+    padding: 18px 16px 44px;
     text-align: center;
     font-size: 13px;
     color: var(--muted);
     border-top: 1px solid var(--line);
   }
 
-  footer a {
-    color: var(--navy);
-    font-weight: 600;
-  }
+  footer a { color: var(--navy); font-weight: 600; }
 
-  /* Tablet / Desktop enhancements */
   @media (min-width: 640px) {
-    .hero {
-      padding: 40px 24px 32px;
-    }
-    main {
-      padding: 26px 24px 60px;
-    }
-    .grid-responsive.cols-2 {
-      grid-template-columns: 1fr 1fr;
-    }
-    .grid-responsive.cols-3 {
-      grid-template-columns: 1fr 1fr 1fr;
-    }
-    .compare-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-    .shortcuts-box {
-      grid-template-columns: repeat(3, 1fr);
-    }
+    .hero { padding: 36px 24px 30px; }
+    main { padding: 26px 24px 60px; }
+    .grid-responsive.cols-2 { grid-template-columns: 1fr 1fr; }
+    .grid-responsive.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .shortcuts-box { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 </head>
 <body>
 
+<!-- ==================== HERO ==================== -->
 <header class="hero">
   <div class="hero-inner">
-    <div class="eyebrow">A Financial Advisor’s Guide &bull; Antigravity, NotebookLM &amp; Nano Banana</div>
+    <div class="eyebrow">A Financial Advisor’s Visual Guide &bull; Gemini, NotebookLM, Antigravity &amp; Nano Banana</div>
     <h1>Levelling Up for the Agentic Age</h1>
-    <p>When paperwork piles up, solicitor letters demand precision, regulations keep shifting, and admin steals your week, ordinary chat AI isn’t enough. Here is your complete, zero-coding Google AI toolkit—and how to start in 15 minutes.</p>
+    <p>When paperwork piles up, solicitor letters demand precision, Irish regulations shift, and admin steals your week, ordinary chat AI isn’t enough. Here is your visual, zero-coding guide to Google’s AI toolkit—and how to start in 15 minutes.</p>
+
+    <figure class="hero-art">
+      <img src="./images/hero-agentic-desk.jpg" alt="Editorial illustration showing a chaotic stack of paper folders transforming into an organised laptop, smartphone, charts, golden timeline, and green checkmark">
+      <figcaption class="hero-art-cap">From scattered folders and late-evening admin &rarr; calm, cited timelines, visuals &amp; quiet autopilot</figcaption>
+    </figure>
+
     <div class="hero-actions">
       <a class="btn btn-gold" href="#try-it">7 Things to Try First</a>
       <a class="btn btn-ghost" href="./Antigravity_Financial_Advisor_Playbook.pdf" download>Download 4-Page Print PDF</a>
@@ -767,10 +760,10 @@
 
 <nav class="nav-wrap" aria-label="Guide sections">
   <div class="nav-scroll">
-    <a class="nav-pill active" href="#start">Start &amp; Setup</a>
-    <a class="nav-pill" href="#toolkit">Full AI Toolkit</a>
+    <a class="nav-pill active" href="#intro">Meet the Tools</a>
+    <a class="nav-pill" href="#setup">5-Min Setup</a>
     <a class="nav-pill" href="#playbooks">Playbooks</a>
-    <a class="nav-pill" href="#automations">Automations</a>
+    <a class="nav-pill" href="#automations">Swarms &amp; Autopilot</a>
     <a class="nav-pill" href="#gems">Hidden Gems</a>
     <a class="nav-pill" href="#try-it">Try This Week</a>
   </div>
@@ -778,279 +771,272 @@
 
 <main>
 
-  <!-- ==================== SECTION 1: START & SETUP ==================== -->
-  <section id="start">
-    <div class="section-kicker">Part 1 &bull; Why Now &amp; Setup</div>
-    <h2 class="section-title">Why Starting Now Matters—And How to Get Running</h2>
-    <p class="section-intro">The gap isn’t between “tech people” and everyone else anymore—it’s between people doing tedious document work by hand and people letting agents clear the desk for them.</p>
+  <!-- ==================== PART 1: INTRO — MEET THE TOOLS & WHY NOW ==================== -->
+  <section id="intro">
+    <div class="section-kicker">Part 1 &bull; The Big Picture</div>
+    <h2 class="section-title">Meet Your Google AI Toolkit—And Why Starting Now Matters</h2>
+    <p class="section-intro">The gap is no longer between “tech people” and everyone else—it’s between doing tedious paperwork by hand and letting the right AI tool clear your desk.</p>
 
-    <!-- Why Now / The Pain It Solves -->
+    <!-- Why Start Now: 3 Pains Solved -->
     <div class="card navy-left">
-      <h3>The Real Pain This Solves (Why It’s Worth 15 Minutes Today)</h3>
-      <p>Every financial advisor knows the quiet drain of modern practice: long evenings cross-checking PDFs, hunting through old emails for one crucial date, chasing unresponsive providers, and trying to stay calm and sharp when high-stakes correspondence or complex transitions land on your desk.</p>
+      <h3>Three Everyday Pains This Solves Immediately</h3>
       <div class="grid-responsive cols-3" style="margin-top: 10px;">
         <div class="mini-card">
-          <div class="mini-time">Pain 1 &bull; Paperwork Overload</div>
-          <div class="mini-title">Hours Lost Reading &amp; Sorting</div>
-          <p>Manually digging through 50+ pension packs, statements, and letters invites missed dates and fatigue. Antigravity reads the entire folder at once and hands you a cited table in minutes.</p>
+          <div class="icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F2338" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          </div>
+          <div class="mini-time">Pain 1 &bull; Paperwork</div>
+          <div class="mini-title">Hours Lost in PDFs</div>
+          <p>Manually digging through 50+ pension packs, emails &amp; letters wastes evenings. AI reads the whole folder in minutes with citations.</p>
         </div>
         <div class="mini-card">
-          <div class="mini-time">Pain 2 &bull; Costly Prep &amp; Stress</div>
-          <div class="mini-title">Paying Twice for Disorganisation</div>
-          <p>Handing messy files to external solicitors or advisors burns expensive billable hours. Walking in with a clean, source-cited chronology cuts fees and puts you back in control.</p>
+          <div class="icon-box gold">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B68634" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div class="mini-time">Pain 2 &bull; High Stakes</div>
+          <div class="mini-title">Costly External Prep</div>
+          <p>Handing messy files to Irish solicitors or advisors burns expensive billable hours. Walk in with a source-cited chronology.</p>
         </div>
         <div class="mini-card">
+          <div class="icon-box sage">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B6A50" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
           <div class="mini-time">Pain 3 &bull; Mental Load</div>
-          <div class="mini-title">Constant Chasing &amp; Open Loops</div>
-          <p>Remembering every renewal, follow-up, call note, and marketing post drains headspace. Scheduled automations and voice capture clear the admin so you focus on judgment and clients.</p>
+          <div class="mini-title">Endless Chasing</div>
+          <p>Provider follow-ups, call notes, regs, and marketing drain headspace. Scheduled helpers and podcasts handle the grind.</p>
         </div>
       </div>
     </div>
 
-    <!-- Gemini Chat vs Antigravity -->
-    <div class="card gold">
-      <h3>First: How Is This Different From Gemini Chat?</h3>
-      <p>Regular AI chat (like Gemini.google.com or ChatGPT) is a <strong>clever Q&amp;A box</strong>—you paste text in, copy answers out, and start fresh every time. <strong>Google Antigravity</strong> is an <em>AI workspace on your PC</em> that reads whole folders of PDFs, checks Gmail and Drive, writes clean drafts beside your chat, runs morning tasks on a schedule, and dispatches specialist teams who double-check each other.</p>
-      <div class="diagram-wrap" style="border-color: var(--gold-border); margin-top: 10px;">
-        <div class="diagram-caption">Visual Difference: Chat Box vs. Agentic Workspace</div>
-        <svg viewBox="0 0 640 198" role="img" aria-label="Diagram comparing Regular AI Chat against Google Antigravity Workspace">
-          <defs>
-            <marker id="arr-grey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#8A99AA"/>
-            </marker>
-            <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B3958"/>
-            </marker>
-            <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#B68634"/>
-            </marker>
-          </defs>
-          <!-- Top Row: Regular Chat -->
-          <rect x="6" y="6" width="628" height="62" rx="10" fill="#F6F8FA" stroke="#DCE3EC"/>
-          <text x="20" y="24" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#687A8D" letter-spacing="0.6">REGULAR GEMINI / AI CHAT (MANUAL LOOP)</text>
-          <rect x="20" y="32" width="110" height="26" rx="6" fill="#FFFFFF" stroke="#C9D3DF"/>
-          <text x="75" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#465769">You Copy-Paste</text>
-          <line x1="134" y1="45" x2="176" y2="45" stroke="#8A99AA" stroke-width="1.8" marker-end="url(#arr-grey)"/>
-          <rect x="182" y="32" width="136" height="26" rx="6" fill="#FFFFFF" stroke="#C9D3DF"/>
-          <text x="250" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#465769">Single Chat Window</text>
-          <line x1="322" y1="45" x2="364" y2="45" stroke="#8A99AA" stroke-width="1.8" marker-end="url(#arr-grey)"/>
-          <rect x="370" y="32" width="130" height="26" rx="6" fill="#FFFFFF" stroke="#C9D3DF"/>
-          <text x="435" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#465769">One Text Reply</text>
-          <text x="514" y="49" font-family="-apple-system,sans-serif" font-size="11" fill="#7B8B9C">(Repeat manually)</text>
+    <!-- Editorial Illustration: 4 Tools Ecosystem -->
+    <figure class="figure-card">
+      <img src="./images/intro-tools-ecosystem.jpg" alt="Four editorial vignettes: Gemini chat sparkle, NotebookLM open book with headphones and soundwaves, Antigravity folder with assistant orbs and checkmark shield, and Nano Banana design frame with charts and brush">
+      <figcaption class="figure-cap"><strong>Four distinct tools, one seamless stack:</strong> Chat (Gemini) &rarr; Learn &amp; Listen (NotebookLM) &rarr; Do the Work (Antigravity) &rarr; Create Visuals (Nano Banana).</figcaption>
+    </figure>
 
-          <!-- Bottom Row: Antigravity -->
-          <rect x="6" y="78" width="628" height="114" rx="10" fill="#EFF4FA" stroke="#C6D6E8"/>
-          <text x="20" y="96" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#0F2338" letter-spacing="0.6">GOOGLE ANTIGRAVITY (AGENTIC WORKSPACE ON YOUR PC &amp; PHONE)</text>
-
-          <!-- Inputs -->
-          <rect x="20" y="106" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#C6D6E8"/>
-          <text x="91" y="121" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1D2B3A">50+ PC PDFs &amp; Folders</text>
-          <rect x="20" y="133" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#C6D6E8"/>
-          <text x="91" y="148" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1D2B3A">Gmail, Calendar &amp; Drive</text>
-          <rect x="20" y="160" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#C6D6E8"/>
-          <text x="91" y="175" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1D2B3A">Voice (PC / Car / Walk)</text>
-
-          <!-- Arrows to Core -->
-          <line x1="166" y1="117" x2="222" y2="136" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
-          <line x1="166" y1="144" x2="222" y2="144" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
-          <line x1="166" y1="171" x2="222" y2="152" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
-
-          <!-- Core Engine -->
-          <rect x="228" y="112" width="176" height="64" rx="10" fill="#0F2338" stroke="#B68634" stroke-width="2"/>
-          <text x="316" y="135" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Antigravity Agents</text>
-          <text x="316" y="152" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#E3C486">Reads • Plans • Cross-Checks</text>
-          <text x="316" y="166" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#C9D8E8">Runs while you’re away</text>
-
-          <!-- Arrows to Outputs -->
-          <line x1="408" y1="136" x2="458" y2="117" stroke="#B68634" stroke-width="1.8" marker-end="url(#arr-gold)"/>
-          <line x1="408" y1="144" x2="458" y2="144" stroke="#B68634" stroke-width="1.8" marker-end="url(#arr-gold)"/>
-          <line x1="408" y1="152" x2="458" y2="171" stroke="#B68634" stroke-width="1.8" marker-end="url(#arr-gold)"/>
-
-          <!-- Outputs -->
-          <rect x="464" y="106" width="156" height="22" rx="5" fill="#ECF7F2" stroke="#BFE2D4"/>
-          <text x="542" y="121" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1B6A50">Cited Timelines &amp; CSVs</text>
-          <rect x="464" y="133" width="156" height="22" rx="5" fill="#ECF7F2" stroke="#BFE2D4"/>
-          <text x="542" y="148" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1B6A50">7:30 AM Briefs &amp; Drafts</text>
-          <rect x="464" y="160" width="156" height="22" rx="5" fill="#ECF7F2" stroke="#BFE2D4"/>
-          <text x="542" y="175" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1B6A50">Interactive Visual Charts</text>
-        </svg>
+    <!-- The 4 Tools Explained Simply -->
+    <div class="grid-responsive cols-2" style="margin-bottom: 12px;">
+      <!-- Tool 1: Gemini -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <div class="icon-box" style="margin:0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B3958" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div>
+            <div class="tool-role">Quick Q&amp;A &amp; Workspace</div>
+            <div class="tool-name">1. Gemini Chat &amp; Meet</div>
+          </div>
+        </div>
+        <p>Your fast browser assistant (<a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a>) for one-off questions and quick brainstorming—plus built-in helpers inside Gmail, Sheets, and <strong>Google Meet</strong> (“Take notes for me” auto-transcribes video calls into Google Docs).</p>
+        <div class="tool-best"><strong>Reach for it when:</strong> You want a 30-second answer or automatic notes on a client video call.</div>
       </div>
-      <div class="compare-grid">
-        <div class="compare-row">
-          <div class="compare-label">Files &amp; PDFs</div>
-          <div class="compare-old"><strong>Gemini Chat:</strong> Upload a few files manually per prompt.</div>
-          <div class="compare-new"><strong>Antigravity:</strong> Point at a whole PC folder of 50+ pension packs, emails &amp; spreadsheets.</div>
+
+      <!-- Tool 2: NotebookLM -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <div class="icon-box sage" style="margin:0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B6A50" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </div>
+          <div>
+            <div class="tool-role">Upskill &amp; Audio Podcasts</div>
+            <div class="tool-name">2. NotebookLM</div>
+          </div>
         </div>
-        <div class="compare-row">
-          <div class="compare-label">Drafts &amp; Edits</div>
-          <div class="compare-old"><strong>Gemini Chat:</strong> Scrolling replies you copy-paste into Word.</div>
-          <div class="compare-new"><strong>Antigravity:</strong> Side-panel <strong>Artifacts</strong> &amp; CSVs you highlight and comment on inline.</div>
+        <p>A free private research studio (<a href="https://notebooklm.google.com" target="_blank" rel="noopener">notebooklm.google.com</a>) that answers <em>strictly from PDFs you upload</em>—zero outside guessing. Its superpower: turning 100-page Central Bank, Revenue, or legal PDFs into a <strong>2-host podcast</strong> for your drive, walk, or garden.</p>
+        <div class="tool-best"><strong>Reach for it when:</strong> Learning new Irish regs/CPD or digesting massive booklets hands-free.</div>
+      </div>
+
+      <!-- Tool 3: Antigravity -->
+      <div class="tool-card featured">
+        <div class="tool-head">
+          <div class="icon-box navy" style="margin:0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3C486" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <div>
+            <div class="tool-role">Your Daily Command Centre</div>
+            <div class="tool-name">3. Google Antigravity</div>
+          </div>
         </div>
-        <div class="compare-row">
-          <div class="compare-label">Routine Admin</div>
-          <div class="compare-old"><strong>Gemini Chat:</strong> Only works while you sit there typing.</div>
-          <div class="compare-new"><strong>Antigravity:</strong> <strong>Scheduled Automations</strong> run daily/weekly briefings while you sleep.</div>
+        <p>An <strong>agentic workspace on your PC &amp; phone</strong> that actually executes multi-step work: reads entire folders of 50+ PDFs, triages Gmail, books Calendar calls, runs scheduled 7:30 AM briefs, and dispatches parallel specialist teams (<span class="cmd">/swarm</span>) with an independent verifier.</p>
+        <div class="tool-best"><strong>Reach for it when:</strong> You want real work completed across files, inbox, and folders automatically.</div>
+      </div>
+
+      <!-- Tool 4: Nano Banana -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <div class="icon-box gold" style="margin:0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B68634" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div>
+            <div class="tool-role">Studio Visuals (Built-In)</div>
+            <div class="tool-name">4. Nano Banana</div>
+          </div>
         </div>
-        <div class="compare-row">
-          <div class="compare-label">Big Jobs</div>
-          <div class="compare-old"><strong>Gemini Chat:</strong> One chat loses focus across big dossiers.</div>
-          <div class="compare-new"><strong>Antigravity:</strong> <strong>Parallel Teams</strong> split work across specialists + an independent verifier.</div>
-        </div>
+        <p>Google’s crisp image and visual studio—built directly into Antigravity and Gemini. Generates legible LinkedIn graphics, seminar slides, pension illustrations, and photo edits in seconds (it created every illustration on this page!).</p>
+        <div class="tool-best"><strong>Reach for it when:</strong> You need sharp client visuals or marketing graphics with zero designer.</div>
       </div>
     </div>
 
-    <!-- Step 1: Windows PC -->
+    <!-- Honest Google Tasks Note -->
+    <div class="card ice" style="padding: 13px 15px;">
+      <p style="font-size: 13.8px; margin: 0;"><strong>Quick note on Google Tasks:</strong> There is <strong>no official Google Tasks plugin in Antigravity right now</strong> (so it can’t tick off Google Tasks directly yet). <strong>Best setup today:</strong> pair Antigravity’s <span class="cmd">/schedule</span> reminders and <span class="cmd">/automation</span> morning briefs with <strong>Google Calendar</strong> time-blocks and one shared <em>Open_Actions</em> Google Doc/Sheet.</p>
+    </div>
+
+    <!-- Visual Difference SVG: Chat Box vs Antigravity -->
+    <div class="diagram-wrap">
+      <div class="diagram-caption">Visual Difference: Regular Chat Box vs. Agentic Workspace</div>
+      <svg viewBox="0 0 640 198" role="img" aria-label="Diagram comparing Regular AI Chat against Google Antigravity Workspace">
+        <defs>
+          <marker id="arr-grey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#8A99AA"/>
+          </marker>
+          <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B3958"/>
+          </marker>
+          <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#B68634"/>
+          </marker>
+        </defs>
+        <rect x="6" y="6" width="628" height="62" rx="10" fill="#F6F8FA" stroke="#DCE3EC"/>
+        <text x="20" y="24" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#687A8D" letter-spacing="0.6">REGULAR GEMINI / AI CHAT (MANUAL LOOP)</text>
+        <rect x="20" y="32" width="110" height="26" rx="6" fill="#FFFFFF" stroke="#C9D3DF"/>
+        <text x="75" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#465769">You Copy-Paste</text>
+        <line x1="134" y1="45" x2="176" y2="45" stroke="#8A99AA" stroke-width="1.8" marker-end="url(#arr-grey)"/>
+        <rect x="182" y="32" width="136" height="26" rx="6" fill="#FFFFFF" stroke="#C9D3DF"/>
+        <text x="250" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#465769">Single Chat Window</text>
+        <line x1="322" y1="45" x2="364" y2="45" stroke="#8A99AA" stroke-width="1.8" marker-end="url(#arr-grey)"/>
+        <rect x="370" y="32" width="130" height="26" rx="6" fill="#FFFFFF" stroke="#C9D3DF"/>
+        <text x="435" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#465769">One Text Reply</text>
+        <text x="514" y="49" font-family="-apple-system,sans-serif" font-size="11" fill="#7B8B9C">(Repeat manually)</text>
+
+        <rect x="6" y="78" width="628" height="114" rx="10" fill="#EFF4FA" stroke="#C6D6E8"/>
+        <text x="20" y="96" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#0F2338" letter-spacing="0.6">GOOGLE ANTIGRAVITY (AGENTIC WORKSPACE ON YOUR PC &amp; PHONE)</text>
+
+        <rect x="20" y="106" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#C6D6E8"/>
+        <text x="91" y="121" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1D2B3A">50+ PC PDFs &amp; Folders</text>
+        <rect x="20" y="133" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#C6D6E8"/>
+        <text x="91" y="148" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1D2B3A">Gmail, Calendar &amp; Drive</text>
+        <rect x="20" y="160" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#C6D6E8"/>
+        <text x="91" y="175" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1D2B3A">Voice (PC / Car / Walk)</text>
+
+        <line x1="166" y1="117" x2="222" y2="136" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+        <line x1="166" y1="144" x2="222" y2="144" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+        <line x1="166" y1="171" x2="222" y2="152" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+
+        <rect x="228" y="112" width="176" height="64" rx="10" fill="#0F2338" stroke="#B68634" stroke-width="2"/>
+        <text x="316" y="135" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Antigravity Agents</text>
+        <text x="316" y="152" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#E3C486">Reads • Plans • Cross-Checks</text>
+        <text x="316" y="166" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#C9D8E8">Runs while you’re away</text>
+
+        <line x1="408" y1="136" x2="458" y2="117" stroke="#B68634" stroke-width="1.8" marker-end="url(#arr-gold)"/>
+        <line x1="408" y1="144" x2="458" y2="144" stroke="#B68634" stroke-width="1.8" marker-end="url(#arr-gold)"/>
+        <line x1="408" y1="152" x2="458" y2="171" stroke="#B68634" stroke-width="1.8" marker-end="url(#arr-gold)"/>
+
+        <rect x="464" y="106" width="156" height="22" rx="5" fill="#ECF7F2" stroke="#BFE2D4"/>
+        <text x="542" y="121" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1B6A50">Cited Timelines &amp; CSVs</text>
+        <rect x="464" y="133" width="156" height="22" rx="5" fill="#ECF7F2" stroke="#BFE2D4"/>
+        <text x="542" y="148" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1B6A50">7:30 AM Briefs &amp; Drafts</text>
+        <rect x="464" y="160" width="156" height="22" rx="5" fill="#ECF7F2" stroke="#BFE2D4"/>
+        <text x="542" y="175" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1B6A50">Interactive Visual Charts</text>
+      </svg>
+    </div>
+
+    <!-- NotebookLM & Nano Banana Quick Prompts -->
+    <div class="grid-responsive cols-2" style="margin-top: 12px;">
+      <div class="card" style="margin-bottom: 0;">
+        <span class="tag">NotebookLM &bull; Upskilling</span>
+        <h3 style="font-size: 16px;">Turn Irish Regs Into a Commute Podcast</h3>
+        <p style="font-size: 13.8px;">Upload Central Bank CPC updates, Revenue Finance Act manuals, or Pensions Authority circulars at <a href="https://notebooklm.google.com" target="_blank" rel="noopener">notebooklm.google.com</a>, generate an <strong>Audio Overview</strong>, and tap <em>Join</em> to ask the hosts questions aloud.</p>
+        <div class="prompt-box">
+          <div class="prompt-top">
+            <span class="prompt-label">Audio Focus Prompt</span>
+            <button class="copy-btn" data-copy>Copy</button>
+          </div>
+          <p class="prompt-text">Focus this Audio Overview strictly on what changed for an Irish pensions &amp; investments advisor (PRSAs, ARFs, retirement rules, compliance). Skip theory and give 3 practical client talking points.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 0;">
+        <span class="tag">Nano Banana &bull; Visuals</span>
+        <h3 style="font-size: 16px;">Generate Client &amp; LinkedIn Graphics</h3>
+        <p style="font-size: 13.8px;">Built straight into Antigravity—just describe the graphic you want (size, colours, headline). Nano Banana renders crisp, legible text and editorial icons ready for LinkedIn, newsletters, or slides.</p>
+        <div class="prompt-box">
+          <div class="prompt-top">
+            <span class="prompt-label">LinkedIn Visual Prompt</span>
+            <button class="copy-btn" data-copy>Copy</button>
+          </div>
+          <p class="prompt-text">Using Nano Banana, create a clean executive LinkedIn graphic (4:5 portrait, deep navy &amp; warm gold, crisp text, generous whitespace) titled ‘3 Pension Moves Every Irish Company Director Should Check Before October’ with 3 minimalist gold icons.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PART 2: 5-MINUTE SETUP ==================== -->
+  <section id="setup">
+    <div class="section-kicker">Part 2 &bull; Zero-Jargon Onboarding</div>
+    <h2 class="section-title">Get Set Up on Your PC &amp; Phone in 5 Minutes</h2>
+    <p class="section-intro">Three quick steps to install Antigravity, connect your tools, and pair your phone for hands-free work anywhere.</p>
+
+    <!-- Step 1: PC -->
     <div class="card navy-left">
-      <h3><span class="badge">1</span> Install on Your Windows PC &amp; Turn On “Knowledge Work”</h3>
+      <h3><span class="badge">1</span> Install on Your Windows PC &amp; Switch to “Knowledge Work”</h3>
       <ul class="clean">
-        <li><strong>Download &amp; install:</strong> Go to <a href="https://antigravity.google/download" target="_blank" rel="noopener">antigravity.google/download</a>, pick <strong>Windows (x64)</strong> <em>(choose ARM64 only on newer Snapdragon/Copilot+ laptops; Mac uses .dmg)</em>, double-click the <span class="cmd">.exe</span>, and follow the setup wizard.</li>
-        <li><strong>Hide developer menus:</strong> Open <strong>Antigravity App</strong>, sign in with Google, and choose <strong>Knowledge Work</strong> on first launch (or anytime via <span class="kbd">Ctrl + ,</span> &rarr; <strong>General &rarr; Interface Layout &rarr; Knowledge Work</strong>). <em>(Google Workspace business accounts keep the default view—every workflow works identically.)</em></li>
-        <li><strong>No-install browser backup:</strong> Need quick access on another computer? Open <a href="https://antigravity.google.com" target="_blank" rel="noopener">antigravity.google.com</a> in any browser.</li>
+        <li><strong>Download &amp; install:</strong> Go to <a href="https://antigravity.google/download" target="_blank" rel="noopener">antigravity.google/download</a>, choose <strong>Windows (x64)</strong> <em>(ARM64 only on newer Snapdragon/Copilot+ laptops; Mac uses .dmg)</em>, double-click the <span class="cmd">.exe</span>, and follow the setup wizard.</li>
+        <li><strong>Hide developer menus:</strong> Sign in with Google and pick <strong>Knowledge Work</strong> on first launch (or anytime via <span class="kbd">Ctrl + ,</span> &rarr; <strong>General &rarr; Interface Layout &rarr; Knowledge Work</strong>). <em>(Google Workspace business accounts stay on the default view—every tool works identically.)</em></li>
+        <li><strong>Browser backup:</strong> Need access away from your PC? Open <a href="https://antigravity.google.com" target="_blank" rel="noopener">antigravity.google.com</a> in any browser.</li>
       </ul>
     </div>
 
     <!-- Step 2: Apps, Folders & MCPs -->
     <div class="card">
-      <h3><span class="badge">2</span> Connect Apps, PC Folders &amp; Custom MCP Plug-Ins</h3>
-      <h4>Everyday Apps &amp; Local PC Folders</h4>
+      <h3><span class="badge">2</span> Connect Everyday Apps, PC Folders &amp; Custom MCPs</h3>
+      <h4>1-Click Plugins &amp; Local PC Folders</h4>
       <ul class="clean">
-        <li><strong>1-Click Plugins:</strong> Click <strong>Plugins</strong> (left sidebar) &rarr; <strong>Marketplace</strong> to turn on <strong>Gmail, Google Calendar, Drive, Docs, Sheets</strong> (plus Canva, Docusign, Dropbox, Notion). Search Drive anytime with <span class="cmd">@drive:</span>.</li>
+        <li><strong>Connect Google Workspace &amp; tools:</strong> Click <strong>Plugins</strong> (left sidebar) &rarr; <strong>Marketplace</strong> and turn on <strong>Gmail, Google Calendar, Drive, Docs, Sheets</strong> (plus Canva, Docusign, Dropbox, Notion). Search Drive anytime with <span class="cmd">@drive:</span>.</li>
         <li><strong>Local PC Folders:</strong> Click <strong>Projects</strong> &rarr; add a local folder (e.g., <em>Client Advice Files</em>), or simply <strong>drag-and-drop</strong> PDFs and spreadsheets straight into chat.</li>
       </ul>
       <h4>Connecting Custom MCPs (Live Tool Plug-Ins)</h4>
-      <p>An <strong>MCP</strong> is a secure plug-in that lets Antigravity read live data from an external service (like a CRM, accounting tool, or portal with an <span class="cmd">https://</span> MCP link):</p>
+      <p>An <strong>MCP</strong> is a secure plug-in letting Antigravity read live data from an external service (like a CRM, accounting tool, or portal with an <span class="cmd">https://</span> MCP link):</p>
       <ul class="clean">
         <li>In <strong>Settings &rarr; General &rarr; Interface Layout</strong>, briefly switch to <strong>Software Engineering</strong> <em>(Knowledge Work hides the MCP menu)</em>.</li>
-        <li>Go to <strong>Plugins &rarr; Installed &rarr; MCP Servers &rarr; Add MCP Server (+) &rarr; + Custom</strong>, paste the URL, click <strong>Add &rarr; Authenticate</strong>, then switch back to <strong>Knowledge Work</strong>—it keeps running quietly in the background.</li>
+        <li>Go to <strong>Plugins &rarr; Installed &rarr; MCP Servers &rarr; Add MCP Server (+) &rarr; + Custom</strong>, paste the URL, click <strong>Add &rarr; Authenticate</strong>, then switch back to <strong>Knowledge Work</strong>—it keeps running quietly.</li>
       </ul>
     </div>
 
-    <!-- Step 3: Phone & Hands-Free -->
+    <!-- Step 3: Phone & Lifestyle Illustration -->
+    <figure class="figure-card">
+      <img src="./images/hands-free-walk-garden.jpg" alt="Editorial illustration of a relaxed advisor walking along a sunlit green Irish garden lane with wireless earbuds and smartphone as golden audio waves transform into calendar, checklist, and email cards">
+      <figcaption class="figure-cap"><strong>Work away from the desk:</strong> Listen to NotebookLM regulatory podcasts, dictate call notes, or launch PC tasks while walking, gardening, or hands-free in the car.</figcaption>
+    </figure>
+
     <div class="card ice">
-      <h3><span class="badge">3</span> Use It on Your Phone — Car, Walking &amp; Gardening</h3>
-      <h4>Install &amp; Pair to Your PC (60 Seconds)</h4>
+      <h3><span class="badge">3</span> Pair Your Phone &amp; Work Hands-Free Anywhere</h3>
+      <h4>Install &amp; Pair in 60 Seconds</h4>
       <ul class="clean">
         <li>Install <strong>Antigravity Mobile</strong> from the <strong>Apple App Store</strong> (iPhone/iPad) or <strong>Google Play</strong> (Android) using the <strong>same Google Account</strong>.</li>
         <li>On your PC, open <strong>Settings &rarr; Environments &rarr; Remote Control</strong> and switch <strong>Enable Remote Control</strong> on.</li>
-        <li>On your phone, tap <strong>All devices &rarr; Connect a Computer…</strong> and scan the QR code shown on your PC screen.</li>
+        <li>In the phone app, tap <strong>All devices &rarr; Connect a Computer…</strong> and scan the QR code shown on your PC.</li>
       </ul>
-      <h4>Hands-Free Away From Your Desk</h4>
+      <h4>What You Can Do Away From Your Desk</h4>
       <ul class="clean">
-        <li><strong>Car, walking, or gardening:</strong> Tap the microphone (or Android’s <strong>Voice Run</strong> Quick Settings tile) to talk out ideas, dictate post-call notes, set a <span class="cmd">/schedule</span> reminder, or launch a task—and return to finished drafts on your PC.</li>
-        <li><strong>Snap paper post &amp; handwritten notes:</strong> Snap up to 10 photos of posted pension valuations, Revenue notices, solicitor letters, or meeting pads—Antigravity transcribes them and logs every date, reference #, and € figure.</li>
-        <li><strong>Steer your PC remotely:</strong> Read morning briefings, inspect charts and PDFs, and tap to approve waiting actions from anywhere.</li>
+        <li><strong>Car, walking, or gardening:</strong> Tap the mic (or Android’s <strong>Voice Run</strong> Quick Settings tile) to talk out ideas, dictate post-call notes, set a <span class="cmd">/schedule</span> reminder, or launch a PC task—and return to finished drafts.</li>
+        <li><strong>Snap paper post &amp; handwritten pads:</strong> Snap up to 10 photos of posted valuations, Revenue notices, or solicitor letters to transcribe and log dates &amp; € figures automatically.</li>
         <li><strong>Private by default:</strong> Alerts split into <em>Needs you</em> and <em>Finished runs</em>, with sensitive details hidden on your lock screen until you unlock.</li>
       </ul>
     </div>
   </section>
 
-  <!-- ==================== SECTION 1.5: FULL GOOGLE AI TOOLKIT ==================== -->
-  <section id="toolkit">
-    <div class="section-kicker">Part 2 &bull; Beyond Antigravity</div>
-    <h2 class="section-title">Your Complete Google AI Toolkit (NotebookLM, Nano Banana &amp; More)</h2>
-    <p class="section-intro">Antigravity is your workhorse for files, emails, and automations—pair it with these companion Google tools to upskill on regulations while driving, create studio-grade visuals, and capture meetings effortlessly.</p>
-
-    <!-- Visual Ecosystem Map SVG -->
-    <div class="diagram-wrap">
-      <div class="diagram-caption">At a Glance: Which Google Tool for Which Job?</div>
-      <svg viewBox="0 0 640 166" role="img" aria-label="Visual map of Google Antigravity, NotebookLM, Nano Banana, and Google Workspace tools">
-        <!-- Pillar 1: Antigravity -->
-        <rect x="4" y="6" width="150" height="154" rx="10" fill="#0F2338" stroke="#B68634" stroke-width="1.8"/>
-        <text x="79" y="28" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#E3C486" letter-spacing="0.6">DO THE WORK</text>
-        <text x="79" y="49" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Antigravity</text>
-        <line x1="26" y1="60" x2="132" y2="60" stroke="rgba(227,196,134,0.35)" stroke-width="1"/>
-        <text x="79" y="80" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#DCE7F3">50+ PC PDFs &amp; Folders</text>
-        <text x="79" y="98" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#DCE7F3">Gmail, Calendar &amp; Drive</text>
-        <text x="79" y="116" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#DCE7F3">Swarms &amp; Automations</text>
-        <text x="79" y="138" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#E3C486">Your daily command centre</text>
-
-        <!-- Pillar 2: NotebookLM -->
-        <rect x="164" y="6" width="150" height="154" rx="10" fill="#EFF4FA" stroke="#C6D6E8"/>
-        <text x="239" y="28" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1B3958" letter-spacing="0.6">LEARN &amp; LISTEN</text>
-        <text x="239" y="49" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#0F2338">NotebookLM</text>
-        <line x1="186" y1="60" x2="292" y2="60" stroke="#CFDCEB" stroke-width="1"/>
-        <text x="239" y="80" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">Upload Central Bank /</text>
-        <text x="239" y="96" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">Revenue &amp; CPD PDFs</text>
-        <text x="239" y="116" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="600" fill="#1B6A50">2-Host Audio Podcasts</text>
-        <text x="239" y="138" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#526477">Car, walking &amp; gardening</text>
-
-        <!-- Pillar 3: Nano Banana -->
-        <rect x="324" y="6" width="150" height="154" rx="10" fill="#FAF5EA" stroke="#E5D2AB"/>
-        <text x="399" y="28" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#B68634" letter-spacing="0.6">CREATE VISUALS</text>
-        <text x="399" y="49" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#0F2338">Nano Banana</text>
-        <line x1="346" y1="60" x2="452" y2="60" stroke="#E5D2AB" stroke-width="1"/>
-        <text x="399" y="80" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">LinkedIn &amp; Client Graphics</text>
-        <text x="399" y="98" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">Crisp Text &amp; Infographics</text>
-        <text x="399" y="116" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">Photo Edits &amp; Slides</text>
-        <text x="399" y="138" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#B68634">Built into Antigravity</text>
-
-        <!-- Pillar 4: Meet, Calendar & Tasks -->
-        <rect x="484" y="6" width="152" height="154" rx="10" fill="#ECF7F2" stroke="#BFE2D4"/>
-        <text x="560" y="28" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1B6A50" letter-spacing="0.6">CALLS &amp; SCHEDULE</text>
-        <text x="560" y="49" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#0F2338">Meet &amp; Calendar</text>
-        <line x1="506" y1="60" x2="614" y2="60" stroke="#BFE2D4" stroke-width="1"/>
-        <text x="560" y="80" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">Auto Call Notes (Meet)</text>
-        <text x="560" y="98" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">Slot Booking &amp; Prep</text>
-        <text x="560" y="116" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">/schedule Reminders</text>
-        <text x="560" y="138" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" font-weight="700" fill="#526477">(Google Tasks: not yet live)</text>
-      </svg>
-    </div>
-
-    <!-- NotebookLM Card -->
-    <div class="card navy-left">
-      <span class="tag">Upskilling, Irish Regs &amp; Audio Podcasts</span>
-      <h3>1. NotebookLM (Gemini Notebooks) &mdash; Turn Dense PDFs Into Private Podcasts</h3>
-      <p><strong>What it is:</strong> A free Google research notebook (<a href="https://notebooklm.google.com" target="_blank" rel="noopener">notebooklm.google.com</a>) that answers questions <em>strictly from the documents you upload</em>—with clickable citations and zero outside guessing. Its killer feature is <strong>Audio Overviews</strong>: it turns dry 100-page PDFs into a natural, engaging <strong>2-host podcast</strong> you can listen to while driving, walking, or gardening.</p>
-      <ul class="clean">
-        <li><strong>Stay sharp on Irish regulations &amp; CPD:</strong> Drop in the latest <strong>Central Bank Consumer Protection Code</strong> updates, <strong>Revenue Finance Act / Pensions Manuals</strong>, <strong>Pensions Authority</strong> circulars, or <strong>FSPO</strong> summaries—generate a 10-minute commute podcast + a 1-page cheat sheet.</li>
-        <li><strong>Interactive Audio Mode:</strong> Tap <em>Join</em> while listening to interrupt the hosts and ask a question aloud (e.g., <em>“How does that change PRSA contributions for a company director?”</em>).</li>
-        <li><strong>Digest massive legal or provider packs:</strong> Upload a 200-page fund brochure, court booklet, or policy wording and generate an instant <strong>Briefing Doc</strong>, <strong>FAQ</strong>, or <strong>Timeline</strong> before diving into Antigravity.</li>
-      </ul>
-      <div class="prompt-box">
-        <div class="prompt-top">
-          <span class="prompt-label">NotebookLM Custom Audio Focus Prompt</span>
-          <button class="copy-btn" data-copy>Copy Prompt</button>
-        </div>
-        <p class="prompt-text">Focus this Audio Overview strictly on what changed for an Irish pensions &amp; investments financial advisor. Highlight practical impacts for clients (PRSAs, ARFs, retirement planning, compliance duties), skip academic background, and give 3 concrete client talking points.</p>
-      </div>
-    </div>
-
-    <!-- Nano Banana Card -->
-    <div class="card gold">
-      <span class="tag">Studio-Grade Visuals &amp; Infographics</span>
-      <h3>2. Nano Banana &mdash; Client Graphics &amp; Visuals in Seconds (Zero Designer)</h3>
-      <p><strong>What it is:</strong> Google’s high-precision image generation and editing engine—built directly into <strong>Google Antigravity</strong> and Gemini. Unlike older AI image tools that garble words, <strong>Nano Banana</strong> renders sharp, legible headlines, clean editorial layouts, custom icons, and natural photo edits.</p>
-      <ul class="clean">
-        <li><strong>Attract clients effortlessly:</strong> Create polished LinkedIn carousel graphics, newsletter headers, seminar cover slides, and retirement-planning concept visuals in your brand colours.</li>
-        <li><strong>Visualise abstract financial concepts:</strong> Generate clean editorial illustrations explaining compound growth, pension tax relief, or diversification—or touch up an existing headshot/banner.</li>
-        <li><strong>How to use it:</strong> Just ask Antigravity directly (<em>“Generate an image…”</em>)—it automatically uses Nano Banana and saves the PNG straight into your folder.</li>
-      </ul>
-      <div class="prompt-box">
-        <div class="prompt-top">
-          <span class="prompt-label">Nano Banana LinkedIn Visual Prompt</span>
-          <button class="copy-btn" data-copy>Copy Prompt</button>
-        </div>
-        <p class="prompt-text">Using Nano Banana, generate a clean, executive editorial LinkedIn graphic (4:5 portrait, deep navy and warm gold palette, crisp typography, generous whitespace) titled ‘3 Pension Moves Every Irish Company Director Should Review Before October’ with 3 minimalist gold icons and clean short labels.</p>
-      </div>
-    </div>
-
-    <!-- Google Meet, Workspace & Honest Note on Google Tasks -->
-    <div class="card ice">
-      <span class="tag">Calls, Workspace &amp; Task Tracking Today</span>
-      <h3>3. Google Meet Auto-Notes &amp; What to Know About Google Tasks</h3>
-      <ul class="clean">
-        <li><strong>Google Meet (“Take notes for me”):</strong> Turn on automatic meeting notes on client or advisor video calls—Google saves a clean summary and transcript directly to <strong>Google Docs</strong>. Paste that Doc link into Antigravity to generate suitability file notes, action lists, and follow-up drafts in 10 seconds.</li>
-        <li><strong>Gemini in Sheets &amp; Slides:</strong> Great for quick inline formula fixes or slide polish right inside your browser tabs, while Antigravity handles the heavy cross-folder and multi-file lifting.</li>
-        <li><strong>Honest note on Google Tasks:</strong> There is <strong>no official Google Tasks plugin in Antigravity right now</strong> (so Antigravity can’t read or tick off your Google Tasks list directly yet). <strong>Best workaround today:</strong> use Antigravity’s <span class="cmd">/schedule</span> reminders, <span class="cmd">/automation</span> daily briefs, and <strong>Google Calendar</strong> time-blocks—plus a single shared <em>Open_Actions</em> Google Doc or Sheet that Antigravity updates automatically every morning.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ==================== SECTION 2: PLAYBOOKS ==================== -->
+  <!-- ==================== PART 3: COPY-PASTE PLAYBOOKS ==================== -->
   <section id="playbooks">
-    <div class="section-kicker">Part 3 &bull; Copy-Paste Advisory &amp; Legal Playbooks</div>
-    <h2 class="section-title">Six Pragmatic Playbooks You Can Run Today</h2>
+    <div class="section-kicker">Part 3 &bull; Ready-to-Run Workflows</div>
+    <h2 class="section-title">Seven Copy-Paste Advisory &amp; Irish Legal Playbooks</h2>
     <p class="section-intro">Point Antigravity at a folder of client files, policy packs, or solicitor letters—then tap <strong>Copy Prompt</strong> and paste it straight in.</p>
+
+    <!-- Editorial Illustration: Chaos to Clarity Funnel -->
+    <figure class="figure-card">
+      <img src="./images/legal-clarity-chronology.jpg" alt="Editorial illustration of binders, envelopes, and scattered receipts flowing through a golden funnel into tidy tabbed folders, a bar chart, and a brass magnifying glass over a sage green checkmark">
+      <figcaption class="figure-cap"><strong>Chaos to clarity:</strong> Turn messy folders of binders, emails, and statements into indexed chronologies, verified ledgers, and calm briefing packs.</figcaption>
+    </figure>
 
     <!-- Playbook A -->
     <div class="card">
@@ -1094,11 +1080,44 @@
       </div>
     </div>
 
-    <!-- Playbook D -->
+    <!-- Playbook D + Visual Flow -->
     <div class="card">
       <span class="tag">Solicitors, Hearings &amp; Cool-Headed Filter</span>
       <h3><span class="badge">D</span> Dissect Solicitor Letters, De-Escalate &amp; Prep for Irish Court</h3>
-      <p><strong>Use when:</strong> A stressful solicitor letter or difficult email lands at 6 PM—strip out the emotional heat, cross-check every assertion against your documentary file, brief your own Irish solicitor/counsel calmly, or rehearse tough hearing questions.</p>
+      <p><strong>Use when:</strong> A stressful solicitor letter lands at 6 PM—strip out the emotional heat, cross-check assertions against your records, brief your Irish solicitor calmly, or rehearse tough hearing questions.</p>
+
+      <!-- Visual 4-Step Flow SVG -->
+      <div class="diagram-wrap" style="background: #FAFBFD; margin: 10px 0;">
+        <div class="diagram-caption">4-Step Cool-Headed Legal Correspondence Flow</div>
+        <svg viewBox="0 0 640 84" role="img" aria-label="4-step flow: Drop Solicitor Letter, Strip Heat, Match Exhibits, Brief Your Solicitor">
+          <rect x="4" y="10" width="142" height="64" rx="8" fill="#EFF4FA" stroke="#C6D6E8"/>
+          <text x="75" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#B68634">STEP 1</text>
+          <text x="75" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">Drop Letter In</text>
+          <text x="75" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">PDF or phone photo</text>
+
+          <line x1="149" y1="42" x2="168" y2="42" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+
+          <rect x="172" y="10" width="142" height="64" rx="8" fill="#FAF5EA" stroke="#E5D2AB"/>
+          <text x="243" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#B68634">STEP 2</text>
+          <text x="243" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">Strip the Heat</text>
+          <text x="243" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Facts &amp; real deadlines</text>
+
+          <line x1="317" y1="42" x2="336" y2="42" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+
+          <rect x="340" y="10" width="142" height="64" rx="8" fill="#EFF4FA" stroke="#C6D6E8"/>
+          <text x="411" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#B68634">STEP 3</text>
+          <text x="411" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">Match Exhibits</text>
+          <text x="411" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Exact file &amp; page #</text>
+
+          <line x1="485" y1="42" x2="504" y2="42" stroke="#B68634" stroke-width="1.8" marker-end="url(#arr-gold)"/>
+
+          <rect x="508" y="10" width="128" height="64" rx="8" fill="#ECF7F2" stroke="#1B6A50" stroke-width="1.5"/>
+          <text x="572" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1B6A50">✓ STEP 4</text>
+          <text x="572" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">Brief Solicitor</text>
+          <text x="572" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#1B6A50">Save billable hours</text>
+        </svg>
+      </div>
+
       <div class="prompt-box">
         <div class="prompt-top">
           <span class="prompt-label">Point-by-Point Evidence Prompt</span>
@@ -1122,8 +1141,8 @@
       <h3><span class="badge gold">E</span> Tame Your Inbox, Book Meetings &amp; Nail Every Call</h3>
       <ul class="clean">
         <li><strong>Inbox Management (Draft-Only):</strong> Sort unread Gmail into <em>Urgent / Solicitor / Client / Provider / Noise</em>, flag anything waiting 48+ hours, and queue calm draft replies ready for your approval.</li>
-        <li><strong>Setting Up Meetings &amp; Calls:</strong> Ask Antigravity to check your <strong>Google Calendar</strong> for open slots, email options to the client or solicitor, send the invite once confirmed, and add a 15-minute prep block beforehand.</li>
-        <li><strong>Before &amp; After Calls:</strong> Get a 2-minute pre-call brief from Gmail + client folders, then dictate rough notes (<span class="kbd">Ctrl + M</span>) after hanging up to generate dated suitability file notes, follow-up reminders, and a confirmation email draft.</li>
+        <li><strong>Setting Up Meetings &amp; Calls:</strong> Check <strong>Google Calendar</strong> for open slots, email options to the client or solicitor, book the invite once confirmed, and add a 15-minute prep block beforehand.</li>
+        <li><strong>Before &amp; After Calls:</strong> Pull a 2-minute pre-call brief from Gmail + client folders, then dictate rough notes (<span class="kbd">Ctrl + M</span>) or drop in a <strong>Google Meet</strong> auto-transcript for dated suitability file notes and follow-ups.</li>
       </ul>
       <div class="prompt-box">
         <div class="prompt-top">
@@ -1141,22 +1160,15 @@
       </div>
     </div>
 
-    <!-- Playbook F: Attracting Clients, Irish Pensions Calendar & Plain-English Explainers -->
+    <!-- Playbook F: Attracting Clients & Pensions Calendar -->
     <div class="card ice">
       <span class="tag">Attracting Clients &amp; Irish Pensions Calendar</span>
       <h3><span class="badge gold">F</span> Attract Clients, Nail Seasonal Deadlines &amp; Explain Simply</h3>
       <ul class="clean">
-        <li><strong>Irish Pensions Calendar Revenue:</strong> Batch-draft warm <strong>Oct/Nov Pay &amp; File</strong> pension contribution outreach for company directors &amp; self-employed clients, run annual <strong>ARF 4%/5% imputed distribution</strong> checks, and turn messy review folders into 1-page Pre-Review Summaries.</li>
+        <li><strong>Irish Pensions Calendar Revenue:</strong> Batch-draft warm <strong>Oct/Nov Pay &amp; File</strong> outreach for company directors &amp; self-employed clients, run annual <strong>ARF 4%/5% imputed distribution</strong> checks, and turn review folders into 1-page Pre-Review Summaries.</li>
         <li><strong>Plain-English Client Explainers:</strong> Turn tricky topics—<strong>ARF vs. Annuity</strong>, <strong>PRSA director contributions</strong>, <strong>compound fee drag</strong>, or <strong>inflation risk</strong>—into a crisp 1-page client guide paired with a <span class="cmd">/generative_ui</span> visual chart.</li>
-        <li><strong>Visibility &amp; Referrals:</strong> Dictate a 60-second answer to any common client question &rarr; LinkedIn post, newsletter, short video script, Canva graphic, or a quarterly 3-bullet briefing for local Irish accountants &amp; solicitors.</li>
+        <li><strong>Visibility &amp; Referrals:</strong> Dictate a 60-second answer to any common client question &rarr; LinkedIn post, newsletter, short video script, Nano Banana/Canva graphic, or quarterly 3-bullet briefing for local Irish accountants &amp; solicitors.</li>
       </ul>
-      <div class="prompt-box">
-        <div class="prompt-top">
-          <span class="prompt-label">Client-Attraction &amp; Pay-and-File Prompt</span>
-          <button class="copy-btn" data-copy>Copy Prompt</button>
-        </div>
-        <p class="prompt-text">Turn this Irish pension/Budget update into: (1) a plain-English 180-word LinkedIn post for Irish company directors and pre-retirees, (2) a warm 3-bullet client newsletter section ahead of Pay &amp; File with an easy call-to-book a review, and (3) a helpful briefing email for local accountants and solicitors.</p>
-      </div>
       <div class="prompt-box">
         <div class="prompt-top">
           <span class="prompt-label">Plain-English Client Explainer Prompt</span>
@@ -1166,11 +1178,11 @@
       </div>
     </div>
 
-    <!-- Playbook G: Paper Post & Photos -->
+    <!-- Playbook G: Paper Post -->
     <div class="card">
       <span class="tag">Physical Paper &rarr; Digital Records</span>
       <h3><span class="badge gold">G</span> Snap Paper Post &amp; Handwritten Pads With Your Phone</h3>
-      <p><strong>Use when:</strong> Revenue notices, legacy pension valuations, solicitor letters, or handwritten meeting notes still arrive on paper. Snap up to 10 photos inside <strong>Antigravity Mobile</strong> and turn them into clean, searchable files in seconds.</p>
+      <p><strong>Use when:</strong> Revenue notices, legacy pension valuations, solicitor letters, or handwritten meeting pads arrive on paper. Snap up to 10 photos in <strong>Antigravity Mobile</strong> and turn them into searchable records in seconds.</p>
       <div class="prompt-box">
         <div class="prompt-top">
           <span class="prompt-label">Paper-to-Digital Prompt</span>
@@ -1180,26 +1192,17 @@
       </div>
     </div>
 
-    <!-- Safeguards & Grill-me -->
-    <div class="card sage">
-      <h3>Three Golden Safeguards (Inc. Legal Matters)</h3>
-      <ul class="clean check">
-        <li><strong>One Matter = One Project:</strong> Keep legal, client, and operational files in separate Projects so records never cross-pollinate.</li>
-        <li><strong>Never Overwrite Originals:</strong> Always ask for drafts as an <strong>Artifact</strong> or inside a new <span class="cmd">_Drafts</span> folder.</li>
-        <li><strong>Brief, Don’t Replace Your Solicitor:</strong> Keep external email draft-only, demand filename + page # citations, and verify all Irish law or court citations with your solicitor.</li>
-      </ul>
-    </div>
-
+    <!-- Avoid Wrong Drafts -->
     <div class="card gold">
       <h3>Avoid Wrong Drafts: <span class="cmd">/grill-me</span> &amp; <span class="cmd">/plan</span></h3>
-      <p>Start a big request with <span class="cmd">/grill-me</span> so Antigravity interviews you <strong>one quick question at a time</strong> (with recommended answers) before starting. Or use <span class="cmd">/plan</span> to approve the step-by-step outline first. Hit the red <strong>Cancel</strong> square anytime.</p>
+      <p>Start a big request with <span class="cmd">/grill-me</span> so Antigravity interviews you <strong>one quick question at a time</strong> (with recommended answers) before starting. Or use <span class="cmd">/plan</span> to approve the outline first. Hit the red <strong>Cancel</strong> square anytime.</p>
     </div>
   </section>
 
-  <!-- ==================== SECTION 3: AUTOMATIONS & TEAMS ==================== -->
+  <!-- ==================== PART 4: SWARMS, AUTOMATIONS & PATTERNS ==================== -->
   <section id="automations">
-    <div class="section-kicker">Part 4 &bull; Delegation &amp; Agent Patterns</div>
-    <h2 class="section-title">Automating Tedious Work &amp; Choosing the Right Pattern</h2>
+    <div class="section-kicker">Part 4 &bull; Delegation &amp; Visual Patterns</div>
+    <h2 class="section-title">Swarms, Automations &amp; Choosing the Right Mode</h2>
     <p class="section-intro">Tap what you’re trying to do below to see the exact Antigravity pattern to use:</p>
 
     <!-- Interactive Pattern Selector -->
@@ -1216,41 +1219,54 @@
       <div class="picker-result" id="pickerResult"></div>
     </div>
 
+    <!-- Visual Timeline: A Calm Week on Autopilot -->
+    <div class="diagram-wrap">
+      <div class="diagram-caption">Visual Rhythm: A Calm Week Running on Scheduled Tasks</div>
+      <svg viewBox="0 0 640 112" role="img" aria-label="Weekly autopilot timeline: 7:30 AM Inbox Brief, Monday 8 AM Week Prep, Daily 8:15 AM New PDF Intake, Friday 3 PM Provider Chasers">
+        <line x1="48" y1="30" x2="592" y2="30" stroke="#C6D6E8" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- Node 1 -->
+        <circle cx="80" cy="30" r="11" fill="#0F2338" stroke="#B68634" stroke-width="2"/>
+        <text x="80" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+        <text x="80" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#B68634">WEEKDAYS 7:30 AM</text>
+        <text x="80" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">Inbox Triage</text>
+        <text x="80" y="89" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Urgent dates + drafts</text>
+
+        <!-- Node 2 -->
+        <circle cx="240" cy="30" r="11" fill="#0F2338" stroke="#B68634" stroke-width="2"/>
+        <text x="240" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+        <text x="240" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#B68634">MONDAYS 8:00 AM</text>
+        <text x="240" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">Week Call Prep</text>
+        <text x="240" y="89" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Calendar + client notes</text>
+
+        <!-- Node 3 -->
+        <circle cx="400" cy="30" r="11" fill="#0F2338" stroke="#B68634" stroke-width="2"/>
+        <text x="400" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+        <text x="400" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#B68634">DAILY 8:15 AM</text>
+        <text x="400" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">PDF Intake Log</text>
+        <text x="400" y="89" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">New policies &amp; € values</text>
+
+        <!-- Node 4 -->
+        <circle cx="560" cy="30" r="11" fill="#1B6A50" stroke="#1B6A50" stroke-width="2"/>
+        <text x="560" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">✓</text>
+        <text x="560" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1B6A50">FRIDAYS 3:00 PM</text>
+        <text x="560" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">Provider Chasers</text>
+        <text x="560" y="89" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Unanswered follow-ups</text>
+      </svg>
+    </div>
+
     <!-- 1. Automations & Reminders -->
     <div class="card">
       <span class="tag">Runs While You Sleep</span>
       <h3>1. Reminders &amp; Scheduled Tasks &mdash; <span class="cmd">/schedule</span> &amp; <span class="cmd">/automation</span></h3>
-      <p>Stop keeping deadlines in your head. Use <span class="cmd">/schedule</span> for instant <strong>one-off reminders</strong> inside any chat (e.g., <em>“/schedule in 3 days check if [Name] replied—if not, draft a polite follow-up”</em> or <em>“/schedule at 3:30pm remind me to ring the pension provider”</em>). Use <span class="cmd">/automation</span> (or <strong>Automations &rarr; Create with Prompt</strong>) for <strong>recurring scheduled tasks</strong> that run daily or weekly:</p>
-      <div class="grid-responsive cols-2" style="margin-top: 10px;">
-        <div class="mini-card">
-          <div class="mini-time">Weekdays &bull; 7:30 AM</div>
-          <div class="mini-title">Inbox Triage &amp; Deadlines</div>
-          <p>Scans Gmail &amp; Calendar for urgent client, provider, and solicitor emails. Writes a 1-page morning brief + reply drafts (never sends).</p>
-        </div>
-        <div class="mini-card">
-          <div class="mini-time">Mondays &bull; 8:00 AM</div>
-          <div class="mini-title">Week-Ahead Meetings &amp; Prep</div>
-          <p>Reviews every call on your Google Calendar for the week, pulls key notes from each client folder, and flags any missing docs ahead of time.</p>
-        </div>
-        <div class="mini-card">
-          <div class="mini-time">Daily &bull; 8:15 AM</div>
-          <div class="mini-title">New Policy &amp; Statement Intake</div>
-          <p>Checks your Drive or local intake folder for newly added PDFs, summarizes each one, and logs dates &amp; values into your Master File.</p>
-        </div>
-        <div class="mini-card">
-          <div class="mini-time">Fridays &bull; 3:00 PM</div>
-          <div class="mini-title">Provider Chasers &amp; Open Loops</div>
-          <p>Reviews sent emails to providers, platforms, and external advisors, flags who hasn’t replied, and drafts polite Monday chasers.</p>
-        </div>
-      </div>
-      <p style="margin-top: 10px; font-size: 13.5px; color: var(--muted);"><strong>One-minute check:</strong> Always say <em>yes</em> to the guided test run so permissions are saved, flip <strong>Paused &rarr; On</strong>, and click <strong>Run Now</strong> once to verify.</p>
+      <p>Use <span class="cmd">/schedule</span> for instant <strong>one-off reminders</strong> (<em>“/schedule in 3 days check if [Name] replied—if not, draft a polite follow-up”</em>). Use <span class="cmd">/automation</span> (or <strong>Automations &rarr; Create with Prompt</strong>) for recurring routines. Always say <em>yes</em> to the guided test run, flip <strong>Paused &rarr; On</strong>, and click <strong>Run Now</strong> once to verify.</p>
     </div>
 
     <!-- 2. Batch Workflows -->
     <div class="card">
       <span class="tag">Same Checklist, 50+ Files</span>
       <h3>2. Batch-Processing Policy Packs &mdash; <span class="cmd">/run-workflow</span></h3>
-      <p>Asking one regular chat to read 40 PDFs at once can make it skim. <span class="cmd">/run-workflow</span> runs the <strong>exact same checklist</strong> across every file in parallel—giving every document fresh eyes—and rolls the answers into one clean table.</p>
+      <p>Runs the <strong>exact same checklist</strong> across 20–100 PDFs in parallel—giving every document fresh eyes—and rolls the structured answers into one clean CSV table.</p>
       <div class="prompt-box">
         <div class="prompt-top">
           <span class="prompt-label">Copy-Paste Prompt</span>
@@ -1260,13 +1276,12 @@
       </div>
     </div>
 
-    <!-- 3. Swarm -->
+    <!-- 3. Swarm + Visual Diagram -->
     <div class="card">
       <span class="tag">Breadth Across Parts + Verifier</span>
       <h3>3. Parallel Specialists &mdash; <span class="cmd">/swarm</span></h3>
       <p>Splits a big dossier across named specialists working simultaneously on a shared board—plus an independent <strong>Verifier</strong> who cross-checks every date, policy number, and euro figure against the source PDFs before handing it back.</p>
 
-      <!-- Visual Diagram: How /swarm Works -->
       <div class="diagram-wrap" style="background: #FAFBFD;">
         <div class="diagram-caption">How a /swarm Works (Why It’s Faster &amp; More Accurate)</div>
         <svg viewBox="0 0 640 245" role="img" aria-label="Diagram showing how an Antigravity Swarm splits a job across parallel specialists and an independent Verifier">
@@ -1278,46 +1293,37 @@
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B6A50"/>
             </marker>
           </defs>
-
-          <!-- Step 1: You & Coordinator -->
           <rect x="10" y="72" width="118" height="96" rx="10" fill="#0F2338"/>
           <text x="69" y="96" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#E3C486" letter-spacing="0.6">COORDINATOR</text>
           <text x="69" y="116" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#FFFFFF">Your Chat</text>
           <text x="69" y="135" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#D2E0EE">Splits big folder</text>
           <text x="69" y="150" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#D2E0EE">into clean tracks</text>
 
-          <!-- Fan-out Arrows -->
           <path d="M 130 105 C 155 105, 155 44, 182 44" fill="none" stroke="#1B3958" stroke-width="1.8" marker-end="url(#sw-navy)"/>
           <line x1="130" y1="120" x2="182" y2="120" stroke="#1B3958" stroke-width="1.8" marker-end="url(#sw-navy)"/>
           <path d="M 130 135 C 155 135, 155 196, 182 196" fill="none" stroke="#1B3958" stroke-width="1.8" marker-end="url(#sw-navy)"/>
 
-          <!-- Shared Board Container -->
           <rect x="176" y="8" width="218" height="229" rx="12" fill="#EFF4FA" stroke="#C5D7EA" stroke-dasharray="5 3"/>
           <text x="285" y="25" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1B3958" letter-spacing="0.7">SHARED TEAM BOARD (@MENTIONS)</text>
 
-          <!-- Specialist 1 -->
           <rect x="188" y="34" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#B68634" stroke-width="1.5"/>
           <text x="200" y="53" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">@chronology</text>
           <text x="200" y="69" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Dates, quotes &amp; exhibit index</text>
 
-          <!-- Specialist 2 -->
           <rect x="188" y="96" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#B68634" stroke-width="1.5"/>
           <text x="200" y="115" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">@valuations</text>
           <text x="200" y="131" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Pensions, transfers &amp; € fees</text>
 
-          <!-- Specialist 3 -->
           <rect x="188" y="158" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#B68634" stroke-width="1.5"/>
           <text x="200" y="177" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">@obligations</text>
           <text x="200" y="193" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Agencies, notices &amp; deadlines</text>
 
           <text x="285" y="228" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">All 3 work in parallel with fresh memory</text>
 
-          <!-- Fan-in Arrows to Verifier -->
           <path d="M 384 60 C 410 60, 410 105, 434 105" fill="none" stroke="#1B6A50" stroke-width="1.8" marker-end="url(#sw-sage)"/>
           <line x1="384" y1="122" x2="434" y2="122" stroke="#1B6A50" stroke-width="1.8" marker-end="url(#sw-sage)"/>
           <path d="M 384 184 C 410 184, 410 139, 434 139" fill="none" stroke="#1B6A50" stroke-width="1.8" marker-end="url(#sw-sage)"/>
 
-          <!-- Verifier -->
           <rect x="440" y="64" width="190" height="116" rx="10" fill="#ECF7F2" stroke="#1B6A50" stroke-width="2"/>
           <text x="535" y="88" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#1B6A50" letter-spacing="0.6">✓ INDEPENDENT VERIFIER</text>
           <text x="535" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#0F2338">@verifier</text>
@@ -1337,25 +1343,10 @@
       </div>
     </div>
 
-    <!-- 4. Teamwork & Boost -->
-    <div class="grid-responsive cols-2">
-      <div class="card" style="margin-bottom: 0;">
-        <span class="tag">Depth on One Hard Problem</span>
-        <h3>4. Stress-Testing &mdash; <span class="cmd">/boost</span></h3>
-        <p>When one issue is thorny—stress-testing a draft affidavit for weak spots, rehearsing tough Irish court questions, or verifying a complex pension/tax calculation—<span class="cmd">/boost</span> has specialists challenge and re-verify until it holds up.</p>
-      </div>
-      <div class="card" style="margin-bottom: 0;">
-        <span class="tag">Multi-Day Milestones (Paid Plans)</span>
-        <h3>5. Major Initiatives &mdash; <span class="cmd">/teamwork</span></h3>
-        <p>Built for heavy, multi-day jobs like a full client-book transition or deep compliance audit—breaking work into formal milestones with strict independent quality gates at each stage.</p>
-      </div>
-    </div>
-
-    <!-- Visual Summary: 4 Patterns at a Glance -->
-    <div class="diagram-wrap" style="margin-top: 12px;">
+    <!-- 4. Visual Map of 4 Power Modes -->
+    <div class="diagram-wrap">
       <div class="diagram-caption">Visual Map: Choosing Between the 4 Power Modes</div>
       <svg viewBox="0 0 640 162" role="img" aria-label="Visual comparison of /automation, /run-workflow, /boost, and /swarm">
-        <!-- Box 1: /automation -->
         <rect x="4" y="6" width="150" height="150" rx="10" fill="#EFF4FA" stroke="#C6D6E8"/>
         <text x="79" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#0F2338">/automation</text>
         <circle cx="79" cy="68" r="22" fill="#FFFFFF" stroke="#B68634" stroke-width="2"/>
@@ -1365,7 +1356,6 @@
         <text x="79" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">7:30 AM inbox briefs</text>
         <text x="79" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">&amp; Friday chasers</text>
 
-        <!-- Box 2: /run-workflow -->
         <rect x="164" y="6" width="150" height="150" rx="10" fill="#EFF4FA" stroke="#C6D6E8"/>
         <text x="239" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#0F2338">/run-workflow</text>
         <rect x="184" y="50" width="24" height="30" rx="3" fill="#FFFFFF" stroke="#1B3958" stroke-width="1.5"/>
@@ -1380,7 +1370,6 @@
         <text x="239" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">Same checklist across</text>
         <text x="239" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">every file → 1 CSV</text>
 
-        <!-- Box 3: /boost -->
         <rect x="324" y="6" width="150" height="150" rx="10" fill="#FAF5EA" stroke="#E5D2AB"/>
         <text x="399" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#0F2338">/boost</text>
         <rect x="352" y="48" width="94" height="20" rx="5" fill="#FFFFFF" stroke="#B68634"/>
@@ -1391,7 +1380,6 @@
         <text x="399" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">Stress-test affidavits</text>
         <text x="399" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">&amp; tough court Q&amp;A</text>
 
-        <!-- Box 4: /swarm -->
         <rect x="484" y="6" width="152" height="150" rx="10" fill="#ECF7F2" stroke="#BFE2D4"/>
         <text x="560" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#0F2338">/swarm</text>
         <circle cx="520" cy="68" r="11" fill="#0F2338"/>
@@ -1411,60 +1399,59 @@
         <text x="560" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">independent verifier</text>
       </svg>
     </div>
+
+    <div class="grid-responsive cols-2">
+      <div class="card" style="margin-bottom: 0;">
+        <span class="tag">Depth on One Hard Problem</span>
+        <h3>4. Stress-Testing &mdash; <span class="cmd">/boost</span></h3>
+        <p>Stress-testing a draft affidavit for weak spots, rehearsing tough Irish court questions, or verifying a complex pension/tax calculation—specialists challenge and re-verify until it holds up.</p>
+      </div>
+      <div class="card" style="margin-bottom: 0;">
+        <span class="tag">Multi-Day Milestones (Paid Plans)</span>
+        <h3>5. Major Initiatives &mdash; <span class="cmd">/teamwork</span></h3>
+        <p>Built for heavy, multi-day jobs like a full client-book transition or deep compliance audit—breaking work into formal milestones with strict independent quality gates at each stage.</p>
+      </div>
+    </div>
   </section>
 
-  <!-- ==================== SECTION 4: HIDDEN GEMS ==================== -->
+  <!-- ==================== PART 5: HIDDEN GEMS, HOUSE STYLE & SAFEGUARDS ==================== -->
   <section id="gems">
-    <div class="section-kicker">Part 5 &bull; Lesser-Known Superpowers</div>
-    <h2 class="section-title">6 New &amp; Overlooked Features Most People Miss</h2>
-    <p class="section-intro">Tap any card to expand practical tips you can use right away.</p>
+    <div class="section-kicker">Part 5 &bull; Power Habits &amp; Confidence</div>
+    <h2 class="section-title">Hidden Gems, House Style &amp; Staying Safe</h2>
+    <p class="section-intro">Tap any overlooked feature below to expand—plus your one-time voice rule, 30-second unstuck guide, and GDPR checklist.</p>
 
     <details class="accordion" open>
       <summary>1. Inline Commenting on Drafts &amp; PDFs</summary>
       <div class="accordion-body">
-        <p>Skip rewriting long prompts. Highlight any line inside a right-pane <strong>Artifact</strong> or <strong>PDF</strong> &rarr; click <strong>Comment</strong> &rarr; drop 5 quick notes &rarr; type <em>“Apply my comments.”</em> Press <span class="kbd">Ctrl + L</span> to quote any PDF clause straight into chat with its source attached.</p>
+        <p>Highlight any line inside a right-pane <strong>Artifact</strong> or <strong>PDF</strong> &rarr; click <strong>Comment</strong> &rarr; drop 5 quick notes &rarr; type <em>“Apply my comments.”</em> Press <span class="kbd">Ctrl + L</span> to quote any PDF clause straight into chat with its source attached.</p>
       </div>
     </details>
 
     <details class="accordion">
       <summary>2. Ask Side Questions Mid-Run (<span class="cmd">/btw</span>)</summary>
       <div class="accordion-body">
-        <p>While Antigravity is busy processing a huge folder, type <span class="cmd">/btw</span> followed by a quick question (e.g., <em>“/btw what was the guarantee date on the legacy pension?”</em>). It answers immediately without interrupting or cluttering the main task.</p>
+        <p>While Antigravity is busy processing a huge folder, type <span class="cmd">/btw</span> followed by a quick question (e.g., <em>“/btw what was the guarantee date on the legacy pension?”</em>). It answers immediately without interrupting the main job.</p>
       </div>
     </details>
 
     <details class="accordion">
       <summary>3. Fork Conversations to Compare Options</summary>
       <div class="accordion-body">
-        <p>Unsure whether to take a firmer or softer tone on a sensitive letter, or want to test two strategies? Click <strong>Fork</strong> on any turn to branch the chat into a parallel copy without losing a word of the original.</p>
+        <p>Unsure whether to take a firmer or softer tone on a letter? Click <strong>Fork</strong> on any turn to branch the chat into a parallel copy without losing a word of the original.</p>
       </div>
     </details>
 
     <details class="accordion">
-      <summary>4. Hands-Free Voice: Calls, Car, Walking &amp; Gardening</summary>
+      <summary>4. Data Visualization (<span class="cmd">/generative_ui</span>) &amp; <span class="cmd">/browser</span></summary>
       <div class="accordion-body">
-        <p>Press <span class="kbd">Ctrl + M</span> on PC after a call to turn raw thoughts into suitability file notes, or click <strong>Start Voice mode</strong> for two-way live speech. Away from your desk? Dictate ideas, reminders, or tasks on <strong>Antigravity Mobile</strong> while walking, gardening, or hands-free in the car.</p>
+        <p>Turn dense spreadsheets and pension packs into interactive <strong>charts, fee-drag comparisons, asset-mix breakdowns, and retirement timelines</strong> in the side panel (or export decks via Google Slides/Canva). Use <span class="cmd">/browser</span> to check live portals like <strong>Courts.ie</strong>, <strong>Revenue</strong>, or <strong>CentralBank.ie</strong>.</p>
       </div>
     </details>
 
-    <details class="accordion">
-      <summary>5. Data Visualization (<span class="cmd">/generative_ui</span>) &amp; <span class="cmd">/browser</span></summary>
-      <div class="accordion-body">
-        <p>Turn dense spreadsheets and pension packs into interactive <strong>charts, fee-drag comparisons, asset-mix breakdowns, and retirement timelines</strong> right in the side panel (or export client decks via Google Slides/Canva). Use <span class="cmd">/browser</span> to check live portals like <strong>Courts.ie</strong>, <strong>Revenue</strong>, or provider sites with live handoff anytime.</p>
-      </div>
-    </details>
-
-    <details class="accordion">
-      <summary>6. Teach Your House Style Once (<span class="cmd">/learn</span> &amp; <span class="cmd">/compact</span>)</summary>
-      <div class="accordion-body">
-        <p>Whenever you fix how Antigravity formats dates, euro amounts, or cautious advisory tone, run <span class="cmd">/learn</span> so it saves the preference automatically. On long chats that slow down, type <span class="cmd">/compact</span> to tidy memory cleanly without losing key facts. Also try picking <strong>Orchestrator</strong> in the model picker (<span class="kbd">Ctrl + /</span>) for fast, high-accuracy multi-file work.</p>
-      </div>
-    </details>
-
-    <!-- Make It Sound Like You: House Style Rule -->
+    <!-- House Style Rule -->
     <div class="card navy-left" style="margin-top: 14px;">
       <h3>Make It Sound Like <em>You</em> — Not an AI Robot (2-Minute Setup)</h3>
-      <p style="font-size: 14px;">Nothing screams “AI” faster than American spelling and clichés like <em>“delighted to navigate the landscape.”</em> Paste 2 or 3 of your own past emails once and save a permanent <strong>House Style Rule</strong> so every future draft matches your real voice:</p>
+      <p style="font-size: 14px;">Paste 2 or 3 of your own past emails once and save a permanent <strong>House Style Rule</strong> so every draft matches your real Irish voice—zero Americanisms or corporate fluff:</p>
       <div class="prompt-box">
         <div class="prompt-top">
           <span class="prompt-label">One-Time House Style Prompt</span>
@@ -1474,46 +1461,42 @@
       </div>
     </div>
 
-    <!-- When Something Goes Wrong: 30-Second Unstuck Box -->
-    <div class="card ice" style="margin-top: 12px;">
+    <!-- Unstuck Guide -->
+    <div class="card ice">
       <h3>When Something Goes Wrong &mdash; 30-Second Unstuck Guide</h3>
-      <p style="font-size: 14px;">Every AI occasionally misunderstands or drifts. You’re always in charge—use these four instant escape hatches:</p>
       <ul class="clean">
-        <li><strong>Heading in the wrong direction?</strong> Click the red <strong>Cancel</strong> square immediately—your saved Artifacts stay intact so you can redirect in smaller steps.</li>
-        <li><strong>Answer sounds shaky or vague?</strong> Don’t argue—just type: <em>“Quote the exact filename, sentence, and page # for every figure here, or remove it.”</em></li>
-        <li><strong>Long chat getting sluggish or forgetful?</strong> Type <span class="cmd">/compact</span> to tidy memory cleanly, or start a fresh chat and attach your finished Artifact.</li>
-        <li><strong>Not sure how to phrase a messy task?</strong> Type <em>“I’m stuck on [topic]—run <span class="cmd">/grill-me</span> and walk me through it one question at a time.”</em></li>
+        <li><strong>Drifting off track?</strong> Click the red <strong>Cancel</strong> square—your saved Artifacts stay safe so you can redirect cleanly.</li>
+        <li><strong>Answer sounds shaky?</strong> Type: <em>“Quote the exact filename, sentence, and page # for every figure here, or remove it.”</em></li>
+        <li><strong>Long chat getting slow?</strong> Type <span class="cmd">/compact</span> to tidy memory, or open a fresh chat with your saved Artifact. Also pick <strong>Orchestrator</strong> (<span class="kbd">Ctrl + /</span>) for fast, accurate multi-file work.</li>
+        <li><strong>Unsure what to type?</strong> Say <em>“I’m stuck on [topic]—run <span class="cmd">/grill-me</span> and walk me through it one question at a time.”</em></li>
       </ul>
     </div>
 
-    <!-- Eliminating Everyday Friction -->
-    <div class="card gold" style="margin-top: 12px;">
+    <!-- Eliminating Friction -->
+    <div class="card gold">
       <h3>5 Habits That Eliminate Everyday Friction</h3>
-      <p style="font-size: 14px;">The biggest win isn’t one fancy prompt—it’s removing the tiny daily drag that drains your energy:</p>
       <ul class="clean">
-        <li><strong>Talk, don’t type:</strong> Use <span class="kbd">Ctrl + M</span> on PC or your phone mic while walking, gardening, or hands-free in the car. Messy spoken thoughts turn into clean emails, reminders, and file notes.</li>
-        <li><strong>Never stare at a blank page:</strong> Give Antigravity 3 rough bullet points (<em>“Say X, keep it warm, ask for their latest pension statement”</em>) and edit the draft instead of writing from scratch.</li>
-        <li><strong>Dump first, organise later:</strong> Drop messy PDFs, letters, and screenshots into one folder and tell Antigravity to rename, date-sort, and summarise the whole pile for you.</li>
-        <li><strong>Stop copy-pasting between apps:</strong> Connect Gmail, Calendar, Drive, Docs, and Canva once—then let Antigravity read your inbox, check free slots, and save drafts directly where you work.</li>
-        <li><strong>Offload memory immediately:</strong> The moment a follow-up pops into your head, type <span class="cmd">/schedule</span> (<em>“in 4 days check if the provider replied”</em>) so your brain stays clear.</li>
+        <li><strong>Talk, don’t type:</strong> Use <span class="kbd">Ctrl + M</span> on PC or your phone mic while walking, gardening, or in the car.</li>
+        <li><strong>Never stare at a blank page:</strong> Give 3 rough bullets and edit the draft instead of writing from scratch.</li>
+        <li><strong>Dump first, organise later:</strong> Drop messy PDFs, letters, and photos into one folder and let Antigravity index everything.</li>
+        <li><strong>Stop copy-pasting between apps:</strong> Connect Gmail, Calendar, Drive, Docs, and Canva once.</li>
+        <li><strong>Offload memory instantly:</strong> Drop every follow-up into <span class="cmd">/schedule</span> so your head stays clear.</li>
       </ul>
     </div>
 
-    <!-- Quality Check, GDPR & Legal Privilege -->
-    <div class="card sage" style="margin-top: 12px;">
+    <!-- Quality, GDPR & Privilege -->
+    <div class="card sage">
       <h3>Advisor Quality, GDPR &amp; Legal Privilege Checklist</h3>
-      <p style="font-size: 14px;">Treat Antigravity like a brilliant senior paraplanner: let it do 90% of the legwork, while <em>you</em> remain the regulated signatory.</p>
       <ul class="clean check">
-        <li><strong>Isolate legal privilege &amp; client matters:</strong> Keep solicitor-privileged files and separate clients in dedicated <strong>Projects</strong> so folders never mix.</li>
-        <li><strong>Anonymise when extra cautious (GDPR):</strong> For sensitive exploratory drafts, swap names for <em>Client A / Policy 1</em> before pasting—or work directly in isolated local PC folders.</li>
-        <li><strong>Spot-check every € figure &amp; date:</strong> Demand filename + page # citations and verify Irish statutory/tax/court rules on official sources (<strong>Revenue.ie</strong>, <strong>Courts.ie</strong>, <strong>CentralBank.ie</strong>) or with your solicitor.</li>
-        <li><strong>Separate facts from gaps:</strong> Insist on a dedicated “Needs Proof / Unverified” section and ask for tables over long prose.</li>
+        <li><strong>Isolate legal privilege &amp; client matters:</strong> Keep solicitor-privileged files and separate clients in dedicated <strong>Projects</strong>.</li>
+        <li><strong>Anonymise when extra cautious (GDPR):</strong> Swap names for <em>Client A / Policy 1</em> on exploratory drafts—or work in isolated local PC folders.</li>
+        <li><strong>Spot-check every € figure &amp; date:</strong> Demand filename + page # citations and verify Irish rules on <strong>Revenue.ie</strong>, <strong>Courts.ie</strong>, and <strong>CentralBank.ie</strong> (or with your solicitor).</li>
         <li><strong>Keep external email strictly draft-only:</strong> Review tone, attachments, and recipients yourself before clicking Send.</li>
       </ul>
     </div>
   </section>
 
-  <!-- ==================== SECTION 5: TRY THIS WEEK ==================== -->
+  <!-- ==================== PART 6: TRY THIS WEEK ==================== -->
   <section id="try-it">
     <div class="section-kicker">Part 6 &bull; Interactive Starter Checklist</div>
     <h2 class="section-title">7 Things to Try This Week</h2>
@@ -1555,46 +1538,29 @@
       </div>
     </div>
 
-    <!-- Shortcuts -->
     <h3 style="font-family: 'Iowan Old Style', Georgia, serif; color: var(--navy); font-size: 18px; margin: 20px 0 8px;">Essential PC Shortcuts (Windows / Mac)</h3>
     <div class="shortcuts-box">
-      <div>
-        <div class="sc-label">Dictate by Voice</div>
-        <div class="sc-keys">Ctrl + M</div>
-      </div>
-      <div>
-        <div class="sc-label">Search Past Chats</div>
-        <div class="sc-keys">Ctrl + K / Cmd + K</div>
-      </div>
-      <div>
-        <div class="sc-label">Quote Highlighted Text</div>
-        <div class="sc-keys">Ctrl + L / Cmd + L</div>
-      </div>
-      <div>
-        <div class="sc-label">New Conversation</div>
-        <div class="sc-keys">Ctrl + N / Cmd + N</div>
-      </div>
-      <div>
-        <div class="sc-label">Open Settings</div>
-        <div class="sc-keys">Ctrl + , / Cmd + ,</div>
-      </div>
-      <div>
-        <div class="sc-label">Switch Model</div>
-        <div class="sc-keys">Ctrl + / / Cmd + /</div>
-      </div>
+      <div><div class="sc-label">Dictate by Voice</div><div class="sc-keys">Ctrl + M</div></div>
+      <div><div class="sc-label">Search Past Chats</div><div class="sc-keys">Ctrl + K / Cmd + K</div></div>
+      <div><div class="sc-label">Quote Highlighted Text</div><div class="sc-keys">Ctrl + L / Cmd + L</div></div>
+      <div><div class="sc-label">New Conversation</div><div class="sc-keys">Ctrl + N / Cmd + N</div></div>
+      <div><div class="sc-label">Open Settings</div><div class="sc-keys">Ctrl + , / Cmd + ,</div></div>
+      <div><div class="sc-label">Switch Model</div><div class="sc-keys">Ctrl + / / Cmd + /</div></div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <p style="margin: 0 0 8px;"><strong>Levelling Up for the Agentic Age &bull; Google Antigravity Guide</strong></p>
+  <p style="margin: 0 0 8px;"><strong>Levelling Up for the Agentic Age &bull; A Financial Advisor’s Google AI Guide</strong></p>
   <p style="margin: 0;">
     <a href="./Antigravity_Financial_Advisor_Playbook.pdf" download>Download 4-Page Print PDF</a>
     &nbsp;&bull;&nbsp;
-    <a href="https://antigravity.google/download" target="_blank" rel="noopener">Download Antigravity</a>
+    <a href="https://antigravity.google/download" target="_blank" rel="noopener">Antigravity</a>
     &nbsp;&bull;&nbsp;
-    <a href="https://antigravity.google/docs/learn/knowledge-work" target="_blank" rel="noopener">Official Docs</a>
+    <a href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM</a>
+    &nbsp;&bull;&nbsp;
+    <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>
   </p>
 </footer>
 
@@ -1635,7 +1601,7 @@
       mode: '/automation  &  /schedule',
       think: 'Think of it as: A recurring morning assistant + instant reminders.',
       desc: 'Use /automation for daily 7:30 AM inbox/deadline briefs and Friday provider chasers; use /schedule for quick one-off reminders inside a chat.',
-      tip: 'Try: “/automation every weekday at 7:30am, check Gmail & Calendar for urgent deadlines and draft replies (never send).”'
+      tip: 'Try: “/schedule in 3 days check if [Name] replied—if not, draft a polite follow-up.”'
     },
     workflow: {
       mode: '/run-workflow (Batch Audit)',
@@ -1684,7 +1650,7 @@
   });
 
   // 3. Interactive Checklist with localStorage
-  const STORAGE_KEY = 'agy_advisor_try_v1';
+  const STORAGE_KEY = 'agy_advisor_try_v2';
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
 
@@ -1713,10 +1679,10 @@
 
   // 4. Active Nav Pill on Scroll
   const navPills = document.querySelectorAll('.nav-pill');
-  const sections = ['start', 'toolkit', 'playbooks', 'automations', 'gems', 'try-it'].map(id => document.getElementById(id));
+  const sections = ['intro', 'setup', 'playbooks', 'automations', 'gems', 'try-it'].map(id => document.getElementById(id));
   window.addEventListener('scroll', () => {
     const y = window.scrollY + 110;
-    let current = 'start';
+    let current = 'intro';
     sections.forEach(sec => {
       if (sec && sec.offsetTop <= y) current = sec.id;
     });
