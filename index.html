@@ -1260,7 +1260,7 @@
 
     <div class="hero-actions">
       <a class="btn btn-gold" href="#try-it">7 Things to Try First</a>
-      <a class="btn btn-ghost" href="./Antigravity_Financial_Advisor_Playbook.pdf" download>Download 14-Page Illustrated PDF</a>
+      <a class="btn btn-ghost" href="./Antigravity_Financial_Advisor_Playbook.pdf" download>Download 15-Page Illustrated PDF</a>
     </div>
   </div>
 </header>
@@ -1273,6 +1273,7 @@
       <a class="nav-pill" href="#plugins">Plugins</a>
       <a class="nav-pill" href="#commands">Commands</a>
       <a class="nav-pill" href="#playbooks">Playbooks</a>
+      <a class="nav-pill" href="#mini-apps">Apps</a>
       <a class="nav-pill" href="#automations">Swarms</a>
       <a class="nav-pill" href="#gems">Tips</a>
       <a class="nav-pill" href="#whats-next">Next</a>
@@ -1884,9 +1885,157 @@
     </div>
   </section>
 
-  <!-- ==================== PART 4: SWARMS, AUTOMATIONS & PATTERNS ==================== -->
+  <!-- ==================== PART 6: HTML ARTIFACTS & ON-THE-FLY MINI-APPS ==================== -->
+  <section id="mini-apps">
+    <div class="section-kicker">Part 6 &bull; Zero-Code Interactive Tools</div>
+    <h2 class="section-title">HTML Artifacts &amp; On-the-Fly Mini-Apps</h2>
+    <p class="section-intro">One of Antigravity’s most overlooked superpowers: it doesn’t just write emails and summaries—it builds <strong>working, interactive calculators, visual dashboards, searchable case viewers, and mobile web pages on the fly</strong> in under 60 seconds. <em>(In fact, the interactive page you are reading right now was built this exact way.)</em></p>
+
+    <!-- Visual SVG Mockup: Interactive ARF Calculator Mini-App -->
+    <div class="diagram-wrap">
+      <div class="diagram-caption">Example On-the-Fly Mini-App: Live Client ARF Drawdown Simulator (Runs Offline on Your PC)</div>
+      <svg viewBox="0 0 640 216" role="img" aria-label="Wireframe mockup of an interactive HTML mini-app built in Antigravity showing sliders for ARF pot, drawdown rate, and growth rate alongside a live projection chart">
+        <!-- Browser Window Frame -->
+        <rect x="8" y="6" width="624" height="204" rx="12" fill="#FFFFFF" stroke="#D2E3FC" stroke-width="1.6"/>
+        <!-- Top Chrome Bar -->
+        <rect x="8" y="6" width="624" height="30" rx="12" fill="#F0F4F9"/>
+        <rect x="8" y="24" width="624" height="12" fill="#F0F4F9"/>
+        <line x1="8" y1="36" x2="632" y2="36" stroke="#E0E3E7" stroke-width="1"/>
+        <circle cx="26" cy="21" r="4.5" fill="#EA4335"/>
+        <circle cx="40" cy="21" r="4.5" fill="#FBBC04"/>
+        <circle cx="54" cy="21" r="4.5" fill="#34A853"/>
+        <rect x="76" y="13" width="290" height="16" rx="8" fill="#FFFFFF" stroke="#E0E3E7"/>
+        <text x="90" y="24" font-family="SF Mono,Menlo,monospace" font-size="9.2" fill="#5F6368">ARF_Client_Explorer.html  •  100% Offline &amp; Private</text>
+        <rect x="536" y="12" width="84" height="18" rx="9" fill="#1A73E8"/>
+        <text x="578" y="24" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.2" font-weight="700" fill="#FFFFFF">Print to PDF</text>
+
+        <!-- Left Controls Panel (Sliders) -->
+        <rect x="22" y="48" width="236" height="148" rx="10" fill="#F8F9FA" stroke="#E0E3E7"/>
+        <text x="36" y="68" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#1A73E8" letter-spacing="0.4">LIVE MEETING SLIDERS</text>
+
+        <!-- Slider 1 -->
+        <text x="36" y="89" font-family="-apple-system,sans-serif" font-size="10" font-weight="600" fill="#1F1F1F">Starting ARF Pot</text>
+        <text x="244" y="89" text-anchor="end" font-family="SF Mono,Menlo,monospace" font-size="10" font-weight="700" fill="#1A73E8">€450,000</text>
+        <rect x="36" y="96" width="208" height="5" rx="2.5" fill="#D2E3FC"/>
+        <rect x="36" y="96" width="128" height="5" rx="2.5" fill="#1A73E8"/>
+        <circle cx="164" cy="98.5" r="6" fill="#FFFFFF" stroke="#1A73E8" stroke-width="2.2"/>
+
+        <!-- Slider 2 -->
+        <text x="36" y="125" font-family="-apple-system,sans-serif" font-size="10" font-weight="600" fill="#1F1F1F">Annual Drawdown</text>
+        <text x="244" y="125" text-anchor="end" font-family="SF Mono,Menlo,monospace" font-size="10" font-weight="700" fill="#1A73E8">5.0% / yr</text>
+        <rect x="36" y="132" width="208" height="5" rx="2.5" fill="#D2E3FC"/>
+        <rect x="36" y="132" width="96" height="5" rx="2.5" fill="#1A73E8"/>
+        <circle cx="132" cy="134.5" r="6" fill="#FFFFFF" stroke="#1A73E8" stroke-width="2.2"/>
+
+        <!-- Slider 3 -->
+        <text x="36" y="161" font-family="-apple-system,sans-serif" font-size="10" font-weight="600" fill="#1F1F1F">Annual AMC Fee</text>
+        <text x="244" y="161" text-anchor="end" font-family="SF Mono,Menlo,monospace" font-size="10" font-weight="700" fill="#137333">0.85%</text>
+        <rect x="36" y="168" width="208" height="5" rx="2.5" fill="#CEEAD6"/>
+        <rect x="36" y="168" width="76" height="5" rx="2.5" fill="#137333"/>
+        <circle cx="112" cy="170.5" r="6" fill="#FFFFFF" stroke="#137333" stroke-width="2.2"/>
+
+        <!-- Right Chart & KPI Panel -->
+        <rect x="272" y="48" width="346" height="44" rx="8" fill="#E6F4EA" stroke="#CEEAD6"/>
+        <text x="286" y="66" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#137333">YEAR 1 INCOME</text>
+        <text x="286" y="83" font-family="Plus Jakarta Sans,sans-serif" font-size="13.5" font-weight="800" fill="#1F1F1F">€22,500 / yr</text>
+        <line x1="418" y1="56" x2="418" y2="84" stroke="#CEEAD6" stroke-width="1.2"/>
+        <text x="434" y="66" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#137333">POT AT AGE 85 (NET)</text>
+        <text x="434" y="83" font-family="Plus Jakarta Sans,sans-serif" font-size="13.5" font-weight="800" fill="#1F1F1F">€386,400</text>
+
+        <!-- Bar Chart Area -->
+        <rect x="272" y="100" width="346" height="96" rx="8" fill="#FFFFFF" stroke="#E0E3E7"/>
+        <text x="286" y="116" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#444746">PROJECTED FUND VALUE BY AGE (INSTANT UPDATE)</text>
+        <!-- Bars -->
+        <rect x="292" y="128" width="34" height="50" rx="4" fill="#1A73E8"/>
+        <rect x="342" y="131" width="34" height="47" rx="4" fill="#1A73E8" opacity="0.88"/>
+        <rect x="392" y="135" width="34" height="43" rx="4" fill="#1A73E8" opacity="0.78"/>
+        <rect x="442" y="140" width="34" height="38" rx="4" fill="#1A73E8" opacity="0.68"/>
+        <rect x="492" y="144" width="34" height="34" rx="4" fill="#34A853" opacity="0.85"/>
+        <rect x="542" y="149" width="34" height="29" rx="4" fill="#34A853"/>
+        <text x="309" y="190" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#5F6368">Age 65</text>
+        <text x="359" y="190" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#5F6368">Age 70</text>
+        <text x="409" y="190" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#5F6368">Age 75</text>
+        <text x="459" y="190" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#5F6368">Age 80</text>
+        <text x="509" y="190" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#5F6368">Age 85</text>
+        <text x="559" y="190" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#5F6368">Age 90</text>
+      </svg>
+    </div>
+
+    <!-- How to Build & Run One in 3 Zero-Code Steps -->
+    <div class="card navy-left">
+      <span class="tag">How It Works &bull; Zero Coding Required</span>
+      <h3>Build a Working Mini-App in 3 Simple Steps</h3>
+      <ul class="clean">
+        <li><strong>1. Pick instant widget or standalone file:</strong> Type <span class="cmd">/generative_ui</span> to render an interactive chart or calculator <strong>directly inside your chat</strong>—or say <em>“Save this as a single self-contained HTML file in my folder”</em> so you have a permanent mini-app you can double-click anytime in Chrome or Edge.</li>
+        <li><strong>2. Refine it live like a whiteboard:</strong> Don’t touch a single line of code. Just reply in plain English: <em>“Add a slider for annual AMC from 0.5% to 2.0%,” “Use euro (€) formatting,” “Add a search box,”</em> or <em>“Include a clean Print to PDF button.”</em></li>
+        <li><strong>3. Present, save offline, or share a link:</strong> Screen-share it live on a client call so they can <em>see</em> the numbers move, keep private client apps 100% offline on your PC, or ask Antigravity to publish a generic guide or checklist to a free mobile link (like GitHub Pages).</li>
+      </ul>
+    </div>
+
+    <!-- 6 High-Impact Advisor Use Cases -->
+    <div class="card">
+      <span class="tag">6 Pragmatic Use Cases</span>
+      <h3>What Financial Advisors Build On the Fly</h3>
+      <div class="grid-responsive cols-2" style="margin-top: 8px;">
+        <div class="mini-card">
+          <div class="mini-time">Use Case 1 &bull; Client Meetings</div>
+          <div class="mini-title">Live Sliders Beat Spreadsheets</div>
+          <p>Build an <strong>ARF 4%/5% Drawdown Simulator</strong>, a <strong>PRSA Director Tax-Relief Visualiser</strong>, or a <strong>20-Year Fee Drag Comparator</strong> you can adjust live on screen while talking.</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-time">Use Case 2 &bull; Annual Reviews</div>
+          <div class="mini-title">1-Page Interactive Portfolio Dashboard</div>
+          <p>Drop 5 provider PDFs into chat and generate a crisp visual summary with asset-mix charts, ongoing charges, risk profile, and a <strong>Print to PDF</strong> button for the client file.</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-time">Use Case 3 &bull; Irish Legal Prep</div>
+          <div class="mini-title">Searchable Chronology &amp; Exhibit Explorer</div>
+          <p>Turn a 100-row timeline into a fast offline HTML viewer with instant search and filter buttons (<em>Date Range / Party / Disputed Items Only</em>) to pull up facts in 2 seconds with your solicitor.</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-time">Use Case 4 &bull; Practice Control</div>
+          <div class="mini-title">Traffic-Light Deadlines &amp; Agencies Radar</div>
+          <p>Turn your Master Obligations CSV into a colour-coded tracker (Red &lt; 30 days, Amber &lt; 60 days, Green = clear) with interactive checkboxes saved right in your browser.</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-time">Use Case 5 &bull; Attracting Clients</div>
+          <div class="mini-title">Interactive Guides &amp; Lead-Magnet Checklists</div>
+          <p>Create sleek mobile-ready explainers (e.g., <em>“Irish Director’s Pre-October Pension Checklist”</em> or <em>“ARF vs. Annuity in 3 Minutes”</em>) that clients bookmark and forward to friends.</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-time">Use Case 6 &bull; 60-Second Helpers</div>
+          <div class="mini-title">Custom Micro-Tools Without Excel Errors</div>
+          <p>Need a quick <em>“Retire at 60 vs. 65”</em> comparison, a <em>CAT Gift/Inheritance Threshold Estimator</em>, or a <em>Client Document Readiness Checker</em>? Describe it once and use it immediately.</p>
+        </div>
+      </div>
+
+      <!-- 2 Ready-to-Use Copy-Paste Prompts -->
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Prompt 1 &bull; Offline Client Calculator App</span>
+          <button class="copy-btn" data-copy>Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Build a single self-contained HTML app called ARF_Explorer.html that runs 100% offline in Chrome/Edge with no external dependencies. Include sliders for Starting Pot (€), Annual Drawdown (4% to 8%), Expected Return (%), and Annual AMC Fee (%), plus a live bar chart from age 65 to 90, Year-1 euro income, projected pot at 85, and a clean ‘Print / Save as PDF’ button. Keep it calm, mobile-friendly, and jargon-free.</p>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Prompt 2 &bull; Searchable Chronology / Tracker Viewer</span>
+          <button class="copy-btn" data-copy>Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Take our Timeline Artifact / Obligations CSV and turn it into a clean, offline single-file HTML viewer I can double-click on my PC. Add a live keyword search box, filter pills (All / Urgent / Financial / Solicitor / Disputed), expandable source citations (filename &amp; page #), and a Print Summary view.</p>
+      </div>
+    </div>
+
+    <!-- Privacy & GDPR Advantage -->
+    <div class="card sage">
+      <p style="font-size: 13.8px; margin: 0;"><strong>Why standalone HTML files are a GDPR dream:</strong> A single-file <span class="cmd">.html</span> app saved in your local folder opens straight in Chrome or Edge <strong>with zero internet connection and zero cloud server</strong>—every client euro figure stays strictly on your own PC. Only publish generic, anonymised guides or calculators to a public link.</p>
+    </div>
+  </section>
+
+  <!-- ==================== PART 7: SWARMS, AUTOMATIONS & PATTERNS ==================== -->
   <section id="automations">
-    <div class="section-kicker">Part 6 &bull; Delegation &amp; Visual Patterns</div>
+    <div class="section-kicker">Part 7 &bull; Delegation &amp; Visual Patterns</div>
     <h2 class="section-title">Swarms, Automations &amp; Choosing the Right Mode</h2>
     <p class="section-intro">Tap what you’re trying to do below to see the exact Antigravity pattern to use:</p>
 
@@ -2099,9 +2248,9 @@
     </div>
   </section>
 
-  <!-- ==================== PART 5: HIDDEN GEMS, HOUSE STYLE & SAFEGUARDS ==================== -->
+  <!-- ==================== PART 8: HIDDEN GEMS, HOUSE STYLE & SAFEGUARDS ==================== -->
   <section id="gems">
-    <div class="section-kicker">Part 7 &bull; Power Habits &amp; Confidence</div>
+    <div class="section-kicker">Part 8 &bull; Power Habits &amp; Confidence</div>
     <h2 class="section-title">Hidden Gems, House Style &amp; Staying Safe</h2>
     <p class="section-intro">Tap any overlooked feature below to expand—plus your one-time voice rule, 30-second unstuck guide, and GDPR checklist.</p>
 
@@ -2181,9 +2330,9 @@
     </div>
   </section>
 
-  <!-- ==================== PART 7B: WHAT'S COMING NEXT ==================== -->
+  <!-- ==================== PART 9: WHAT'S COMING NEXT ==================== -->
   <section id="whats-next">
-    <div class="section-kicker">Part 8 &bull; Looking Ahead</div>
+    <div class="section-kicker">Part 9 &bull; Looking Ahead</div>
     <h2 class="section-title">What to Expect Over the Next Few Months</h2>
     <p class="section-intro">This ecosystem is moving fast. Building simple habits today—organising folders, saving your House Style Rule, and using one automation—means you automatically benefit as every upgrade below lands:</p>
 
@@ -2221,9 +2370,9 @@
     </div>
   </section>
 
-  <!-- ==================== PART 6: TRY THIS WEEK ==================== -->
+  <!-- ==================== PART 10: TRY THIS WEEK ==================== -->
   <section id="try-it">
-    <div class="section-kicker">Part 9 &bull; Interactive Starter Checklist</div>
+    <div class="section-kicker">Part 10 &bull; Interactive Starter Checklist</div>
     <h2 class="section-title">7 Things to Try This Week</h2>
     <p class="section-intro">Tap each quick win as you try it—your progress saves automatically on your phone.</p>
 
@@ -2255,7 +2404,7 @@
       </div>
       <div class="check-item" data-id="try6">
         <span class="check-box"></span>
-        <div class="check-body"><strong>6. Visualize client data (<span class="cmd">/generative_ui</span>):</strong> Turn pension pots, ongoing fees &amp; retirement dates into an interactive chart in the side panel.</div>
+        <div class="check-body"><strong>6. Build a 60-second mini-app (<span class="cmd">/generative_ui</span> or <span class="cmd">.html</span>):</strong> Turn pension pots, fees &amp; drawdown rates into an interactive slider calculator or visual dashboard you can run offline on your PC.</div>
       </div>
       <div class="check-item" data-id="try7">
         <span class="check-box"></span>
@@ -2279,7 +2428,7 @@
 <footer>
   <p style="margin: 0 0 8px;"><strong>Levelling Up for the Agentic Age &bull; A Financial Advisor’s Google AI Guide</strong></p>
   <p style="margin: 0;">
-    <a href="./Antigravity_Financial_Advisor_Playbook.pdf" download>Download 14-Page Illustrated PDF</a>
+    <a href="./Antigravity_Financial_Advisor_Playbook.pdf" download>Download 15-Page Illustrated PDF</a>
     &nbsp;&bull;&nbsp;
     <a href="https://antigravity.google/download" target="_blank" rel="noopener">Antigravity</a>
     &nbsp;&bull;&nbsp;
@@ -2501,7 +2650,7 @@
   const navRail = document.getElementById('navRail');
   const navScroll = document.getElementById('navScroll');
   const navPills = Array.from(document.querySelectorAll('.nav-pill'));
-  const sections = ['intro', 'setup', 'plugins', 'commands', 'playbooks', 'automations', 'gems', 'whats-next', 'try-it'].map(id => document.getElementById(id));
+  const sections = ['intro', 'setup', 'plugins', 'commands', 'playbooks', 'mini-apps', 'automations', 'gems', 'whats-next', 'try-it'].map(id => document.getElementById(id));
   const progressBar = document.getElementById('readProgress');
   const fab = document.getElementById('backToTop');
   let lastActive = 'intro';
