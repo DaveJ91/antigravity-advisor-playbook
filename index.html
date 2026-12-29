@@ -1090,46 +1090,197 @@
     100% { transform: translateX(260%); }
   }
 
-  /* Prevent layout shift & smooth image decode + subtle living motion */
+  /* Prevent layout shift & smooth image decode + pixel-locked SVG motion stage */
   .hero-art,
   .figure-card {
     position: relative;
   }
 
-  .art-frame {
+  .art-stage {
     position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
+    background: #F4F1EA;
   }
 
-  .hero-art img,
-  .figure-card img {
-    aspect-ratio: 16 / 9;
+  .art-stage-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+  }
+
+  .art-stage img {
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     background: linear-gradient(90deg, #F0F4F9 25%, #E8EEF7 50%, #F0F4F9 75%);
     background-size: 200% 100%;
-    transition: opacity 0.45s var(--md-ease-decel), transform 1.1s var(--md-ease-decel);
-    will-change: transform;
+    transition: opacity 0.45s var(--md-ease-decel);
+  }
+
+  .art-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
   }
 
   .hero-art img.img-pending,
   .figure-card img.img-pending {
     opacity: 0;
-    transform: scale(1.04);
     animation: shimmer 1.4s infinite linear;
   }
 
-  /* Gentle editorial breathing zoom on loaded illustrations */
-  body.is-ready .hero-art img:not(.img-pending) {
+  /* Gentle editorial breathing zoom applied to BOTH image + locked SVG overlay together */
+  body.is-ready .hero-art .art-stage-inner {
     animation: gentleKenBurns 18s ease-in-out infinite alternate;
   }
 
-  .figure-card.in-view img:not(.img-pending) {
+  .figure-card.in-view .art-stage-inner {
     animation: gentleKenBurns 20s ease-in-out infinite alternate;
   }
 
   @keyframes gentleKenBurns {
     0% { transform: scale(1.0) translate3d(0, 0, 0); }
-    100% { transform: scale(1.036) translate3d(0, -4px, 0); }
+    100% { transform: scale(1.032) translate3d(0, -3px, 0); }
+  }
+
+  /* ==================== ILLUSTRATION SCENE ANIMATIONS ==================== */
+  .ill-flow {
+    stroke-dasharray: 14 14;
+    animation: illFlow 1.8s linear infinite;
+  }
+  .ill-flow-slow {
+    stroke-dasharray: 10 18;
+    animation: illFlow 2.8s linear infinite;
+  }
+  @keyframes illFlow {
+    from { stroke-dashoffset: 56; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .ill-steam {
+    stroke-dasharray: 42 36;
+    animation: illSteamRise 3.8s ease-in-out infinite;
+    opacity: 0.55;
+  }
+  .ill-steam-2 { animation-delay: 1.2s; }
+  .ill-steam-3 { animation-delay: 2.4s; }
+  @keyframes illSteamRise {
+    0% { transform: translateY(10px); opacity: 0; }
+    35% { opacity: 0.62; }
+    75% { opacity: 0.35; }
+    100% { transform: translateY(-28px); opacity: 0; }
+  }
+
+  .ill-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: illRingExpand 2.8s ease-out infinite;
+  }
+  .ill-ring-d1 { animation-delay: 0.7s; }
+  .ill-ring-d2 { animation-delay: 1.4s; }
+  @keyframes illRingExpand {
+    0% { transform: scale(0.92); opacity: 0.75; }
+    80% { transform: scale(1.55); opacity: 0; }
+    100% { transform: scale(1.55); opacity: 0; }
+  }
+
+  .ill-twinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: illTwinkle 2.6s ease-in-out infinite;
+  }
+  .ill-twinkle-2 { animation-delay: 0.85s; }
+  .ill-twinkle-3 { animation-delay: 1.7s; }
+  @keyframes illTwinkle {
+    0%, 100% { transform: scale(0.82) rotate(0deg); opacity: 0.3; }
+    50% { transform: scale(1.22) rotate(22deg); opacity: 0.95; }
+  }
+
+  .ill-wave {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: illWavePulse 2.4s ease-out infinite;
+  }
+  .ill-wave-2 { animation-delay: 0.45s; }
+  .ill-wave-3 { animation-delay: 0.9s; }
+  @keyframes illWavePulse {
+    0% { transform: scale(0.92) translateY(6px); opacity: 0; }
+    35% { opacity: 0.85; }
+    100% { transform: scale(1.16) translateY(-10px); opacity: 0; }
+  }
+
+  .ill-type-line {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: illType 4.2s ease-in-out infinite;
+  }
+  .ill-type-2 { animation-delay: 0.55s; }
+  .ill-type-3 { animation-delay: 1.1s; }
+  .ill-type-4 { animation-delay: 1.65s; }
+  @keyframes illType {
+    0%, 12% { transform: scaleX(0.08); opacity: 0.25; }
+    45%, 82% { transform: scaleX(1); opacity: 0.85; }
+    100% { transform: scaleX(0.08); opacity: 0.25; }
+  }
+
+  .ill-mote {
+    animation: illMoteFloat 6.5s ease-in-out infinite;
+  }
+  .ill-mote-2 { animation-delay: 1.4s; animation-duration: 7.4s; }
+  .ill-mote-3 { animation-delay: 2.8s; animation-duration: 5.8s; }
+  .ill-mote-4 { animation-delay: 4.1s; animation-duration: 6.9s; }
+  @keyframes illMoteFloat {
+    0%, 100% { transform: translate(0, 0) scale(0.9); opacity: 0.25; }
+    50% { transform: translate(18px, -16px) scale(1.25); opacity: 0.82; }
+  }
+
+  .ill-bar-glow {
+    animation: illBarGlow 2.8s ease-in-out infinite;
+  }
+  .ill-bar-glow-2 { animation-delay: 0.55s; }
+  .ill-bar-glow-3 { animation-delay: 1.1s; }
+  @keyframes illBarGlow {
+    0%, 100% { opacity: 0.04; }
+    50% { opacity: 0.36; }
+  }
+
+  .ill-card-glow {
+    animation: illCardGlow 3.6s ease-in-out infinite;
+  }
+  .ill-card-glow-2 { animation-delay: 1.2s; }
+  @keyframes illCardGlow {
+    0%, 100% { opacity: 0.08; }
+    50% { opacity: 0.65; }
+  }
+
+  .ill-glint {
+    animation: illGlint 3.6s ease-in-out infinite;
+  }
+  @keyframes illGlint {
+    0%, 60%, 100% { opacity: 0; transform: translate(-18px, -18px); }
+    75% { opacity: 0.8; }
+    90% { opacity: 0; transform: translate(18px, 18px); }
+  }
+
+  .ill-check-seq {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: illCheckGlow 4.4s ease-in-out infinite;
+  }
+  .ill-cs-1 { animation-delay: 0s; }
+  .ill-cs-2 { animation-delay: 0.8s; }
+  .ill-cs-3 { animation-delay: 1.6s; }
+  .ill-cs-4 { animation-delay: 2.4s; }
+  @keyframes illCheckGlow {
+    0%, 18%, 100% { transform: scale(0.8); opacity: 0.15; }
+    9% { transform: scale(1.35); opacity: 0.95; }
   }
 
   /* Light sheen sweep when illustrations enter view */
@@ -1583,6 +1734,7 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+    .art-overlay { display: none !important; }
     .reveal, body.is-loading .hero-inner > * {
       opacity: 1 !important;
       transform: none !important;
@@ -1615,7 +1767,62 @@
     <p>When paperwork piles up, solicitor letters demand precision, Irish regulations shift, and admin steals your week, ordinary chat AI isn’t enough. Here is your visual, zero-coding guide to the agentic toolkit—and how to start in 15 minutes.</p>
 
     <figure class="hero-art">
-      <img src="./images/hero-agentic-desk.jpg" width="1200" height="675" decoding="async" fetchpriority="high" alt="Editorial illustration showing a chaotic stack of paper folders transforming into an organised laptop, smartphone, charts, golden timeline, and green checkmark">
+      <div class="art-stage">
+        <div class="art-stage-inner">
+          <img src="./images/hero-agentic-desk.jpg" width="1200" height="675" decoding="async" fetchpriority="high" alt="Editorial illustration showing a chaotic stack of paper folders transforming into an organised laptop, smartphone, charts, golden timeline, and green checkmark">
+          <svg class="art-overlay" viewBox="0 0 1200 675" aria-hidden="true">
+            <defs>
+              <linearGradient id="heroStreamGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#D49B38" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#D49B38" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#4285F4" stop-opacity="0"/>
+              </linearGradient>
+              <path id="heroDataArc" d="M 355 435 C 510 315, 650 325, 815 375"/>
+              <path id="heroTimePath" d="M 906 254 L 1095 254"/>
+            </defs>
+            <!-- Soft glowing data stream from paper folders to laptop -->
+            <use href="#heroDataArc" fill="none" stroke="url(#heroStreamGrad)" stroke-width="3" class="ill-flow-slow" opacity="0.72"/>
+            <circle r="5" fill="#F2B84B" opacity="0.9">
+              <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#heroDataArc"/></animateMotion>
+            </circle>
+            <circle r="3.5" fill="#4285F4" opacity="0.85">
+              <animateMotion dur="3.4s" begin="1.7s" repeatCount="indefinite"><mpath href="#heroDataArc"/></animateMotion>
+            </circle>
+
+            <!-- Living AI lines glowing softly on the tilted laptop screen -->
+            <g transform="rotate(6.5 912 382)" opacity="0.78">
+              <circle cx="834" cy="336" r="4" fill="#81C995" class="svg-dot-live"/>
+              <rect x="846" y="333" width="66" height="5" rx="2.5" fill="#8AB4F8" opacity="0.85"/>
+              <rect x="830" y="352" width="154" height="5.5" rx="2.7" fill="#D2E3FC" class="ill-type-line"/>
+              <rect x="830" y="368" width="128" height="5.5" rx="2.7" fill="#D2E3FC" class="ill-type-line ill-type-2"/>
+              <rect x="830" y="384" width="144" height="5.5" rx="2.7" fill="#8AB4F8" class="ill-type-line ill-type-3"/>
+              <rect x="830" y="400" width="96" height="5.5" rx="2.7" fill="#81C995" class="ill-type-line ill-type-4"/>
+              <rect x="830" y="422" width="44" height="10" rx="5" fill="#1A73E8" opacity="0.9"/>
+              <rect x="882" y="422" width="54" height="10" rx="5" fill="#34A853" opacity="0.85"/>
+            </g>
+
+            <!-- Travelling golden pulse along the timeline above the laptop -->
+            <circle r="5.5" fill="#FBBC04" opacity="0.95">
+              <animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#heroTimePath"/></animateMotion>
+            </circle>
+            <circle cx="1000" cy="254" r="10" fill="none" stroke="#D49B38" stroke-width="2" class="ill-ring"/>
+
+            <!-- Bar chart subtle living highlight bars -->
+            <rect x="952" y="170" width="13" height="32" rx="2" fill="#FFFFFF" class="ill-bar-glow"/>
+            <rect x="973" y="150" width="14" height="52" rx="2" fill="#FFF7DF" class="ill-bar-glow ill-bar-glow-2"/>
+            <rect x="1015" y="135" width="14" height="67" rx="2" fill="#E8F0FE" class="ill-bar-glow ill-bar-glow-3"/>
+
+            <!-- Pulsing emerald halo around the green checkmark circle -->
+            <circle cx="1101" cy="315" r="28" fill="none" stroke="#34A853" stroke-width="3" class="ill-ring"/>
+            <circle cx="1101" cy="315" r="28" fill="none" stroke="#81C995" stroke-width="2" class="ill-ring ill-ring-d1"/>
+
+            <!-- Gentle rising coffee steam curls -->
+            <path d="M 1084 432 Q 1077 416, 1085 402 T 1083 376" fill="none" stroke="#B7A99A" stroke-width="2.5" stroke-linecap="round" class="ill-steam"/>
+            <path d="M 1098 430 Q 1105 414, 1097 400 T 1099 372" fill="none" stroke="#B7A99A" stroke-width="2.5" stroke-linecap="round" class="ill-steam ill-steam-2"/>
+            <path d="M 1111 433 Q 1106 418, 1113 404 T 1110 380" fill="none" stroke="#B7A99A" stroke-width="2" stroke-linecap="round" class="ill-steam ill-steam-3"/>
+          </svg>
+        </div>
+      </div>
       <figcaption class="hero-art-cap">From scattered folders and late-evening admin &rarr; calm, cited timelines, visuals &amp; quiet autopilot</figcaption>
     </figure>
 
@@ -1686,7 +1893,50 @@
 
     <!-- Editorial Illustration: 4 Tools Ecosystem -->
     <figure class="figure-card">
-      <img src="./images/intro-tools-ecosystem.jpg" width="1200" height="675" decoding="async" alt="Four editorial vignettes: Gemini chat sparkle, NotebookLM open book with headphones and soundwaves, Antigravity folder with assistant orbs and checkmark shield, and Nano Banana design frame with charts and brush">
+      <div class="art-stage">
+        <div class="art-stage-inner">
+          <img src="./images/intro-tools-ecosystem.jpg" width="1200" height="675" decoding="async" alt="Four editorial vignettes: Gemini chat sparkle, NotebookLM open book with headphones and soundwaves, Antigravity folder with assistant orbs and checkmark shield, and Nano Banana design frame with charts and brush">
+          <svg class="art-overlay" viewBox="0 0 1200 675" aria-hidden="true">
+            <defs>
+              <path id="ecoFlow1" d="M 264 338 L 338 338"/>
+              <path id="ecoFlow2" d="M 576 338 L 646 338"/>
+              <path id="ecoFlow3" d="M 832 338 L 910 338"/>
+            </defs>
+            <!-- 1. Gemini twinkling sparkles -->
+            <path d="M 170 296 L 178 328 L 210 336 L 178 344 L 170 376 L 162 344 L 130 336 L 162 328 Z" fill="#FFE082" opacity="0.55" class="ill-twinkle"/>
+            <circle cx="238" cy="272" r="8" fill="none" stroke="#D49B38" stroke-width="2" class="ill-twinkle ill-twinkle-2"/>
+            <circle cx="94" cy="392" r="7" fill="none" stroke="#D49B38" stroke-width="2" class="ill-twinkle ill-twinkle-3"/>
+
+            <!-- 2. NotebookLM rising live podcast soundwaves -->
+            <path d="M 412 284 Q 435 266, 458 284" fill="none" stroke="#D49B38" stroke-width="3.5" stroke-linecap="round" class="ill-wave"/>
+            <path d="M 402 271 Q 435 247, 468 271" fill="none" stroke="#D49B38" stroke-width="3.5" stroke-linecap="round" class="ill-wave ill-wave-2"/>
+            <path d="M 392 258 Q 435 228, 478 258" fill="none" stroke="#D49B38" stroke-width="3" stroke-linecap="round" class="ill-wave ill-wave-3"/>
+
+            <!-- 3. Antigravity floating swarm orbs & emerald shield halo -->
+            <circle cx="734" cy="258" r="14" fill="none" stroke="#1A73E8" stroke-width="2.5" class="ill-ring"/>
+            <circle cx="777" cy="267" r="20" fill="none" stroke="#D49B38" stroke-width="2.5" class="ill-ring ill-ring-d1"/>
+            <circle cx="830" cy="294" r="14" fill="none" stroke="#34A853" stroke-width="2.5" class="ill-ring ill-ring-d2"/>
+            <circle cx="802" cy="392" r="30" fill="none" stroke="#34A853" stroke-width="3" class="ill-ring"/>
+
+            <!-- 4. Nano Banana chart shimmer & brush sparkle -->
+            <path d="M 1126 297 L 1129 306 L 1138 309 L 1129 312 L 1126 321 L 1123 312 L 1114 309 L 1123 306 Z" fill="#FBBC04" class="ill-twinkle ill-twinkle-2"/>
+            <rect x="956" y="346" width="13" height="30" rx="2" fill="#FFFFFF" class="ill-bar-glow"/>
+            <rect x="976" y="328" width="13" height="48" rx="2" fill="#FFFFFF" class="ill-bar-glow ill-bar-glow-2"/>
+            <rect x="996" y="310" width="13" height="66" rx="2" fill="#FFF8E1" class="ill-bar-glow ill-bar-glow-3"/>
+
+            <!-- Flowing glowing dots connecting all 4 tools in sequence -->
+            <circle r="5" fill="#1A73E8" opacity="0.9">
+              <animateMotion dur="1.8s" begin="0s" repeatCount="indefinite"><mpath href="#ecoFlow1"/></animateMotion>
+            </circle>
+            <circle r="5" fill="#D49B38" opacity="0.9">
+              <animateMotion dur="1.8s" begin="0.6s" repeatCount="indefinite"><mpath href="#ecoFlow2"/></animateMotion>
+            </circle>
+            <circle r="5" fill="#34A853" opacity="0.9">
+              <animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite"><mpath href="#ecoFlow3"/></animateMotion>
+            </circle>
+          </svg>
+        </div>
+      </div>
       <figcaption class="figure-cap"><strong>Four distinct tools, one seamless stack:</strong> Chat (Gemini) &rarr; Learn &amp; Listen (NotebookLM) &rarr; Do the Work (Antigravity) &rarr; Create Visuals (Nano Banana).</figcaption>
     </figure>
 
@@ -1875,7 +2125,47 @@
 
     <!-- Step 3: Phone & Lifestyle Illustration -->
     <figure class="figure-card">
-      <img src="./images/hands-free-walk-garden.jpg" width="1200" height="675" decoding="async" alt="Editorial illustration of a relaxed advisor walking along a sunlit green Irish garden lane with wireless earbuds and smartphone as golden audio waves transform into calendar, checklist, and email cards">
+      <div class="art-stage">
+        <div class="art-stage-inner">
+          <img src="./images/hands-free-walk-garden.jpg" width="1200" height="675" decoding="async" alt="Editorial illustration of a relaxed advisor walking along a sunlit green Irish garden lane with wireless earbuds and smartphone as golden audio waves transform into calendar, checklist, and email cards">
+          <svg class="art-overlay" viewBox="0 0 1200 675" aria-hidden="true">
+            <defs>
+              <path id="walkRibbon" d="M 605 280 C 645 245, 760 250, 792 195 C 824 140, 800 84, 720 96 C 640 108, 560 126, 488 80 C 446 54, 434 22, 430 0"/>
+            </defs>
+            <!-- Flowing luminous audio/voice stream along the golden ribbon -->
+            <use href="#walkRibbon" fill="none" stroke="#F4B400" stroke-width="3" class="ill-flow-slow" opacity="0.62"/>
+            <circle r="5" fill="#F4B400" opacity="0.92">
+              <animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#walkRibbon"/></animateMotion>
+            </circle>
+            <circle r="4" fill="#FFFFFF" opacity="0.9">
+              <animateMotion dur="4.2s" begin="1.4s" repeatCount="indefinite"><mpath href="#walkRibbon"/></animateMotion>
+            </circle>
+            <circle r="4.5" fill="#34A853" opacity="0.85">
+              <animateMotion dur="4.2s" begin="2.8s" repeatCount="indefinite"><mpath href="#walkRibbon"/></animateMotion>
+            </circle>
+
+            <!-- Subtle audio ripple at his wireless earbud -->
+            <circle cx="516" cy="228" r="10" fill="none" stroke="#F4B400" stroke-width="2" class="ill-ring"/>
+
+            <!-- Staggered checkmark gleams on the floating checklist card -->
+            <circle cx="702" cy="72" r="5" fill="#34A853" class="ill-check-seq ill-cs-1"/>
+            <circle cx="702" cy="87" r="5" fill="#34A853" class="ill-check-seq ill-cs-2"/>
+            <circle cx="702" cy="102" r="5" fill="#34A853" class="ill-check-seq ill-cs-3"/>
+            <circle cx="702" cy="117" r="5" fill="#34A853" class="ill-check-seq ill-cs-4"/>
+
+            <!-- Subtle warm glow on Calendar & Envelope cards -->
+            <rect x="572" y="88" width="66" height="66" rx="8" fill="#FFF8E1" stroke="#F4B400" stroke-width="2" class="ill-card-glow"/>
+            <rect x="676" y="196" width="76" height="52" rx="6" fill="#FFF8E1" stroke="#D49B38" stroke-width="2" class="ill-card-glow ill-card-glow-2"/>
+
+            <!-- Gentle sunlit garden breeze motes -->
+            <circle cx="240" cy="255" r="4.5" fill="#FFF4C2" class="ill-mote"/>
+            <circle cx="365" cy="190" r="3.5" fill="#FFF4C2" class="ill-mote ill-mote-2"/>
+            <circle cx="910" cy="215" r="4.5" fill="#FFF4C2" class="ill-mote ill-mote-3"/>
+            <circle cx="1015" cy="310" r="4" fill="#FFF4C2" class="ill-mote ill-mote-4"/>
+            <circle cx="185" cy="410" r="3.5" fill="#FFF4C2" class="ill-mote ill-mote-2"/>
+          </svg>
+        </div>
+      </div>
       <figcaption class="figure-cap"><strong>Work away from the desk:</strong> Listen to NotebookLM regulatory podcasts, dictate call notes, or launch PC tasks while walking, gardening, or hands-free in the car.</figcaption>
     </figure>
 
@@ -2094,7 +2384,53 @@
 
     <!-- Editorial Illustration: Chaos to Clarity Funnel -->
     <figure class="figure-card">
-      <img src="./images/legal-clarity-chronology.jpg" width="1200" height="675" decoding="async" alt="Editorial illustration of binders, envelopes, and scattered receipts flowing through a golden funnel into tidy tabbed folders, a bar chart, and a brass magnifying glass over a sage green checkmark">
+      <div class="art-stage">
+        <div class="art-stage-inner">
+          <img src="./images/legal-clarity-chronology.jpg" width="1200" height="675" decoding="async" alt="Editorial illustration of binders, envelopes, and scattered receipts flowing through a golden funnel into tidy tabbed folders, a bar chart, and a brass magnifying glass over a sage green checkmark">
+          <svg class="art-overlay" viewBox="0 0 1200 675" aria-hidden="true">
+            <defs>
+              <path id="funIn1" d="M 110 130 C 260 155, 385 210, 520 308"/>
+              <path id="funIn2" d="M 90 340 C 240 340, 380 335, 520 338"/>
+              <path id="funIn3" d="M 135 555 C 280 515, 400 440, 520 368"/>
+              <path id="funOut" d="M 744 338 L 1148 338"/>
+            </defs>
+            <!-- Swirling chaotic paper streams pulled smoothly into the golden funnel -->
+            <use href="#funIn1" fill="none" stroke="#C89334" stroke-width="3" class="ill-flow" opacity="0.65"/>
+            <use href="#funIn2" fill="none" stroke="#1A73E8" stroke-width="2.5" class="ill-flow" opacity="0.5"/>
+            <use href="#funIn3" fill="none" stroke="#C89334" stroke-width="3" class="ill-flow" opacity="0.65"/>
+
+            <circle r="5" fill="#C89334" opacity="0.9">
+              <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#funIn1"/></animateMotion>
+            </circle>
+            <circle r="4.5" fill="#1A73E8" opacity="0.85">
+              <animateMotion dur="2.2s" begin="0.75s" repeatCount="indefinite"><mpath href="#funIn2"/></animateMotion>
+            </circle>
+            <circle r="5" fill="#C89334" opacity="0.9">
+              <animateMotion dur="2.2s" begin="1.5s" repeatCount="indefinite"><mpath href="#funIn3"/></animateMotion>
+            </circle>
+
+            <!-- Crisp clarity beam & verified light bead travelling out of the funnel -->
+            <use href="#funOut" fill="none" stroke="#34A853" stroke-width="3.2" class="ill-flow-slow" opacity="0.65"/>
+            <circle r="6" fill="#34A853" opacity="0.95">
+              <animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#funOut"/></animateMotion>
+            </circle>
+
+            <!-- Staggered pulse rings on the 3 organised milestone nodes -->
+            <circle cx="821" cy="338" r="11" fill="none" stroke="#D49B38" stroke-width="2.5" class="ill-ring"/>
+            <circle cx="953" cy="338" r="11" fill="none" stroke="#1A73E8" stroke-width="2.5" class="ill-ring ill-ring-d1"/>
+            <circle cx="1071" cy="338" r="11" fill="none" stroke="#34A853" stroke-width="2.5" class="ill-ring ill-ring-d2"/>
+
+            <!-- Bar chart subtle living highlight -->
+            <rect x="917" y="280" width="12" height="32" rx="2" fill="#FFFFFF" class="ill-bar-glow"/>
+            <rect x="937" y="255" width="12" height="57" rx="2" fill="#FFF8E1" class="ill-bar-glow ill-bar-glow-2"/>
+            <rect x="977" y="232" width="12" height="80" rx="2" fill="#FFF8E1" class="ill-bar-glow ill-bar-glow-3"/>
+
+            <!-- Emerald verification seal halo + magnifying glass lens glint -->
+            <circle cx="1071" cy="274" r="36" fill="none" stroke="#34A853" stroke-width="3.2" class="ill-ring"/>
+            <line x1="1090" y1="242" x2="1116" y2="268" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" class="ill-glint"/>
+          </svg>
+        </div>
+      </div>
       <figcaption class="figure-cap"><strong>Chaos to clarity:</strong> Turn messy folders of binders, emails, and statements into indexed chronologies, verified ledgers, and calm briefing packs.</figcaption>
     </figure>
 
