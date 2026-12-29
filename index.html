@@ -3,29 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0F2338">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,-25..200&display=swap" rel="stylesheet">
 <title>Levelling Up for the Agentic Age — A Financial Advisor’s Google AI Guide</title>
 <meta name="description" content="A visual, zero-coding guide to Google’s AI toolkit for financial advisors: Gemini, NotebookLM audio podcasts, Google Antigravity, Nano Banana visuals, Irish legal &amp; solicitor prep, and copy-paste prompts.">
 <style>
+  /* Google Material Design 3 (Material You) Token System */
   :root {
-    --navy: #0F2338;
-    --navy-mid: #1B3958;
-    --ink: #1D2B3A;
-    --muted: #526477;
-    --bg: #F5F7FA;
-    --ivory: #FAF7F0;
+    --md-primary: #1A73E8;
+    --md-primary-hover: #1557B0;
+    --md-primary-container: #D3E3FD;
+    --md-on-primary-container: #041E49;
+    --md-surface: #FFFFFF;
+    --md-surface-dim: #F8F9FA;
+    --md-surface-container: #F0F4F9;
+    --md-surface-container-high: #E9EEF6;
+    --md-on-surface: #1F1F1F;
+    --md-on-surface-variant: #444746;
+    --md-outline: #C4C7C5;
+    --md-outline-variant: #E0E3E7;
+
+    /* Google Semantic 4-Color Tonal Containers */
+    --g-blue: #1A73E8;
+    --g-blue-soft: #E8F0FE;
+    --g-green: #137333;
+    --g-green-soft: #E6F4EA;
+    --g-green-border: #CEEAD6;
+    --g-amber: #B06000;
+    --g-amber-soft: #FEF7E0;
+    --g-amber-border: #FDE293;
+    --g-red: #C5221F;
+    --g-red-soft: #FCE8E6;
+
+    /* Map legacy custom properties cleanly so inline styles inherit M3 */
+    --navy: #1F1F1F;
+    --navy-mid: #1A73E8;
+    --ink: #1F1F1F;
+    --muted: #444746;
+    --bg: #F8F9FA;
+    --ivory: #F0F4F9;
     --card: #FFFFFF;
-    --gold: #B68634;
-    --gold-soft: #FAF5EA;
-    --gold-border: #E5D2AB;
-    --ice: #EFF4FA;
-    --ice-border: #D2DFEE;
-    --sage: #1B6A50;
-    --sage-bg: #ECF7F2;
-    --sage-border: #BFE2D4;
-    --line: #E1E7EF;
-    --radius: 15px;
-    --shadow: 0 3px 14px rgba(15, 35, 56, 0.06);
+    --gold: #1A73E8;
+    --gold-soft: #E8F0FE;
+    --gold-border: #D2E3FC;
+    --ice: #F0F4F9;
+    --ice-border: #D3E3FD;
+    --sage: #137333;
+    --sage-bg: #E6F4EA;
+    --sage-border: #CEEAD6;
+    --line: #E0E3E7;
+
+    --radius-sm: 12px;
+    --radius: 20px;
+    --radius-lg: 28px;
+    --radius-pill: 9999px;
+    --elev-1: 0 1px 2px rgba(60, 64, 67, 0.14), 0 1px 3px 1px rgba(60, 64, 67, 0.06);
+    --elev-2: 0 2px 6px 2px rgba(60, 64, 67, 0.10), 0 1px 2px rgba(60, 64, 67, 0.12);
+    --font-display: "Plus Jakarta Sans", "Google Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
   }
 
   * {
@@ -35,62 +73,90 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 64px;
+    scroll-padding-top: 68px;
     overflow-x: clip;
   }
 
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 15.5px;
-    line-height: 1.55;
+    background: var(--md-surface-dim);
+    color: var(--md-on-surface);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.58;
     overflow-x: clip;
     max-width: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Signature Google 4-color hairline bar */
+  body::before {
+    content: "";
+    display: block;
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, #4285F4 0%, #4285F4 25%, #EA4335 25%, #EA4335 50%, #FBBC04 50%, #FBBC04 75%, #34A853 75%, #34A853 100%);
+    position: sticky;
+    top: 0;
+    z-index: 100;
   }
 
   a {
-    color: var(--navy-mid);
+    color: var(--md-primary);
+    text-decoration: none;
+    font-weight: 500;
     overflow-wrap: break-word;
   }
 
-  /* Hero */
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* Material 3 Light Hero Surface */
   .hero {
-    background: linear-gradient(155deg, #0B1B2C 0%, #173554 100%);
-    color: #FFFFFF;
-    padding: 26px 16px 24px;
-    border-bottom: 3px solid var(--gold);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F0F4F9 100%);
+    color: var(--md-on-surface);
+    padding: 28px 16px 26px;
+    border-bottom: 1px solid var(--md-outline-variant);
   }
 
   .hero-inner {
-    max-width: 760px;
+    max-width: 780px;
     margin: 0 auto;
   }
 
   .eyebrow {
-    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-display);
+    font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: 1.4px;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
-    color: #E3C486;
-    margin-bottom: 8px;
+    color: var(--md-primary);
+    background: var(--g-blue-soft);
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 12px;
   }
 
   .hero h1 {
-    font-family: "Iowan Old Style", Georgia, "Times New Roman", serif;
-    font-size: clamp(27px, 7vw, 38px);
-    line-height: 1.13;
-    margin: 0 0 10px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
+    font-family: var(--font-display);
+    font-size: clamp(28px, 7.2vw, 42px);
+    line-height: 1.12;
+    margin: 0 0 12px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    color: var(--md-on-surface);
   }
 
   .hero p {
-    margin: 0 0 16px;
-    color: #D5E2EF;
-    font-size: 15px;
-    line-height: 1.5;
+    margin: 0 0 18px;
+    color: var(--md-on-surface-variant);
+    font-size: 15.5px;
+    line-height: 1.55;
+    max-width: 680px;
   }
 
   .hero-logos {
@@ -98,68 +164,38 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin: 0 0 14px;
+    margin: 0 0 16px;
   }
 
   .logo-chip {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(227, 196, 134, 0.3);
-    border-radius: 99px;
-    padding: 4px 10px 4px 6px;
-    font-size: 12px;
+    gap: 7px;
+    background: #FFFFFF;
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--radius-pill);
+    padding: 5px 12px 5px 7px;
+    font-family: var(--font-display);
+    font-size: 12.5px;
     font-weight: 600;
-    color: #F4E7CC;
+    color: var(--md-on-surface);
+    box-shadow: 0 1px 2px rgba(60, 64, 67, 0.08);
   }
 
   .logo-chip img {
-    width: 18px;
-    height: 18px;
+    width: 19px;
+    height: 19px;
     border-radius: 4px;
     object-fit: contain;
-    background: #FFFFFF;
-    padding: 1.5px;
-  }
-
-  .tool-logo {
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    padding: 5px;
-    object-fit: contain;
-    flex-shrink: 0;
-    box-shadow: 0 1px 3px rgba(15, 35, 56, 0.06);
-  }
-
-  .mini-head {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-bottom: 6px;
-  }
-
-  .mini-logo {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    padding: 3px;
-    object-fit: contain;
-    flex-shrink: 0;
   }
 
   .hero-art {
-    margin: 16px 0 18px;
-    border-radius: 14px;
+    margin: 16px 0 20px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    border: 2px solid rgba(227, 196, 134, 0.45);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-    background: var(--ivory);
+    border: 1px solid var(--md-outline-variant);
+    box-shadow: var(--elev-2);
+    background: #FFFFFF;
   }
 
   .hero-art img {
@@ -169,15 +205,16 @@
   }
 
   .hero-art-cap {
-    background: rgba(15, 35, 56, 0.92);
-    color: #E6D2A6;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 8px 12px;
+    background: #FFFFFF;
+    color: var(--md-on-surface-variant);
+    border-top: 1px solid var(--md-outline-variant);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 10px 16px;
     text-align: center;
-    letter-spacing: 0.2px;
   }
 
+  /* Material 3 Pill Buttons */
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
@@ -188,40 +225,62 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    padding: 11px 16px;
-    border-radius: 10px;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
     border: none;
     min-height: 44px;
-    transition: transform 0.12s ease, opacity 0.15s ease;
+    transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
   }
 
+  .btn:hover { text-decoration: none; }
   .btn:active { transform: scale(0.98); }
-  .btn-gold { background: var(--gold); color: #FFFFFF; }
-  .btn-ghost { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.28); }
 
-  /* Sticky Mobile Nav */
+  .btn-gold {
+    background: var(--md-primary);
+    color: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(26, 115, 232, 0.3);
+  }
+
+  .btn-gold:hover {
+    background: var(--md-primary-hover);
+    box-shadow: 0 2px 6px rgba(26, 115, 232, 0.35);
+  }
+
+  .btn-ghost {
+    background: #FFFFFF;
+    color: var(--md-primary);
+    border: 1px solid var(--md-outline);
+  }
+
+  .btn-ghost:hover {
+    background: var(--g-blue-soft);
+    border-color: var(--md-primary);
+  }
+
+  /* Sticky Material 3 Tonal Navigation Rail */
   .nav-wrap {
     position: sticky;
-    top: 0;
+    top: 4px;
     z-index: 50;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--md-outline-variant);
   }
 
   .nav-scroll {
-    max-width: 760px;
+    max-width: 780px;
     margin: 0 auto;
     display: flex;
     gap: 6px;
     overflow-x: auto;
-    padding: 9px 14px;
+    padding: 10px 14px;
     scrollbar-width: none;
   }
 
@@ -230,231 +289,278 @@
   .nav-pill {
     flex: 0 0 auto;
     text-decoration: none;
-    color: var(--muted);
+    color: var(--md-on-surface-variant);
+    font-family: var(--font-display);
     font-size: 13.5px;
     font-weight: 600;
-    padding: 7px 13px;
-    border-radius: 99px;
-    background: var(--bg);
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    border: 1px solid transparent;
     transition: all 0.15s ease;
   }
 
-  .nav-pill.active,
   .nav-pill:hover {
-    background: var(--navy);
-    color: #FFFFFF;
+    background: var(--md-surface-container);
+    color: var(--md-on-surface);
+    text-decoration: none;
+  }
+
+  .nav-pill.active {
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
   }
 
   /* Container */
   main {
-    max-width: 760px;
+    max-width: 780px;
     margin: 0 auto;
-    padding: 20px 14px 52px;
+    padding: 24px 14px 56px;
   }
 
   section {
-    margin-bottom: 32px;
+    margin-bottom: 36px;
   }
 
   .section-kicker {
-    font-size: 11px;
+    font-family: var(--font-display);
+    font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: 1.3px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 4px;
+    color: var(--md-primary);
+    margin-bottom: 6px;
   }
 
   .section-title {
-    font-family: "Iowan Old Style", Georgia, serif;
-    font-size: 24px;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 5.5vw, 28px);
     line-height: 1.2;
-    color: var(--navy);
+    letter-spacing: -0.4px;
+    color: var(--md-on-surface);
+    font-weight: 700;
     margin: 0 0 8px;
   }
 
   .section-intro {
-    color: var(--muted);
-    font-size: 14.8px;
-    margin: 0 0 14px;
+    color: var(--md-on-surface-variant);
+    font-size: 15px;
+    margin: 0 0 16px;
   }
 
-  /* Editorial Illustration Figures */
+  /* Editorial Illustration Figures (M3 Rounded Container) */
   .figure-card {
-    background: var(--ivory);
-    border: 1px solid var(--gold-border);
+    background: #FFFFFF;
+    border: 1px solid var(--md-outline-variant);
     border-radius: var(--radius);
     overflow: hidden;
-    margin: 12px 0 16px;
-    box-shadow: var(--shadow);
+    margin: 14px 0 18px;
+    box-shadow: var(--elev-1);
   }
 
-  .figure-card img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
+  .figure-card img { display: block; width: 100%; height: auto; }
 
   .figure-cap {
     background: #FFFFFF;
-    border-top: 1px solid var(--line);
-    padding: 9px 14px;
-    font-size: 12.5px;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    border-top: 1px solid var(--md-outline-variant);
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--md-on-surface-variant);
   }
 
-  .figure-cap strong {
-    color: var(--navy);
-  }
+  .figure-cap strong { color: var(--md-on-surface); }
 
-  /* Cards */
+  /* Material 3 Cards (Outlined + Tonal Containers) */
   .card {
-    background: var(--card);
-    border: 1px solid var(--line);
+    background: var(--md-surface);
+    border: 1px solid var(--md-outline-variant);
     border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 12px;
-    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--elev-1);
     min-width: 0;
     overflow-wrap: break-word;
   }
 
+  .card.navy-left {
+    background: #FFFFFF;
+    border: 1px solid var(--md-outline-variant);
+    border-top: 3px solid var(--md-primary);
+  }
+
   .card.gold {
-    background: var(--gold-soft);
-    border-color: var(--gold-border);
-    border-left: 4px solid var(--gold);
+    background: var(--g-amber-soft);
+    border: 1px solid var(--g-amber-border);
+    box-shadow: none;
   }
 
   .card.ice {
-    background: var(--ice);
-    border-color: var(--ice-border);
+    background: var(--md-surface-container);
+    border: 1px solid #D3E3FD;
+    box-shadow: none;
   }
 
   .card.sage {
-    background: var(--sage-bg);
-    border-color: var(--sage-border);
-    border-left: 4px solid var(--sage);
-  }
-
-  .card.navy-left {
-    border-left: 4px solid var(--navy);
+    background: var(--g-green-soft);
+    border: 1px solid var(--g-green-border);
+    box-shadow: none;
   }
 
   .card h3 {
-    font-family: "Iowan Old Style", Georgia, serif;
+    font-family: var(--font-display);
     font-size: 17.5px;
-    line-height: 1.28;
-    color: var(--navy);
-    margin: 0 0 8px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--md-on-surface);
+    margin: 0 0 10px;
     display: flex;
-    align-items: flex-start;
-    gap: 9px;
+    align-items: center;
+    gap: 10px;
   }
 
   .card h4 {
+    font-family: var(--font-display);
     font-size: 14.5px;
     font-weight: 700;
-    color: var(--navy);
-    margin: 12px 0 6px;
+    color: var(--md-on-surface);
+    margin: 14px 0 6px;
   }
 
   .card h4:first-child { margin-top: 0; }
   .card p { margin: 0 0 10px; }
   .card p:last-child { margin-bottom: 0; }
 
+  /* M3 Step Badges & Assist Tags */
   .badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 25px;
-    height: 25px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
-    background: var(--navy);
+    background: var(--md-primary);
     color: #FFFFFF;
-    font-family: -apple-system, sans-serif;
-    font-size: 12.5px;
+    font-family: var(--font-display);
+    font-size: 13px;
     font-weight: 700;
     flex-shrink: 0;
-    margin-top: 1px;
   }
 
-  .badge.gold { background: var(--gold); }
-  .badge.sage { background: var(--sage); }
+  .badge.gold { background: #1A73E8; }
+  .badge.sage { background: var(--g-green); }
 
   .tag {
     display: inline-block;
+    font-family: var(--font-display);
     font-size: 11px;
     font-weight: 700;
+    letter-spacing: 0.4px;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--gold);
-    background: var(--gold-soft);
-    border: 1px solid var(--gold-border);
-    padding: 3px 9px;
-    border-radius: 99px;
-    margin-bottom: 7px;
+    color: var(--md-on-primary-container);
+    background: var(--md-primary-container);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 8px;
   }
 
-  /* Icon Pill for Cards */
+  .card.gold .tag {
+    background: #FFFFFF;
+    color: var(--g-amber);
+    border: 1px solid var(--g-amber-border);
+  }
+
+  .card.sage .tag {
+    background: #FFFFFF;
+    color: var(--g-green);
+    border: 1px solid var(--g-green-border);
+  }
+
+  /* Icon Boxes & Logos */
   .icon-box {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    background: var(--ice);
-    border: 1px solid var(--ice-border);
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--g-blue-soft);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    margin-bottom: 10px;
+  }
+
+  .icon-box.gold { background: var(--g-amber-soft); }
+  .icon-box.sage { background: var(--g-green-soft); }
+  .icon-box.navy { background: var(--md-primary); }
+
+  .tool-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid var(--md-outline-variant);
+    padding: 6px;
+    object-fit: contain;
+    flex-shrink: 0;
+    box-shadow: 0 1px 2px rgba(60, 64, 67, 0.08);
+  }
+
+  .mini-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin-bottom: 8px;
   }
 
-  .icon-box.gold { background: var(--gold-soft); border-color: var(--gold-border); }
-  .icon-box.sage { background: var(--sage-bg); border-color: var(--sage-border); }
-  .icon-box.navy { background: var(--navy); border-color: var(--navy); }
+  .mini-logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    border: 1px solid var(--md-outline-variant);
+    padding: 4px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
 
-  /* Inline code / keys */
+  /* Code / Command Chips */
   .cmd {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 13px;
+    font-family: var(--font-mono);
+    font-size: 12.8px;
     font-weight: 600;
-    color: var(--navy);
-    background: #E8EFF7;
-    border: 1px solid #CDDCEB;
-    border-radius: 5px;
-    padding: 1px 6px;
+    color: var(--md-primary);
+    background: var(--g-blue-soft);
+    border: 1px solid #D2E3FC;
+    border-radius: 6px;
+    padding: 1px 7px;
     white-space: nowrap;
   }
 
   .kbd {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: 12.5px;
+    font-family: var(--font-mono);
+    font-size: 12px;
     font-weight: 600;
-    color: var(--ink);
-    background: #F2F5F9;
-    border: 1px solid #C5D0DC;
+    color: var(--md-on-surface);
+    background: #F1F3F4;
+    border: 1px solid #DADCE0;
     border-bottom-width: 2px;
-    border-radius: 5px;
-    padding: 1px 6px;
+    border-radius: 6px;
+    padding: 1px 7px;
     white-space: nowrap;
   }
 
   /* Lists */
   ul.clean { list-style: none; padding: 0; margin: 0; }
-  ul.clean li { position: relative; padding-left: 18px; margin-bottom: 8px; }
+  ul.clean li { position: relative; padding-left: 20px; margin-bottom: 9px; }
   ul.clean li:last-child { margin-bottom: 0; }
   ul.clean li::before {
     content: "";
     position: absolute;
-    left: 3px;
+    left: 4px;
     top: 9px;
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--gold);
+    background: var(--md-primary);
   }
   ul.check li::before {
     content: "✓";
@@ -463,96 +569,63 @@
     width: auto;
     height: auto;
     background: none;
-    color: var(--sage);
+    color: var(--g-green);
     font-weight: 800;
-    font-size: 14px;
+    font-size: 15px;
   }
 
   /* Visual Diagrams */
   .diagram-wrap {
     background: #FFFFFF;
-    border: 1px solid var(--ice-border);
-    border-radius: 13px;
-    padding: 13px 11px 11px;
-    margin: 12px 0;
-    box-shadow: var(--shadow);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--radius);
+    padding: 16px 14px 14px;
+    margin: 14px 0;
+    box-shadow: var(--elev-1);
   }
 
   .diagram-caption {
-    font-size: 11.5px;
+    font-family: var(--font-display);
+    font-size: 12px;
     font-weight: 700;
+    letter-spacing: 0.4px;
     text-transform: uppercase;
-    letter-spacing: 0.7px;
-    color: var(--gold);
-    margin: 0 0 8px 4px;
+    color: var(--md-primary);
+    margin: 0 0 10px 4px;
   }
 
-  .diagram-wrap svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
+  .diagram-wrap svg { display: block; width: 100%; height: auto; }
 
   /* Tool Intro Cards */
   .tool-card {
     background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 15px;
-    box-shadow: var(--shadow);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--elev-1);
     display: flex;
     flex-direction: column;
+    transition: box-shadow 0.15s ease;
   }
 
   .tool-card.featured {
-    border: 1.5px solid var(--navy);
-    background: linear-gradient(180deg, #F6F9FD 0%, #FFFFFF 36%);
+    border: 2px solid var(--md-primary);
+    background: linear-gradient(180deg, #F4F8FE 0%, #FFFFFF 38%);
   }
 
-  .tool-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
-  }
+  .tool-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .tool-name { font-family: var(--font-display); font-size: 17.5px; font-weight: 700; color: var(--md-on-surface); line-height: 1.2; }
+  .tool-role { font-family: var(--font-display); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--md-primary); }
+  .tool-card p { font-size: 14px; margin: 0 0 10px; color: var(--md-on-surface-variant); }
+  .tool-best { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--md-outline-variant); font-size: 13px; color: var(--md-on-surface); }
 
-  .tool-name {
-    font-family: "Iowan Old Style", Georgia, serif;
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--navy);
-    line-height: 1.15;
-  }
-
-  .tool-role {
-    font-size: 11.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--gold);
-  }
-
-  .tool-card p {
-    font-size: 14px;
-    margin: 0 0 8px;
-  }
-
-  .tool-best {
-    margin-top: auto;
-    padding-top: 8px;
-    border-top: 1px dashed var(--line);
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  /* Copyable Prompt Box */
+  /* Copyable Prompt Box (Material 3 Code/Prompt Surface) */
   .prompt-box {
-    background: #F5F8FC;
-    border: 1px solid #D1DFEE;
-    border-left: 3.5px solid var(--navy-mid);
-    border-radius: 10px;
-    padding: 12px;
-    margin-top: 10px;
+    background: var(--md-surface-container);
+    border: 1px solid #D3E3FD;
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 12px;
   }
 
   .prompt-top {
@@ -560,26 +633,29 @@
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
   .prompt-label {
+    font-family: var(--font-display);
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: var(--navy-mid);
+    letter-spacing: 0.6px;
+    color: var(--md-primary);
   }
 
+  /* M3 Tonal Copy Button */
   .copy-btn {
     display: inline-flex;
     align-items: center;
     gap: 5px;
     background: #FFFFFF;
-    color: var(--navy);
-    border: 1px solid #C5D4E5;
-    border-radius: 8px;
-    padding: 6px 11px;
+    color: var(--md-primary);
+    border: 1px solid var(--md-outline);
+    border-radius: var(--radius-pill);
+    padding: 6px 14px;
+    font-family: var(--font-display);
     font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
@@ -587,31 +663,28 @@
     transition: all 0.15s ease;
   }
 
+  .copy-btn:hover { background: var(--g-blue-soft); border-color: var(--md-primary); }
   .copy-btn:active { transform: scale(0.96); }
-  .copy-btn.copied { background: var(--sage); color: #FFFFFF; border-color: var(--sage); }
+  .copy-btn.copied { background: var(--g-green); color: #FFFFFF; border-color: var(--g-green); }
 
   .prompt-text {
     font-size: 14px;
-    line-height: 1.48;
-    color: #162638;
+    line-height: 1.5;
+    color: var(--md-on-surface);
     font-style: italic;
     margin: 0;
   }
 
-  /* Interactive Pattern Picker */
-  .picker-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 10px 0 12px;
-  }
+  /* Interactive M3 Filter Chips */
+  .picker-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
 
   .picker-chip {
     background: #FFFFFF;
-    border: 1px solid #C8D6E6;
-    color: var(--ink);
+    border: 1px solid var(--md-outline);
+    color: var(--md-on-surface-variant);
     border-radius: 10px;
-    padding: 9px 12px;
+    padding: 9px 14px;
+    font-family: var(--font-display);
     font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;
@@ -619,89 +692,74 @@
     transition: all 0.15s ease;
   }
 
+  .picker-chip:hover { background: var(--md-surface-dim); }
+
   .picker-chip.active {
-    background: var(--navy);
-    color: #FFFFFF;
-    border-color: var(--navy);
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    border-color: var(--md-primary);
   }
 
   .picker-result {
     background: #FFFFFF;
-    border: 1px solid var(--ice-border);
-    border-radius: 12px;
-    padding: 14px;
+    border: 1px solid #D3E3FD;
+    border-radius: 16px;
+    padding: 16px;
   }
 
   .picker-mode {
-    font-family: "Iowan Old Style", Georgia, serif;
+    font-family: var(--font-display);
     font-size: 18px;
     font-weight: 700;
-    color: var(--navy);
+    color: var(--md-primary);
     margin: 0 0 4px;
   }
 
   /* Grids & Mini-cards */
-  .grid-responsive {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
+  .grid-responsive { display: grid; grid-template-columns: 1fr; gap: 12px; }
 
   .mini-card {
     background: #FFFFFF;
-    border: 1px solid #D5E0EC;
-    border-radius: 11px;
-    padding: 12px 13px;
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 16px;
+    padding: 14px;
   }
 
   .mini-time {
+    font-family: var(--font-display);
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--gold);
+    letter-spacing: 0.4px;
+    color: var(--md-primary);
     margin-bottom: 3px;
   }
 
-  .mini-title {
-    font-size: 14.5px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 4px;
-  }
+  .mini-title { font-family: var(--font-display); font-size: 14.5px; font-weight: 700; color: var(--md-on-surface); margin-bottom: 4px; }
+  .mini-card p { font-size: 13.5px; color: var(--md-on-surface-variant); margin: 0; }
 
-  .mini-card p {
-    font-size: 13.5px;
-    color: var(--muted);
-    margin: 0;
-  }
-
-  /* Interactive Checklist */
-  .checklist-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
+  /* Interactive M3 Checklist */
+  .checklist-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 
   .progress-pill {
+    font-family: var(--font-display);
     font-size: 12px;
     font-weight: 700;
-    color: var(--sage);
+    color: var(--g-green);
     background: #FFFFFF;
-    border: 1px solid var(--sage-border);
-    padding: 4px 10px;
-    border-radius: 99px;
+    border: 1px solid var(--g-green-border);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
   }
 
   .check-item {
     display: flex;
     align-items: flex-start;
-    gap: 11px;
+    gap: 12px;
     background: #FFFFFF;
-    border: 1px solid var(--gold-border);
-    border-radius: 11px;
-    padding: 12px;
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 14px;
+    padding: 13px 14px;
     margin-bottom: 8px;
     cursor: pointer;
     user-select: none;
@@ -714,7 +772,7 @@
     width: 22px;
     height: 22px;
     border-radius: 6px;
-    border: 2px solid var(--gold);
+    border: 2px solid var(--md-primary);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -727,70 +785,96 @@
     transition: all 0.15s ease;
   }
 
-  .check-item.done { background: var(--sage-bg); border-color: var(--sage-border); }
-  .check-item.done .check-box { background: var(--sage); border-color: var(--sage); }
-  .check-item.done .check-body { color: var(--muted); text-decoration: line-through; }
-  .check-body { font-size: 14px; line-height: 1.45; }
+  .check-item.done { background: var(--g-green-soft); border-color: var(--g-green-border); }
+  .check-item.done .check-box { background: var(--g-green); border-color: var(--g-green); }
+  .check-item.done .check-body { color: var(--md-on-surface-variant); text-decoration: line-through; }
+  .check-body { font-size: 14px; line-height: 1.48; }
 
-  /* Shortcuts Grid */
+  /* Shortcuts Box (M3 Dark Surface Container) */
   .shortcuts-box {
-    background: var(--navy);
+    background: #202124;
     color: #FFFFFF;
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 18px;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    gap: 14px;
   }
 
-  .sc-label { font-size: 12px; color: #C7D7E8; margin-bottom: 2px; }
-  .sc-keys { font-family: "SF Mono", Menlo, monospace; font-size: 13px; font-weight: 700; color: #F4DA9F; }
+  .sc-label { font-size: 12px; color: #BDC1C6; margin-bottom: 3px; }
+  .sc-keys { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: #8AB4F8; }
 
-  /* Accordions */
+  /* M3 Expansion Panels */
   details.accordion {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    background: #FFFFFF;
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 16px;
     margin-bottom: 10px;
-    box-shadow: var(--shadow);
+    box-shadow: var(--elev-1);
     overflow: hidden;
   }
 
   details.accordion summary {
     list-style: none;
-    padding: 14px 16px;
+    padding: 15px 18px;
     cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    font-weight: 700;
-    color: var(--navy);
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--md-on-surface);
     font-size: 15px;
-    min-height: 52px;
+    min-height: 54px;
   }
 
   details.accordion summary::-webkit-details-marker { display: none; }
-  details.accordion summary::after { content: "+"; font-size: 20px; font-weight: 500; color: var(--gold); flex-shrink: 0; }
+  details.accordion summary::after { content: "+"; font-size: 20px; font-weight: 500; color: var(--md-primary); flex-shrink: 0; }
   details.accordion[open] summary::after { content: "−"; }
-  .accordion-body { padding: 12px 16px 15px; border-top: 1px solid var(--line); }
+  .accordion-body { padding: 12px 18px 16px; border-top: 1px solid var(--md-outline-variant); color: var(--md-on-surface-variant); }
+
+  /* M3 Snackbar Toast */
+  .m3-snackbar {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(90px);
+    background: #303134;
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    z-index: 200;
+    opacity: 0;
+    transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1), opacity 0.2s ease;
+    pointer-events: none;
+  }
+
+  .m3-snackbar.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
 
   /* Footer */
   footer {
-    max-width: 760px;
+    max-width: 780px;
     margin: 0 auto;
-    padding: 18px 16px 44px;
+    padding: 20px 16px 48px;
     text-align: center;
-    font-size: 13px;
-    color: var(--muted);
-    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--md-on-surface-variant);
+    border-top: 1px solid var(--md-outline-variant);
   }
 
-  footer a { color: var(--navy); font-weight: 600; }
+  footer a { color: var(--md-primary); font-weight: 600; }
 
   @media (min-width: 640px) {
-    .hero { padding: 36px 24px 30px; }
-    main { padding: 26px 24px 60px; }
+    .hero { padding: 40px 24px 32px; }
+    main { padding: 28px 24px 64px; }
     .grid-responsive.cols-2 { grid-template-columns: 1fr 1fr; }
     .grid-responsive.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
     .shortcuts-box { grid-template-columns: repeat(3, 1fr); }
@@ -853,7 +937,7 @@
       <div class="grid-responsive cols-3" style="margin-top: 10px;">
         <div class="mini-card">
           <div class="icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F2338" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A73E8" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
           </div>
           <div class="mini-time">Pain 1 &bull; Paperwork</div>
           <div class="mini-title">Hours Lost in PDFs</div>
@@ -861,7 +945,7 @@
         </div>
         <div class="mini-card">
           <div class="icon-box gold">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B68634" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A73E8" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
           </div>
           <div class="mini-time">Pain 2 &bull; High Stakes</div>
           <div class="mini-title">Costly External Prep</div>
@@ -869,7 +953,7 @@
         </div>
         <div class="mini-card">
           <div class="icon-box sage">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B6A50" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#137333" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
           <div class="mini-time">Pain 3 &bull; Mental Load</div>
           <div class="mini-title">Endless Chasing</div>
@@ -953,10 +1037,10 @@
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#8A99AA"/>
           </marker>
           <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B3958"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A73E8"/>
           </marker>
           <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#B68634"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A73E8"/>
           </marker>
         </defs>
         <rect x="6" y="6" width="628" height="62" rx="10" fill="#F6F8FA" stroke="#DCE3EC"/>
@@ -971,35 +1055,35 @@
         <text x="435" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#465769">One Text Reply</text>
         <text x="514" y="49" font-family="-apple-system,sans-serif" font-size="11" fill="#7B8B9C">(Repeat manually)</text>
 
-        <rect x="6" y="78" width="628" height="114" rx="10" fill="#EFF4FA" stroke="#C6D6E8"/>
-        <text x="20" y="96" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#0F2338" letter-spacing="0.6">GOOGLE ANTIGRAVITY (AGENTIC WORKSPACE ON YOUR PC &amp; PHONE)</text>
+        <rect x="6" y="78" width="628" height="114" rx="10" fill="#F0F4F9" stroke="#D2E3FC"/>
+        <text x="20" y="96" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#1A73E8" letter-spacing="0.6">GOOGLE ANTIGRAVITY (AGENTIC WORKSPACE ON YOUR PC &amp; PHONE)</text>
 
-        <rect x="20" y="106" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#C6D6E8"/>
+        <rect x="20" y="106" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#D2E3FC"/>
         <text x="91" y="121" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1D2B3A">50+ PC PDFs &amp; Folders</text>
-        <rect x="20" y="133" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#C6D6E8"/>
+        <rect x="20" y="133" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#D2E3FC"/>
         <text x="91" y="148" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1D2B3A">Gmail, Calendar &amp; Drive</text>
-        <rect x="20" y="160" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#C6D6E8"/>
+        <rect x="20" y="160" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#D2E3FC"/>
         <text x="91" y="175" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1D2B3A">Voice (PC / Car / Walk)</text>
 
-        <line x1="166" y1="117" x2="222" y2="136" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
-        <line x1="166" y1="144" x2="222" y2="144" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
-        <line x1="166" y1="171" x2="222" y2="152" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+        <line x1="166" y1="117" x2="222" y2="136" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+        <line x1="166" y1="144" x2="222" y2="144" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+        <line x1="166" y1="171" x2="222" y2="152" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-navy)"/>
 
-        <rect x="228" y="112" width="176" height="64" rx="10" fill="#0F2338" stroke="#B68634" stroke-width="2"/>
-        <text x="316" y="135" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Antigravity Agents</text>
-        <text x="316" y="152" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#E3C486">Reads • Plans • Cross-Checks</text>
-        <text x="316" y="166" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#C9D8E8">Runs while you’re away</text>
+        <rect x="228" y="112" width="176" height="64" rx="10" fill="#1A73E8" stroke="#1A73E8" stroke-width="2"/>
+        <text x="316" y="135" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Antigravity Agents</text>
+        <text x="316" y="152" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#D2E3FC">Reads • Plans • Cross-Checks</text>
+        <text x="316" y="166" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#E8F0FE">Runs while you’re away</text>
 
-        <line x1="408" y1="136" x2="458" y2="117" stroke="#B68634" stroke-width="1.8" marker-end="url(#arr-gold)"/>
-        <line x1="408" y1="144" x2="458" y2="144" stroke="#B68634" stroke-width="1.8" marker-end="url(#arr-gold)"/>
-        <line x1="408" y1="152" x2="458" y2="171" stroke="#B68634" stroke-width="1.8" marker-end="url(#arr-gold)"/>
+        <line x1="408" y1="136" x2="458" y2="117" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-gold)"/>
+        <line x1="408" y1="144" x2="458" y2="144" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-gold)"/>
+        <line x1="408" y1="152" x2="458" y2="171" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-gold)"/>
 
-        <rect x="464" y="106" width="156" height="22" rx="5" fill="#ECF7F2" stroke="#BFE2D4"/>
-        <text x="542" y="121" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1B6A50">Cited Timelines &amp; CSVs</text>
-        <rect x="464" y="133" width="156" height="22" rx="5" fill="#ECF7F2" stroke="#BFE2D4"/>
-        <text x="542" y="148" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1B6A50">7:30 AM Briefs &amp; Drafts</text>
-        <rect x="464" y="160" width="156" height="22" rx="5" fill="#ECF7F2" stroke="#BFE2D4"/>
-        <text x="542" y="175" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1B6A50">Interactive Visual Charts</text>
+        <rect x="464" y="106" width="156" height="22" rx="5" fill="#E6F4EA" stroke="#CEEAD6"/>
+        <text x="542" y="121" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#137333">Cited Timelines &amp; CSVs</text>
+        <rect x="464" y="133" width="156" height="22" rx="5" fill="#E6F4EA" stroke="#CEEAD6"/>
+        <text x="542" y="148" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#137333">7:30 AM Briefs &amp; Drafts</text>
+        <rect x="464" y="160" width="156" height="22" rx="5" fill="#E6F4EA" stroke="#CEEAD6"/>
+        <text x="542" y="175" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#137333">Interactive Visual Charts</text>
       </svg>
     </div>
 
@@ -1169,11 +1253,11 @@
       <h3>Standout Companion AI Tools (Wispr Flow, ElevenLabs &amp; More)</h3>
       <p style="font-size: 14px;">You don’t need dozens of subscriptions—just knowing these five best-in-class companions can save hours every week alongside Antigravity and NotebookLM:</p>
       <div class="grid-responsive cols-2" style="margin-top: 10px;">
-        <div class="mini-card" style="border-color: var(--gold-border); background: #FFFCF6;">
+        <div class="mini-card" style="border-color: var(--gold-border); background: #F8FAFE;">
           <div class="mini-head"><img class="mini-logo" src="./images/logos/wisprflow.png" alt="Wispr Flow"><div><div class="mini-time" style="margin:0;">Speak 3&times; Faster &bull; wisprflow.ai</div><div class="mini-title" style="margin:0;">Wispr Flow</div></div></div>
           <p><strong>Why it’s great:</strong> Works in <em>every</em> app on your PC or iPhone (Gmail, Word, WhatsApp, Antigravity). Hold one key, talk naturally—even if you pause or correct yourself—and it pastes clean, punctuated text instantly (zero “ums”). Has an official Antigravity plugin so your notes flow straight into file summaries.</p>
         </div>
-        <div class="mini-card" style="border-color: var(--gold-border); background: #FFFCF6;">
+        <div class="mini-card" style="border-color: var(--gold-border); background: #F8FAFE;">
           <div class="mini-head"><img class="mini-logo" src="./images/logos/elevenlabs.png" alt="ElevenLabs"><div><div class="mini-time" style="margin:0;">Lifelike Audio &bull; elevenlabs.io</div><div class="mini-title" style="margin:0;">ElevenLabs &amp; ElevenReader</div></div></div>
           <p><strong>Why it’s great:</strong> The most natural, human-sounding AI voices available (including warm Irish/UK accents). Use the <strong>ElevenReader</strong> phone app to <em>listen</em> word-for-word to 60-page Revenue manuals, policy booklets, or long solicitor letters while driving or gardening—or turn Antigravity scripts into studio-quality voiceovers for LinkedIn videos and client updates.</p>
         </div>
@@ -1206,35 +1290,35 @@
         <!-- App Chat Window Frame -->
         <rect x="10" y="8" width="620" height="178" rx="12" fill="#F6F8FB" stroke="#CFDCEB" stroke-width="1.5"/>
         <!-- Pop-up Menu -->
-        <rect x="28" y="18" width="420" height="114" rx="10" fill="#FFFFFF" stroke="#B68634" stroke-width="1.6"/>
-        <rect x="34" y="24" width="408" height="22" rx="6" fill="#0F2338"/>
-        <text x="46" y="39" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#F4DA9F">/swarm</text>
+        <rect x="28" y="18" width="420" height="114" rx="10" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6"/>
+        <rect x="34" y="24" width="408" height="22" rx="6" fill="#1A73E8"/>
+        <text x="46" y="39" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#D2E3FC">/swarm</text>
         <text x="148" y="39" font-family="-apple-system,sans-serif" font-size="10.5" fill="#FFFFFF">Split big job across parallel specialists + verifier</text>
 
-        <text x="46" y="61" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#0F2338">/automation</text>
+        <text x="46" y="61" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#1A73E8">/automation</text>
         <text x="148" y="61" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Schedule a daily or weekly recurring task</text>
 
-        <text x="46" y="82" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#0F2338">/grill-me</text>
+        <text x="46" y="82" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#1A73E8">/grill-me</text>
         <text x="148" y="82" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Ask me 1 smart question at a time before starting</text>
 
-        <text x="46" y="103" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#0F2338">/run-workflow</text>
+        <text x="46" y="103" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#1A73E8">/run-workflow</text>
         <text x="148" y="103" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Run the exact same checklist on 20–100 PDFs</text>
 
-        <text x="46" y="123" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#0F2338">/schedule</text>
+        <text x="46" y="123" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#1A73E8">/schedule</text>
         <text x="148" y="123" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Set a quick one-off reminder or follow-up check</text>
 
         <!-- Right Callout Bubble -->
-        <rect x="462" y="34" width="154" height="82" rx="9" fill="#FAF5EA" stroke="#E5D2AB"/>
-        <text x="539" y="54" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#B68634">NO MEMORISING!</text>
+        <rect x="462" y="34" width="154" height="82" rx="9" fill="#FEF7E0" stroke="#FDE293"/>
+        <text x="539" y="54" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#1A73E8">NO MEMORISING!</text>
         <text x="539" y="72" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">Just type a forward</text>
         <text x="539" y="87" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">slash ( / ) and click</text>
         <text x="539" y="102" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">the helper you want.</text>
 
         <!-- Input Box at Bottom -->
-        <rect x="28" y="140" width="588" height="34" rx="9" fill="#FFFFFF" stroke="#1B3958" stroke-width="1.6"/>
-        <text x="44" y="161" font-family="SF Mono,Menlo,monospace" font-size="13" font-weight="700" fill="#0F2338">/</text>
+        <rect x="28" y="140" width="588" height="34" rx="9" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6"/>
+        <text x="44" y="161" font-family="SF Mono,Menlo,monospace" font-size="13" font-weight="700" fill="#1A73E8">/</text>
         <text x="58" y="161" font-family="-apple-system,sans-serif" font-size="12" fill="#8A99AA">Type a slash to pick a specialist workflow, then write in plain English…</text>
-        <rect x="552" y="146" width="56" height="22" rx="6" fill="#0F2338"/>
+        <rect x="552" y="146" width="56" height="22" rx="6" fill="#1A73E8"/>
         <text x="580" y="161" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Send</text>
       </svg>
     </div>
@@ -1332,31 +1416,31 @@
       <div class="diagram-wrap" style="background: #FAFBFD; margin: 10px 0;">
         <div class="diagram-caption">4-Step Cool-Headed Legal Correspondence Flow</div>
         <svg viewBox="0 0 640 84" role="img" aria-label="4-step flow: Drop Solicitor Letter, Strip Heat, Match Exhibits, Brief Your Solicitor">
-          <rect x="4" y="10" width="142" height="64" rx="8" fill="#EFF4FA" stroke="#C6D6E8"/>
-          <text x="75" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#B68634">STEP 1</text>
-          <text x="75" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">Drop Letter In</text>
+          <rect x="4" y="10" width="142" height="64" rx="8" fill="#F0F4F9" stroke="#D2E3FC"/>
+          <text x="75" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">STEP 1</text>
+          <text x="75" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Drop Letter In</text>
           <text x="75" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">PDF or phone photo</text>
 
-          <line x1="149" y1="42" x2="168" y2="42" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+          <line x1="149" y1="42" x2="168" y2="42" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-navy)"/>
 
-          <rect x="172" y="10" width="142" height="64" rx="8" fill="#FAF5EA" stroke="#E5D2AB"/>
-          <text x="243" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#B68634">STEP 2</text>
-          <text x="243" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">Strip the Heat</text>
+          <rect x="172" y="10" width="142" height="64" rx="8" fill="#FEF7E0" stroke="#FDE293"/>
+          <text x="243" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">STEP 2</text>
+          <text x="243" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Strip the Heat</text>
           <text x="243" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Facts &amp; real deadlines</text>
 
-          <line x1="317" y1="42" x2="336" y2="42" stroke="#1B3958" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+          <line x1="317" y1="42" x2="336" y2="42" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-navy)"/>
 
-          <rect x="340" y="10" width="142" height="64" rx="8" fill="#EFF4FA" stroke="#C6D6E8"/>
-          <text x="411" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#B68634">STEP 3</text>
-          <text x="411" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">Match Exhibits</text>
+          <rect x="340" y="10" width="142" height="64" rx="8" fill="#F0F4F9" stroke="#D2E3FC"/>
+          <text x="411" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">STEP 3</text>
+          <text x="411" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Match Exhibits</text>
           <text x="411" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Exact file &amp; page #</text>
 
-          <line x1="485" y1="42" x2="504" y2="42" stroke="#B68634" stroke-width="1.8" marker-end="url(#arr-gold)"/>
+          <line x1="485" y1="42" x2="504" y2="42" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-gold)"/>
 
-          <rect x="508" y="10" width="128" height="64" rx="8" fill="#ECF7F2" stroke="#1B6A50" stroke-width="1.5"/>
-          <text x="572" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1B6A50">✓ STEP 4</text>
-          <text x="572" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">Brief Solicitor</text>
-          <text x="572" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#1B6A50">Save billable hours</text>
+          <rect x="508" y="10" width="128" height="64" rx="8" fill="#E6F4EA" stroke="#137333" stroke-width="1.5"/>
+          <text x="572" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#137333">✓ STEP 4</text>
+          <text x="572" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Brief Solicitor</text>
+          <text x="572" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#137333">Save billable hours</text>
         </svg>
       </div>
 
@@ -1465,34 +1549,34 @@
     <div class="diagram-wrap">
       <div class="diagram-caption">Visual Rhythm: A Calm Week Running on Scheduled Tasks</div>
       <svg viewBox="0 0 640 112" role="img" aria-label="Weekly autopilot timeline: 7:30 AM Inbox Brief, Monday 8 AM Week Prep, Daily 8:15 AM New PDF Intake, Friday 3 PM Provider Chasers">
-        <line x1="48" y1="30" x2="592" y2="30" stroke="#C6D6E8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="48" y1="30" x2="592" y2="30" stroke="#D2E3FC" stroke-width="3" stroke-linecap="round"/>
 
         <!-- Node 1 -->
-        <circle cx="80" cy="30" r="11" fill="#0F2338" stroke="#B68634" stroke-width="2"/>
+        <circle cx="80" cy="30" r="11" fill="#1A73E8" stroke="#1A73E8" stroke-width="2"/>
         <text x="80" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
-        <text x="80" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#B68634">WEEKDAYS 7:30 AM</text>
-        <text x="80" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">Inbox Triage</text>
+        <text x="80" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">WEEKDAYS 7:30 AM</text>
+        <text x="80" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Inbox Triage</text>
         <text x="80" y="89" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Urgent dates + drafts</text>
 
         <!-- Node 2 -->
-        <circle cx="240" cy="30" r="11" fill="#0F2338" stroke="#B68634" stroke-width="2"/>
+        <circle cx="240" cy="30" r="11" fill="#1A73E8" stroke="#1A73E8" stroke-width="2"/>
         <text x="240" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
-        <text x="240" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#B68634">MONDAYS 8:00 AM</text>
-        <text x="240" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">Week Call Prep</text>
+        <text x="240" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">MONDAYS 8:00 AM</text>
+        <text x="240" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Week Call Prep</text>
         <text x="240" y="89" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Calendar + client notes</text>
 
         <!-- Node 3 -->
-        <circle cx="400" cy="30" r="11" fill="#0F2338" stroke="#B68634" stroke-width="2"/>
+        <circle cx="400" cy="30" r="11" fill="#1A73E8" stroke="#1A73E8" stroke-width="2"/>
         <text x="400" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
-        <text x="400" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#B68634">DAILY 8:15 AM</text>
-        <text x="400" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">PDF Intake Log</text>
+        <text x="400" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">DAILY 8:15 AM</text>
+        <text x="400" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">PDF Intake Log</text>
         <text x="400" y="89" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">New policies &amp; € values</text>
 
         <!-- Node 4 -->
-        <circle cx="560" cy="30" r="11" fill="#1B6A50" stroke="#1B6A50" stroke-width="2"/>
+        <circle cx="560" cy="30" r="11" fill="#137333" stroke="#137333" stroke-width="2"/>
         <text x="560" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">✓</text>
-        <text x="560" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1B6A50">FRIDAYS 3:00 PM</text>
-        <text x="560" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">Provider Chasers</text>
+        <text x="560" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#137333">FRIDAYS 3:00 PM</text>
+        <text x="560" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Provider Chasers</text>
         <text x="560" y="89" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Unanswered follow-ups</text>
       </svg>
     </div>
@@ -1529,49 +1613,49 @@
         <svg viewBox="0 0 640 245" role="img" aria-label="Diagram showing how an Antigravity Swarm splits a job across parallel specialists and an independent Verifier">
           <defs>
             <marker id="sw-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B3958"/>
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A73E8"/>
             </marker>
             <marker id="sw-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B6A50"/>
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#137333"/>
             </marker>
           </defs>
-          <rect x="10" y="72" width="118" height="96" rx="10" fill="#0F2338"/>
-          <text x="69" y="96" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#E3C486" letter-spacing="0.6">COORDINATOR</text>
-          <text x="69" y="116" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#FFFFFF">Your Chat</text>
-          <text x="69" y="135" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#D2E0EE">Splits big folder</text>
-          <text x="69" y="150" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#D2E0EE">into clean tracks</text>
+          <rect x="10" y="72" width="118" height="96" rx="10" fill="#1A73E8"/>
+          <text x="69" y="96" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#D2E3FC" letter-spacing="0.6">COORDINATOR</text>
+          <text x="69" y="116" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Your Chat</text>
+          <text x="69" y="135" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#E8F0FE">Splits big folder</text>
+          <text x="69" y="150" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#E8F0FE">into clean tracks</text>
 
-          <path d="M 130 105 C 155 105, 155 44, 182 44" fill="none" stroke="#1B3958" stroke-width="1.8" marker-end="url(#sw-navy)"/>
-          <line x1="130" y1="120" x2="182" y2="120" stroke="#1B3958" stroke-width="1.8" marker-end="url(#sw-navy)"/>
-          <path d="M 130 135 C 155 135, 155 196, 182 196" fill="none" stroke="#1B3958" stroke-width="1.8" marker-end="url(#sw-navy)"/>
+          <path d="M 130 105 C 155 105, 155 44, 182 44" fill="none" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#sw-navy)"/>
+          <line x1="130" y1="120" x2="182" y2="120" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#sw-navy)"/>
+          <path d="M 130 135 C 155 135, 155 196, 182 196" fill="none" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#sw-navy)"/>
 
-          <rect x="176" y="8" width="218" height="229" rx="12" fill="#EFF4FA" stroke="#C5D7EA" stroke-dasharray="5 3"/>
-          <text x="285" y="25" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1B3958" letter-spacing="0.7">SHARED TEAM BOARD (@MENTIONS)</text>
+          <rect x="176" y="8" width="218" height="229" rx="12" fill="#F0F4F9" stroke="#D2E3FC" stroke-dasharray="5 3"/>
+          <text x="285" y="25" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8" letter-spacing="0.7">SHARED TEAM BOARD (@MENTIONS)</text>
 
-          <rect x="188" y="34" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#B68634" stroke-width="1.5"/>
-          <text x="200" y="53" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">@chronology</text>
+          <rect x="188" y="34" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+          <text x="200" y="53" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">@chronology</text>
           <text x="200" y="69" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Dates, quotes &amp; exhibit index</text>
 
-          <rect x="188" y="96" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#B68634" stroke-width="1.5"/>
-          <text x="200" y="115" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">@valuations</text>
+          <rect x="188" y="96" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+          <text x="200" y="115" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">@valuations</text>
           <text x="200" y="131" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Pensions, transfers &amp; € fees</text>
 
-          <rect x="188" y="158" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#B68634" stroke-width="1.5"/>
-          <text x="200" y="177" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#0F2338">@obligations</text>
+          <rect x="188" y="158" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+          <text x="200" y="177" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">@obligations</text>
           <text x="200" y="193" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Agencies, notices &amp; deadlines</text>
 
           <text x="285" y="228" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">All 3 work in parallel with fresh memory</text>
 
-          <path d="M 384 60 C 410 60, 410 105, 434 105" fill="none" stroke="#1B6A50" stroke-width="1.8" marker-end="url(#sw-sage)"/>
-          <line x1="384" y1="122" x2="434" y2="122" stroke="#1B6A50" stroke-width="1.8" marker-end="url(#sw-sage)"/>
-          <path d="M 384 184 C 410 184, 410 139, 434 139" fill="none" stroke="#1B6A50" stroke-width="1.8" marker-end="url(#sw-sage)"/>
+          <path d="M 384 60 C 410 60, 410 105, 434 105" fill="none" stroke="#137333" stroke-width="1.8" marker-end="url(#sw-sage)"/>
+          <line x1="384" y1="122" x2="434" y2="122" stroke="#137333" stroke-width="1.8" marker-end="url(#sw-sage)"/>
+          <path d="M 384 184 C 410 184, 410 139, 434 139" fill="none" stroke="#137333" stroke-width="1.8" marker-end="url(#sw-sage)"/>
 
-          <rect x="440" y="64" width="190" height="116" rx="10" fill="#ECF7F2" stroke="#1B6A50" stroke-width="2"/>
-          <text x="535" y="88" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#1B6A50" letter-spacing="0.6">✓ INDEPENDENT VERIFIER</text>
-          <text x="535" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#0F2338">@verifier</text>
+          <rect x="440" y="64" width="190" height="116" rx="10" fill="#E6F4EA" stroke="#137333" stroke-width="2"/>
+          <text x="535" y="88" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#137333" letter-spacing="0.6">✓ INDEPENDENT VERIFIER</text>
+          <text x="535" y="108" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#1A73E8">@verifier</text>
           <text x="535" y="128" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">Audits every date, policy #</text>
           <text x="535" y="143" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">&amp; € figure against source PDFs</text>
-          <rect x="462" y="153" width="146" height="19" rx="9" fill="#1B6A50"/>
+          <rect x="462" y="153" width="146" height="19" rx="9" fill="#137333"/>
           <text x="535" y="166" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">DELIVERS VERIFIED PACK</text>
         </svg>
       </div>
@@ -1589,54 +1673,54 @@
     <div class="diagram-wrap">
       <div class="diagram-caption">Visual Map: Choosing Between the 4 Power Modes</div>
       <svg viewBox="0 0 640 162" role="img" aria-label="Visual comparison of /automation, /run-workflow, /boost, and /swarm">
-        <rect x="4" y="6" width="150" height="150" rx="10" fill="#EFF4FA" stroke="#C6D6E8"/>
-        <text x="79" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#0F2338">/automation</text>
-        <circle cx="79" cy="68" r="22" fill="#FFFFFF" stroke="#B68634" stroke-width="2"/>
-        <line x1="79" y1="68" x2="79" y2="55" stroke="#0F2338" stroke-width="2.2" stroke-linecap="round"/>
-        <line x1="79" y1="68" x2="90" y2="68" stroke="#B68634" stroke-width="2.2" stroke-linecap="round"/>
-        <text x="79" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#0F2338">On a Schedule</text>
+        <rect x="4" y="6" width="150" height="150" rx="10" fill="#F0F4F9" stroke="#D2E3FC"/>
+        <text x="79" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#1A73E8">/automation</text>
+        <circle cx="79" cy="68" r="22" fill="#FFFFFF" stroke="#1A73E8" stroke-width="2"/>
+        <line x1="79" y1="68" x2="79" y2="55" stroke="#1A73E8" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="79" y1="68" x2="90" y2="68" stroke="#1A73E8" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="79" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#1A73E8">On a Schedule</text>
         <text x="79" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">7:30 AM inbox briefs</text>
         <text x="79" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">&amp; Friday chasers</text>
 
-        <rect x="164" y="6" width="150" height="150" rx="10" fill="#EFF4FA" stroke="#C6D6E8"/>
-        <text x="239" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#0F2338">/run-workflow</text>
-        <rect x="184" y="50" width="24" height="30" rx="3" fill="#FFFFFF" stroke="#1B3958" stroke-width="1.5"/>
-        <rect x="190" y="55" width="24" height="30" rx="3" fill="#FFFFFF" stroke="#1B3958" stroke-width="1.5"/>
-        <rect x="196" y="60" width="24" height="30" rx="3" fill="#FFFFFF" stroke="#1B3958" stroke-width="1.5"/>
-        <line x1="226" y1="72" x2="254" y2="72" stroke="#B68634" stroke-width="2.2" marker-end="url(#arr-gold)"/>
-        <rect x="260" y="54" width="38" height="34" rx="4" fill="#ECF7F2" stroke="#1B6A50" stroke-width="1.5"/>
-        <line x1="266" y1="64" x2="292" y2="64" stroke="#1B6A50" stroke-width="1.5"/>
-        <line x1="266" y1="72" x2="292" y2="72" stroke="#1B6A50" stroke-width="1.5"/>
-        <line x1="266" y1="80" x2="292" y2="80" stroke="#1B6A50" stroke-width="1.5"/>
-        <text x="239" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#0F2338">Batch 50+ PDFs</text>
+        <rect x="164" y="6" width="150" height="150" rx="10" fill="#F0F4F9" stroke="#D2E3FC"/>
+        <text x="239" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#1A73E8">/run-workflow</text>
+        <rect x="184" y="50" width="24" height="30" rx="3" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+        <rect x="190" y="55" width="24" height="30" rx="3" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+        <rect x="196" y="60" width="24" height="30" rx="3" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+        <line x1="226" y1="72" x2="254" y2="72" stroke="#1A73E8" stroke-width="2.2" marker-end="url(#arr-gold)"/>
+        <rect x="260" y="54" width="38" height="34" rx="4" fill="#E6F4EA" stroke="#137333" stroke-width="1.5"/>
+        <line x1="266" y1="64" x2="292" y2="64" stroke="#137333" stroke-width="1.5"/>
+        <line x1="266" y1="72" x2="292" y2="72" stroke="#137333" stroke-width="1.5"/>
+        <line x1="266" y1="80" x2="292" y2="80" stroke="#137333" stroke-width="1.5"/>
+        <text x="239" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#1A73E8">Batch 50+ PDFs</text>
         <text x="239" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">Same checklist across</text>
         <text x="239" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">every file → 1 CSV</text>
 
-        <rect x="324" y="6" width="150" height="150" rx="10" fill="#FAF5EA" stroke="#E5D2AB"/>
-        <text x="399" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#0F2338">/boost</text>
-        <rect x="352" y="48" width="94" height="20" rx="5" fill="#FFFFFF" stroke="#B68634"/>
-        <text x="399" y="62" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#0F2338">Draft &amp; Test</text>
-        <rect x="352" y="74" width="94" height="20" rx="5" fill="#0F2338"/>
-        <text x="399" y="88" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#E3C486">Challenge &amp; Fix</text>
-        <text x="399" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#0F2338">Depth on 1 Problem</text>
+        <rect x="324" y="6" width="150" height="150" rx="10" fill="#FEF7E0" stroke="#FDE293"/>
+        <text x="399" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#1A73E8">/boost</text>
+        <rect x="352" y="48" width="94" height="20" rx="5" fill="#FFFFFF" stroke="#1A73E8"/>
+        <text x="399" y="62" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">Draft &amp; Test</text>
+        <rect x="352" y="74" width="94" height="20" rx="5" fill="#1A73E8"/>
+        <text x="399" y="88" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#D2E3FC">Challenge &amp; Fix</text>
+        <text x="399" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#1A73E8">Depth on 1 Problem</text>
         <text x="399" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">Stress-test affidavits</text>
         <text x="399" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">&amp; tough court Q&amp;A</text>
 
-        <rect x="484" y="6" width="152" height="150" rx="10" fill="#ECF7F2" stroke="#BFE2D4"/>
-        <text x="560" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#0F2338">/swarm</text>
-        <circle cx="520" cy="68" r="11" fill="#0F2338"/>
-        <circle cx="558" cy="52" r="8" fill="#B68634"/>
-        <circle cx="558" cy="70" r="8" fill="#B68634"/>
-        <circle cx="558" cy="88" r="8" fill="#B68634"/>
-        <circle cx="600" cy="68" r="12" fill="#1B6A50"/>
+        <rect x="484" y="6" width="152" height="150" rx="10" fill="#E6F4EA" stroke="#CEEAD6"/>
+        <text x="560" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#1A73E8">/swarm</text>
+        <circle cx="520" cy="68" r="11" fill="#1A73E8"/>
+        <circle cx="558" cy="52" r="8" fill="#1A73E8"/>
+        <circle cx="558" cy="70" r="8" fill="#1A73E8"/>
+        <circle cx="558" cy="88" r="8" fill="#1A73E8"/>
+        <circle cx="600" cy="68" r="12" fill="#137333"/>
         <text x="600" y="72" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">✓</text>
-        <line x1="531" y1="64" x2="549" y2="54" stroke="#1B3958" stroke-width="1.5"/>
-        <line x1="531" y1="68" x2="549" y2="70" stroke="#1B3958" stroke-width="1.5"/>
-        <line x1="531" y1="72" x2="549" y2="86" stroke="#1B3958" stroke-width="1.5"/>
-        <line x1="566" y1="54" x2="588" y2="65" stroke="#1B6A50" stroke-width="1.5"/>
-        <line x1="566" y1="70" x2="588" y2="68" stroke="#1B6A50" stroke-width="1.5"/>
-        <line x1="566" y1="86" x2="588" y2="72" stroke="#1B6A50" stroke-width="1.5"/>
-        <text x="560" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#0F2338">Breadth + Audit</text>
+        <line x1="531" y1="64" x2="549" y2="54" stroke="#1A73E8" stroke-width="1.5"/>
+        <line x1="531" y1="68" x2="549" y2="70" stroke="#1A73E8" stroke-width="1.5"/>
+        <line x1="531" y1="72" x2="549" y2="86" stroke="#1A73E8" stroke-width="1.5"/>
+        <line x1="566" y1="54" x2="588" y2="65" stroke="#137333" stroke-width="1.5"/>
+        <line x1="566" y1="70" x2="588" y2="68" stroke="#137333" stroke-width="1.5"/>
+        <line x1="566" y1="86" x2="588" y2="72" stroke="#137333" stroke-width="1.5"/>
+        <text x="560" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#1A73E8">Breadth + Audit</text>
         <text x="560" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">Parallel specialists +</text>
         <text x="560" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">independent verifier</text>
       </svg>
@@ -1820,7 +1904,7 @@
       </div>
     </div>
 
-    <h3 style="font-family: 'Iowan Old Style', Georgia, serif; color: var(--navy); font-size: 18px; margin: 20px 0 8px;">Essential PC Shortcuts (Windows / Mac)</h3>
+    <h3 style="font-family: var(--font-display); color: var(--navy); font-size: 18px; margin: 20px 0 8px;">Essential PC Shortcuts (Windows / Mac)</h3>
     <div class="shortcuts-box">
       <div><div class="sc-label">Dictate by Voice</div><div class="sc-keys">Ctrl + M</div></div>
       <div><div class="sc-label">Search Past Chats</div><div class="sc-keys">Ctrl + K / Cmd + K</div></div>
@@ -1864,6 +1948,8 @@
       const orig = btn.textContent;
       btn.textContent = 'Copied ✓';
       btn.classList.add('copied');
+      const sb = document.getElementById('m3Snackbar');
+      if (sb) { sb.classList.add('show'); clearTimeout(window._sbT); window._sbT = setTimeout(() => sb.classList.remove('show'), 2000); }
       setTimeout(() => {
         btn.textContent = orig;
         btn.classList.remove('copied');
@@ -1973,5 +2059,6 @@
     });
   }, { passive: true });
 </script>
+<div class="m3-snackbar" id="m3Snackbar" role="status" aria-live="polite">Prompt copied to clipboard</div>
 </body>
 </html>
