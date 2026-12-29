@@ -93,6 +93,66 @@
     line-height: 1.5;
   }
 
+  .hero-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+  }
+
+  .logo-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(227, 196, 134, 0.3);
+    border-radius: 99px;
+    padding: 4px 10px 4px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #F4E7CC;
+  }
+
+  .logo-chip img {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    object-fit: contain;
+    background: #FFFFFF;
+    padding: 1.5px;
+  }
+
+  .tool-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    padding: 5px;
+    object-fit: contain;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(15, 35, 56, 0.06);
+  }
+
+  .mini-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 6px;
+  }
+
+  .mini-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    padding: 3px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
   .hero-art {
     margin: 16px 0 18px;
     border-radius: 14px;
@@ -742,9 +802,16 @@
 <!-- ==================== HERO ==================== -->
 <header class="hero">
   <div class="hero-inner">
-    <div class="eyebrow">A Financial Advisor’s Visual Guide &bull; Gemini, NotebookLM, Antigravity &amp; Nano Banana</div>
+    <div class="eyebrow">A Financial Advisor’s Visual Guide &bull; Google AI &amp; Companion Stack</div>
     <h1>Levelling Up for the Agentic Age</h1>
-    <p>When paperwork piles up, solicitor letters demand precision, Irish regulations shift, and admin steals your week, ordinary chat AI isn’t enough. Here is your visual, zero-coding guide to Google’s AI toolkit—and how to start in 15 minutes.</p>
+    <div class="hero-logos">
+      <span class="logo-chip"><img src="./images/logos/antigravity.png" alt="">Google Antigravity</span>
+      <span class="logo-chip"><img src="./images/logos/gemini.png" alt="">Gemini</span>
+      <span class="logo-chip"><img src="./images/logos/notebooklm.png" alt="">NotebookLM</span>
+      <span class="logo-chip"><img src="./images/logos/wisprflow.png" alt="">Wispr Flow</span>
+      <span class="logo-chip"><img src="./images/logos/elevenlabs.png" alt="">ElevenLabs</span>
+    </div>
+    <p>When paperwork piles up, solicitor letters demand precision, Irish regulations shift, and admin steals your week, ordinary chat AI isn’t enough. Here is your visual, zero-coding guide to the agentic toolkit—and how to start in 15 minutes.</p>
 
     <figure class="hero-art">
       <img src="./images/hero-agentic-desk.jpg" alt="Editorial illustration showing a chaotic stack of paper folders transforming into an organised laptop, smartphone, charts, golden timeline, and green checkmark">
@@ -753,7 +820,7 @@
 
     <div class="hero-actions">
       <a class="btn btn-gold" href="#try-it">7 Things to Try First</a>
-      <a class="btn btn-ghost" href="./Antigravity_Financial_Advisor_Playbook.pdf" download>Download 13-Page Illustrated PDF</a>
+      <a class="btn btn-ghost" href="./Antigravity_Financial_Advisor_Playbook.pdf" download>Download 14-Page Illustrated PDF</a>
     </div>
   </div>
 </header>
@@ -767,6 +834,7 @@
     <a class="nav-pill" href="#playbooks">Playbooks</a>
     <a class="nav-pill" href="#automations">Swarms &amp; Autopilot</a>
     <a class="nav-pill" href="#gems">Hidden Gems</a>
+    <a class="nav-pill" href="#whats-next">What’s Next</a>
     <a class="nav-pill" href="#try-it">Try This Week</a>
   </div>
 </nav>
@@ -821,9 +889,7 @@
       <!-- Tool 1: Gemini -->
       <div class="tool-card">
         <div class="tool-head">
-          <div class="icon-box" style="margin:0;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B3958" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
+          <img class="tool-logo" src="./images/logos/gemini.png" alt="Gemini logo">
           <div>
             <div class="tool-role">Quick Q&amp;A &amp; Workspace</div>
             <div class="tool-name">1. Gemini Chat &amp; Meet</div>
@@ -836,9 +902,7 @@
       <!-- Tool 2: NotebookLM -->
       <div class="tool-card">
         <div class="tool-head">
-          <div class="icon-box sage" style="margin:0;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B6A50" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-          </div>
+          <img class="tool-logo" src="./images/logos/notebooklm.png" alt="NotebookLM logo">
           <div>
             <div class="tool-role">Upskill &amp; Audio Podcasts</div>
             <div class="tool-name">2. NotebookLM</div>
@@ -851,9 +915,7 @@
       <!-- Tool 3: Antigravity -->
       <div class="tool-card featured">
         <div class="tool-head">
-          <div class="icon-box navy" style="margin:0;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3C486" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          </div>
+          <img class="tool-logo" src="./images/logos/antigravity.png" alt="Google Antigravity logo" style="border-color: var(--gold-border);">
           <div>
             <div class="tool-role">Your Daily Command Centre</div>
             <div class="tool-name">3. Google Antigravity</div>
@@ -866,9 +928,7 @@
       <!-- Tool 4: Nano Banana -->
       <div class="tool-card">
         <div class="tool-head">
-          <div class="icon-box gold" style="margin:0;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B68634" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          </div>
+          <img class="tool-logo" src="./images/logos/gemini.png" alt="Nano Banana logo" style="background: var(--gold-soft); border-color: var(--gold-border);">
           <div>
             <div class="tool-role">Studio Visuals (Built-In)</div>
             <div class="tool-name">4. Nano Banana</div>
@@ -1040,33 +1100,27 @@
       <h3>Essential Google Workspace Plugins (Official)</h3>
       <div class="grid-responsive cols-2" style="margin-top: 8px;">
         <div class="mini-card">
-          <div class="mini-time">Inbox</div>
-          <div class="mini-title">Gmail</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/gmail.png" alt="Gmail"><div><div class="mini-time" style="margin:0;">Inbox</div><div class="mini-title" style="margin:0;">Gmail</div></div></div>
           <p>Triage unread mail, search client/solicitor history, download attachments, and queue calm draft replies (never auto-sends).</p>
         </div>
         <div class="mini-card">
-          <div class="mini-time">Meetings</div>
-          <div class="mini-title">Google Calendar</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/gcalendar.png" alt="Google Calendar"><div><div class="mini-time" style="margin:0;">Meetings</div><div class="mini-title" style="margin:0;">Google Calendar</div></div></div>
           <p>Find free slots for client/solicitor calls, send invites, RSVP, and block 15-minute pre-call prep windows automatically.</p>
         </div>
         <div class="mini-card">
-          <div class="mini-time">Files</div>
-          <div class="mini-title">Google Drive</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/gdrive.png" alt="Google Drive"><div><div class="mini-time" style="margin:0;">Files</div><div class="mini-title" style="margin:0;">Google Drive</div></div></div>
           <p>Search any Drive folder right from chat with <span class="cmd">@drive:</span>, organise client files, and export files to PDF or CSV.</p>
         </div>
         <div class="mini-card">
-          <div class="mini-time">Memos &amp; Transcripts</div>
-          <div class="mini-title">Google Docs</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/gdocs.png" alt="Google Docs"><div><div class="mini-time" style="margin:0;">Memos &amp; Transcripts</div><div class="mini-title" style="margin:0;">Google Docs</div></div></div>
           <p>Read Google Meet auto-transcripts, draft formatted client memos, review suitability notes, and update living briefs.</p>
         </div>
         <div class="mini-card">
-          <div class="mini-time">Numbers &amp; Ledgers</div>
-          <div class="mini-title">Google Sheets</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/gsheets.png" alt="Google Sheets"><div><div class="mini-time" style="margin:0;">Numbers &amp; Ledgers</div><div class="mini-title" style="margin:0;">Google Sheets</div></div></div>
           <p>Reconcile adviser fees, client valuation trackers, ongoing obligations registers, and open-action spreadsheets directly.</p>
         </div>
         <div class="mini-card">
-          <div class="mini-time">Presentations</div>
-          <div class="mini-title">Google Slides</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/gslides.png" alt="Google Slides"><div><div class="mini-time" style="margin:0;">Presentations</div><div class="mini-title" style="margin:0;">Google Slides</div></div></div>
           <p>Draft and polish annual review decks, retirement planning visuals, and client seminar slides straight from your notes.</p>
         </div>
       </div>
@@ -1078,33 +1132,27 @@
       <h3>Recommended Partner Plugins in the Marketplace</h3>
       <div class="grid-responsive cols-2" style="margin-top: 8px;">
         <div class="mini-card">
-          <div class="mini-time">Marketing &amp; Decks</div>
-          <div class="mini-title">Canva</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/canva.svg" alt="Canva"><div><div class="mini-time" style="margin:0;">Marketing &amp; Decks</div><div class="mini-title" style="margin:0;">Canva</div></div></div>
           <p>Create, edit, resize, and brand-check LinkedIn carousels, client newsletters, flyers, and review decks right from chat.</p>
         </div>
         <div class="mini-card">
-          <div class="mini-time">Task Lists &amp; Reminders</div>
-          <div class="mini-title">Any.do</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/anydo.png" alt="Any.do"><div><div class="mini-time" style="margin:0;">Task Lists &amp; Reminders</div><div class="mini-title" style="margin:0;">Any.do</div></div></div>
           <p>Manage personal tasks, subtasks, boards, and reminders—an ideal stand-in while <strong>Google Tasks</strong> has no official plugin yet.</p>
         </div>
         <div class="mini-card">
-          <div class="mini-time">Legacy Client Folders</div>
-          <div class="mini-title">Dropbox</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/dropbox.png" alt="Dropbox"><div><div class="mini-time" style="margin:0;">Legacy Client Folders</div><div class="mini-title" style="margin:0;">Dropbox</div></div></div>
           <p>If older pension packs or client archives live in Dropbox, search, summarise, and organise them without moving everything.</p>
         </div>
         <div class="mini-card">
-          <div class="mini-time">Knowledge Hub</div>
-          <div class="mini-title">Notion</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/notion.svg" alt="Notion"><div><div class="mini-time" style="margin:0;">Knowledge Hub</div><div class="mini-title" style="margin:0;">Notion</div></div></div>
           <p>Great if you keep a central practice handbook, compliance tracker, client meeting log, or ongoing project dashboard in Notion.</p>
         </div>
         <div class="mini-card">
-          <div class="mini-time">Voice &amp; Meeting Notes</div>
-          <div class="mini-title">Wispr Flow</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/wisprflow.png" alt="Wispr Flow"><div><div class="mini-time" style="margin:0;">Voice &amp; Meeting Notes</div><div class="mini-title" style="margin:0;">Wispr Flow</div></div></div>
           <p>If you dictate notes or transcripts with Wispr Flow, let Antigravity read them directly and turn them into file notes and actions.</p>
         </div>
         <div class="mini-card">
-          <div class="mini-time">10,000+ App Bridge</div>
-          <div class="mini-title">Zapier</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/zapier.png" alt="Zapier"><div><div class="mini-time" style="margin:0;">10,000+ App Bridge</div><div class="mini-title" style="margin:0;">Zapier</div></div></div>
           <p>Connect external CRMs, Xero/accounting tools, or Outlook workflows that don’t yet have a direct standalone plugin.</p>
         </div>
       </div>
@@ -1122,28 +1170,23 @@
       <p style="font-size: 14px;">You don’t need dozens of subscriptions—just knowing these five best-in-class companions can save hours every week alongside Antigravity and NotebookLM:</p>
       <div class="grid-responsive cols-2" style="margin-top: 10px;">
         <div class="mini-card" style="border-color: var(--gold-border); background: #FFFCF6;">
-          <div class="mini-time">Speak 3&times; Faster &bull; wisprflow.ai</div>
-          <div class="mini-title">Wispr Flow (Smart Dictation Everywhere)</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/wisprflow.png" alt="Wispr Flow"><div><div class="mini-time" style="margin:0;">Speak 3&times; Faster &bull; wisprflow.ai</div><div class="mini-title" style="margin:0;">Wispr Flow</div></div></div>
           <p><strong>Why it’s great:</strong> Works in <em>every</em> app on your PC or iPhone (Gmail, Word, WhatsApp, Antigravity). Hold one key, talk naturally—even if you pause or correct yourself—and it pastes clean, punctuated text instantly (zero “ums”). Has an official Antigravity plugin so your notes flow straight into file summaries.</p>
         </div>
         <div class="mini-card" style="border-color: var(--gold-border); background: #FFFCF6;">
-          <div class="mini-time">Lifelike Audio &bull; elevenlabs.io</div>
-          <div class="mini-title">ElevenLabs &amp; ElevenReader</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/elevenlabs.png" alt="ElevenLabs"><div><div class="mini-time" style="margin:0;">Lifelike Audio &bull; elevenlabs.io</div><div class="mini-title" style="margin:0;">ElevenLabs &amp; ElevenReader</div></div></div>
           <p><strong>Why it’s great:</strong> The most natural, human-sounding AI voices available (including warm Irish/UK accents). Use the <strong>ElevenReader</strong> phone app to <em>listen</em> word-for-word to 60-page Revenue manuals, policy booklets, or long solicitor letters while driving or gardening—or turn Antigravity scripts into studio-quality voiceovers for LinkedIn videos and client updates.</p>
         </div>
         <div class="mini-card">
-          <div class="mini-time">Cited Research &bull; perplexity.ai</div>
-          <div class="mini-title">Perplexity (Instant Cited Answers)</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/perplexity.png" alt="Perplexity"><div><div class="mini-time" style="margin:0;">Cited Research &bull; perplexity.ai</div><div class="mini-title" style="margin:0;">Perplexity</div></div></div>
           <p><strong>Why it’s great:</strong> Like Google Search without the ads. Ask a quick regulatory or pension question and get a crisp summary with clickable links straight to <em>Revenue.ie</em>, <em>PensionsAuthority.ie</em>, or <em>CentralBank.ie</em>.</p>
         </div>
         <div class="mini-card">
-          <div class="mini-time">Discreet Call Notes &bull; granola.ai</div>
-          <div class="mini-title">Granola (No Awkward Meeting Bot)</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/granola.png" alt="Granola"><div><div class="mini-time" style="margin:0;">Discreet Call Notes &bull; granola.ai</div><div class="mini-title" style="margin:0;">Granola</div></div></div>
           <p><strong>Why it’s great:</strong> Captures client or advisor calls quietly on your laptop without a visible “recording bot” joining the call. Paste the clean summary straight into Antigravity for suitability file notes and follow-ups.</p>
         </div>
         <div class="mini-card" style="grid-column: 1 / -1;">
-          <div class="mini-time">60-Second Decks &bull; gamma.app</div>
-          <div class="mini-title">Gamma (Instant Client Presentations)</div>
+          <div class="mini-head"><img class="mini-logo" src="./images/logos/gamma.png" alt="Gamma"><div><div class="mini-time" style="margin:0;">60-Second Decks &bull; gamma.app</div><div class="mini-title" style="margin:0;">Gamma</div></div></div>
           <p><strong>Why it’s great:</strong> Paste a 1-page Antigravity outline (like an ARF vs. Annuity explainer or client retirement seminar) into Gamma and get a polished, visual slide deck in under a minute—ready to export to PowerPoint or PDF.</p>
         </div>
       </div>
@@ -1695,9 +1738,49 @@
     </div>
   </section>
 
+  <!-- ==================== PART 7B: WHAT'S COMING NEXT ==================== -->
+  <section id="whats-next">
+    <div class="section-kicker">Part 8 &bull; Looking Ahead</div>
+    <h2 class="section-title">What to Expect Over the Next Few Months</h2>
+    <p class="section-intro">This ecosystem is moving fast. Building simple habits today—organising folders, saving your House Style Rule, and using one automation—means you automatically benefit as every upgrade below lands:</p>
+
+    <div class="grid-responsive cols-2">
+      <div class="card" style="margin-bottom: 0;">
+        <span class="tag">Multi-Agent Teams</span>
+        <h3 style="font-size: 16px;">1. Swarms Graduating From Preview</h3>
+        <p style="font-size: 13.8px;"><span class="cmd">/swarm</span> is currently in Preview and improving every week. Expect faster parallel teams, lower usage cost, and reusable one-click templates for complete client reviews, compliance audits, and legal chronologies.</p>
+      </div>
+      <div class="card" style="margin-bottom: 0;">
+        <span class="tag">Ecosystem Connections</span>
+        <h3 style="font-size: 16px;">2. Google Tasks &amp; Deeper Financial MCPs</h3>
+        <p style="font-size: 13.8px;">As the Marketplace and open MCP standard mature, expect native one-click connections for tools like <strong>Google Tasks</strong>, mainstream accounting platforms (Xero), and practice CRMs—replacing remaining manual glue.</p>
+      </div>
+      <div class="card" style="margin-bottom: 0;">
+        <span class="tag">Interactive Workspaces</span>
+        <h3 style="font-size: 16px;">3. Live MCP Apps Inside Chat</h3>
+        <p style="font-size: 13.8px;">Instead of static PDFs and text tables, connected plugins are beginning to render live interactive dashboards, editable approval cards, and client-ready financial charts directly inside Antigravity’s side panel.</p>
+      </div>
+      <div class="card" style="margin-bottom: 0;">
+        <span class="tag">Voice &amp; Mobile</span>
+        <h3 style="font-size: 16px;">4. Seamless Voice-First Mobile Agents</h3>
+        <p style="font-size: 13.8px;">Two-way live voice (Gemini Live), <strong>Antigravity Mobile</strong>, and interactive <strong>NotebookLM</strong> podcasts are converging—making it effortless to talk through a complex client case on a walk and return to finished drafts and booked calls.</p>
+      </div>
+      <div class="card" style="margin-bottom: 0;">
+        <span class="tag">Personal Continuity</span>
+        <h3 style="font-size: 16px;">5. Stronger Long-Term Memory</h3>
+        <p style="font-size: 13.8px;">Agents are getting dramatically better at retaining your Irish advisory tone, regulatory context, and recurring client preferences across months—so the small setup investments you make this week compound automatically.</p>
+      </div>
+      <div class="card" style="margin-bottom: 0;">
+        <span class="tag">Client Experience</span>
+        <h3 style="font-size: 16px;">6. 2-Minute Audio, Video &amp; Visual Briefs</h3>
+        <p style="font-size: 13.8px;">Nano Banana, ElevenLabs, and Gemini video tools are making personalised 60-second market updates and interactive retirement visualisations something a solo advisor can produce effortlessly—without an agency.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== PART 6: TRY THIS WEEK ==================== -->
   <section id="try-it">
-    <div class="section-kicker">Part 8 &bull; Interactive Starter Checklist</div>
+    <div class="section-kicker">Part 9 &bull; Interactive Starter Checklist</div>
     <h2 class="section-title">7 Things to Try This Week</h2>
     <p class="section-intro">Tap each quick win as you try it—your progress saves automatically on your phone.</p>
 
@@ -1753,7 +1836,7 @@
 <footer>
   <p style="margin: 0 0 8px;"><strong>Levelling Up for the Agentic Age &bull; A Financial Advisor’s Google AI Guide</strong></p>
   <p style="margin: 0;">
-    <a href="./Antigravity_Financial_Advisor_Playbook.pdf" download>Download 13-Page Illustrated PDF</a>
+    <a href="./Antigravity_Financial_Advisor_Playbook.pdf" download>Download 14-Page Illustrated PDF</a>
     &nbsp;&bull;&nbsp;
     <a href="https://antigravity.google/download" target="_blank" rel="noopener">Antigravity</a>
     &nbsp;&bull;&nbsp;
@@ -1878,7 +1961,7 @@
 
   // 4. Active Nav Pill on Scroll
   const navPills = document.querySelectorAll('.nav-pill');
-  const sections = ['intro', 'setup', 'plugins', 'commands', 'playbooks', 'automations', 'gems', 'try-it'].map(id => document.getElementById(id));
+  const sections = ['intro', 'setup', 'plugins', 'commands', 'playbooks', 'automations', 'gems', 'whats-next', 'try-it'].map(id => document.getElementById(id));
   window.addEventListener('scroll', () => {
     const y = window.scrollY + 110;
     let current = 'intro';
