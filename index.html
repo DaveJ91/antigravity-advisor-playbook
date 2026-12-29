@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F2338">
+<title>The Financial Advisor’s Playbook for Google Antigravity</title>
+<meta name="description" content="A practical, jargon-free guide to Google Antigravity for pensions &amp; investments advisors — PC &amp; phone setup, Irish legal &amp; solicitor prep, automations, parallel teams, and copy-paste prompts.">
+<style>
+  :root {
+    --navy: #0F2338;
+    --navy-mid: #1B3958;
+    --ink: #1D2B3A;
+    --muted: #526477;
+    --bg: #F5F7FA;
+    --card: #FFFFFF;
+    --gold: #B68634;
+    --gold-soft: #FAF5EA;
+    --gold-border: #E5D2AB;
+    --ice: #EFF4FA;
+    --ice-border: #D2DFEE;
+    --sage: #1B6A50;
+    --sage-bg: #ECF7F2;
+    --sage-border: #BFE2D4;
+    --line: #E1E7EF;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 35, 56, 0.05);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 64px;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.55;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  a {
+    color: var(--navy-mid);
+    overflow-wrap: break-word;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(150deg, #0B1B2C 0%, #173452 100%);
+    color: #FFFFFF;
+    padding: 28px 18px 24px;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .hero-inner {
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #E3C486;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 {
+    font-family: "Iowan Old Style", Georgia, "Times New Roman", serif;
+    font-size: clamp(26px, 6.8vw, 36px);
+    line-height: 1.15;
+    margin: 0 0 10px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  .hero p {
+    margin: 0 0 16px;
+    color: #D5E2EF;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    min-height: 44px;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: #FFFFFF;
+  }
+
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  /* Sticky Mobile Nav */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-scroll {
+    max-width: 740px;
+    margin: 0 auto;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 9px 14px;
+    scrollbar-width: none;
+  }
+
+  .nav-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-pill {
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 99px;
+    background: var(--bg);
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+  }
+
+  .nav-pill.active,
+  .nav-pill:hover {
+    background: var(--navy);
+    color: #FFFFFF;
+  }
+
+  /* Container */
+  main {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 18px 14px 48px;
+  }
+
+  section {
+    margin-bottom: 28px;
+  }
+
+  .section-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    font-family: "Iowan Old Style", Georgia, serif;
+    font-size: 23px;
+    line-height: 1.2;
+    color: var(--navy);
+    margin: 0 0 8px;
+  }
+
+  .section-intro {
+    color: var(--muted);
+    font-size: 14.5px;
+    margin: 0 0 14px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .card.gold {
+    background: var(--gold-soft);
+    border-color: var(--gold-border);
+    border-left: 4px solid var(--gold);
+  }
+
+  .card.ice {
+    background: var(--ice);
+    border-color: var(--ice-border);
+  }
+
+  .card.sage {
+    background: var(--sage-bg);
+    border-color: var(--sage-border);
+    border-left: 4px solid var(--sage);
+  }
+
+  .card.navy-left {
+    border-left: 4px solid var(--navy);
+  }
+
+  .card h3 {
+    font-family: "Iowan Old Style", Georgia, serif;
+    font-size: 17.5px;
+    line-height: 1.28;
+    color: var(--navy);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .card h4 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 12px 0 6px;
+  }
+
+  .card h4:first-child {
+    margin-top: 0;
+  }
+
+  .card p {
+    margin: 0 0 10px;
+  }
+
+  .card p:last-child {
+    margin-bottom: 0;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-family: -apple-system, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .badge.gold {
+    background: var(--gold);
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--gold);
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    padding: 3px 9px;
+    border-radius: 99px;
+    margin-bottom: 7px;
+  }
+
+  /* Inline code / keys */
+  .cmd {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    background: #E8EFF7;
+    border: 1px solid #CDDCEB;
+    border-radius: 5px;
+    padding: 1px 6px;
+    white-space: nowrap;
+  }
+
+  .kbd {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: #F2F5F9;
+    border: 1px solid #C5D0DC;
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 1px 6px;
+    white-space: nowrap;
+  }
+
+  /* Lists */
+  ul.clean {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  ul.clean li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+  }
+
+  ul.clean li:last-child {
+    margin-bottom: 0;
+  }
+
+  ul.clean li::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  ul.check li::before {
+    content: "✓";
+    top: 0;
+    left: 0;
+    width: auto;
+    height: auto;
+    background: none;
+    color: var(--sage);
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  /* Compare Cards (Mobile-Friendly Stack) */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .compare-row {
+    background: #FFFFFF;
+    border: 1px solid var(--gold-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .compare-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .compare-old {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .compare-new {
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  /* Copyable Prompt Box */
+  .prompt-box {
+    background: #F5F8FC;
+    border: 1px solid #D1DFEE;
+    border-left: 3.5px solid var(--navy-mid);
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+
+  .prompt-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .prompt-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--navy-mid);
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #FFFFFF;
+    color: var(--navy);
+    border: 1px solid #C5D4E5;
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 34px;
+    transition: all 0.15s ease;
+  }
+
+  .copy-btn:active {
+    transform: scale(0.96);
+  }
+
+  .copy-btn.copied {
+    background: var(--sage);
+    color: #FFFFFF;
+    border-color: var(--sage);
+  }
+
+  .prompt-text {
+    font-size: 14px;
+    line-height: 1.48;
+    color: #162638;
+    font-style: italic;
+    margin: 0;
+  }
+
+  /* Interactive Pattern Picker */
+  .picker-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+
+  .picker-chip {
+    background: #FFFFFF;
+    border: 1px solid #C8D6E6;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 40px;
+    transition: all 0.15s ease;
+  }
+
+  .picker-chip.active {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-color: var(--navy);
+  }
+
+  .picker-result {
+    background: #FFFFFF;
+    border: 1px solid var(--ice-border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .picker-mode {
+    font-family: "Iowan Old Style", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 4px;
+  }
+
+  /* Mini-cards Grid */
+  .grid-responsive {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .mini-card {
+    background: #FFFFFF;
+    border: 1px solid #D5E0EC;
+    border-radius: 11px;
+    padding: 12px 13px;
+  }
+
+  .mini-time {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+
+  .mini-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .mini-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Interactive Checklist */
+  .checklist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .progress-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sage);
+    background: #FFFFFF;
+    border: 1px solid var(--sage-border);
+    padding: 4px 10px;
+    border-radius: 99px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    background: #FFFFFF;
+    border: 1px solid var(--gold-border);
+    border-radius: 11px;
+    padding: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+  }
+
+  .check-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: #FFFFFF;
+    transition: all 0.15s ease;
+  }
+
+  .check-item.done {
+    background: var(--sage-bg);
+    border-color: var(--sage-border);
+  }
+
+  .check-item.done .check-box {
+    background: var(--sage);
+    border-color: var(--sage);
+  }
+
+  .check-item.done .check-body {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .check-body {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  /* Shortcuts Grid */
+  .shortcuts-box {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: var(--radius);
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .sc-label {
+    font-size: 12px;
+    color: #C7D7E8;
+    margin-bottom: 2px;
+  }
+
+  .sc-keys {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #F4DA9F;
+  }
+
+  /* Accordion details */
+  details.accordion {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  details.accordion summary {
+    list-style: none;
+    padding: 14px 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 15px;
+    min-height: 52px;
+  }
+
+  details.accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details.accordion summary::after {
+    content: "+";
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  details.accordion[open] summary::after {
+    content: "−";
+  }
+
+  .accordion-body {
+    padding: 0 16px 15px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+
+  /* Footer */
+  footer {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 16px 16px 40px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+
+  footer a {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* Tablet / Desktop enhancements */
+  @media (min-width: 640px) {
+    .hero {
+      padding: 40px 24px 32px;
+    }
+    main {
+      padding: 26px 24px 60px;
+    }
+    .grid-responsive.cols-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+    .grid-responsive.cols-3 {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    .compare-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .shortcuts-box {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Executive Mobile Playbook &bull; Google Antigravity</div>
+    <h1>The Financial Advisor’s Playbook for Google Antigravity</h1>
+    <p>Turn piles of pension packs, solicitor letters, Irish court prep, recurring provider chases, calls, and client reviews into calm, source-cited work—with zero coding and one-tap copy prompts.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#try-it">6 Things to Try First</a>
+      <a class="btn btn-ghost" href="./Antigravity_Financial_Advisor_Playbook.pdf" download>Download 4-Page Print PDF</a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-wrap" aria-label="Guide sections">
+  <div class="nav-scroll">
+    <a class="nav-pill active" href="#start">Start &amp; Setup</a>
+    <a class="nav-pill" href="#playbooks">Playbooks</a>
+    <a class="nav-pill" href="#automations">Automations &amp; Teams</a>
+    <a class="nav-pill" href="#gems">Hidden Gems</a>
+    <a class="nav-pill" href="#try-it">Try This Week</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ==================== SECTION 1: START & SETUP ==================== -->
+  <section id="start">
+    <div class="section-kicker">Part 1 &bull; Primer &amp; Setup</div>
+    <h2 class="section-title">What Antigravity Is &amp; How to Get Running</h2>
+    <p class="section-intro">Set up on your Windows PC and phone in under 5 minutes—no technical background required.</p>
+
+    <!-- Gemini Chat vs Antigravity -->
+    <div class="card gold">
+      <h3>First: How Is This Different From Gemini Chat?</h3>
+      <p>Regular AI chat (like Gemini.google.com or ChatGPT) is a <strong>clever Q&amp;A box</strong>—you paste text in, copy answers out, and start fresh every time. <strong>Google Antigravity</strong> is an <em>AI workspace on your PC</em> that reads whole folders of PDFs, checks Gmail and Drive, writes clean drafts beside your chat, runs morning tasks on a schedule, and dispatches specialist teams who double-check each other.</p>
+      <div class="compare-grid">
+        <div class="compare-row">
+          <div class="compare-label">Files &amp; PDFs</div>
+          <div class="compare-old"><strong>Gemini Chat:</strong> Upload a few files manually per prompt.</div>
+          <div class="compare-new"><strong>Antigravity:</strong> Point at a whole PC folder of 50+ pension packs, emails &amp; spreadsheets.</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-label">Drafts &amp; Edits</div>
+          <div class="compare-old"><strong>Gemini Chat:</strong> Scrolling replies you copy-paste into Word.</div>
+          <div class="compare-new"><strong>Antigravity:</strong> Side-panel <strong>Artifacts</strong> &amp; CSVs you highlight and comment on inline.</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-label">Routine Admin</div>
+          <div class="compare-old"><strong>Gemini Chat:</strong> Only works while you sit there typing.</div>
+          <div class="compare-new"><strong>Antigravity:</strong> <strong>Scheduled Automations</strong> run daily/weekly briefings while you sleep.</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-label">Big Jobs</div>
+          <div class="compare-old"><strong>Gemini Chat:</strong> One chat loses focus across big dossiers.</div>
+          <div class="compare-new"><strong>Antigravity:</strong> <strong>Parallel Teams</strong> split work across specialists + an independent verifier.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 1: Windows PC -->
+    <div class="card navy-left">
+      <h3><span class="badge">1</span> Install on Your Windows PC &amp; Turn On “Knowledge Work”</h3>
+      <ul class="clean">
+        <li><strong>Download &amp; install:</strong> Go to <a href="https://antigravity.google/download" target="_blank" rel="noopener">antigravity.google/download</a>, pick <strong>Windows (x64)</strong> <em>(choose ARM64 only on newer Snapdragon/Copilot+ laptops; Mac uses .dmg)</em>, double-click the <span class="cmd">.exe</span>, and follow the setup wizard.</li>
+        <li><strong>Hide developer menus:</strong> Open <strong>Antigravity App</strong>, sign in with Google, and choose <strong>Knowledge Work</strong> on first launch (or anytime via <span class="kbd">Ctrl + ,</span> &rarr; <strong>General &rarr; Interface Layout &rarr; Knowledge Work</strong>). <em>(Google Workspace business accounts keep the default view—every workflow works identically.)</em></li>
+        <li><strong>No-install browser backup:</strong> Need quick access on another computer? Open <a href="https://antigravity.google.com" target="_blank" rel="noopener">antigravity.google.com</a> in any browser.</li>
+      </ul>
+    </div>
+
+    <!-- Step 2: Apps, Folders & MCPs -->
+    <div class="card">
+      <h3><span class="badge">2</span> Connect Apps, PC Folders &amp; Custom MCP Plug-Ins</h3>
+      <h4>Everyday Apps &amp; Local PC Folders</h4>
+      <ul class="clean">
+        <li><strong>1-Click Plugins:</strong> Click <strong>Plugins</strong> (left sidebar) &rarr; <strong>Marketplace</strong> to turn on <strong>Gmail, Google Calendar, Drive, Docs, Sheets</strong> (plus Canva, Docusign, Dropbox, Notion). Search Drive anytime with <span class="cmd">@drive:</span>.</li>
+        <li><strong>Local PC Folders:</strong> Click <strong>Projects</strong> &rarr; add a local folder (e.g., <em>Client Advice Files</em>), or simply <strong>drag-and-drop</strong> PDFs and spreadsheets straight into chat.</li>
+      </ul>
+      <h4>Connecting Custom MCPs (Live Tool Plug-Ins)</h4>
+      <p>An <strong>MCP</strong> is a secure plug-in that lets Antigravity read live data from an external service (like a CRM, accounting tool, or portal with an <span class="cmd">https://</span> MCP link):</p>
+      <ul class="clean">
+        <li>In <strong>Settings &rarr; General &rarr; Interface Layout</strong>, briefly switch to <strong>Software Engineering</strong> <em>(Knowledge Work hides the MCP menu)</em>.</li>
+        <li>Go to <strong>Plugins &rarr; Installed &rarr; MCP Servers &rarr; Add MCP Server (+) &rarr; + Custom</strong>, paste the URL, click <strong>Add &rarr; Authenticate</strong>, then switch back to <strong>Knowledge Work</strong>—it keeps running quietly in the background.</li>
+      </ul>
+    </div>
+
+    <!-- Step 3: Phone & Hands-Free -->
+    <div class="card ice">
+      <h3><span class="badge">3</span> Use It on Your Phone — Car, Walking &amp; Gardening</h3>
+      <h4>Install &amp; Pair to Your PC (60 Seconds)</h4>
+      <ul class="clean">
+        <li>Install <strong>Antigravity Mobile</strong> from the <strong>Apple App Store</strong> (iPhone/iPad) or <strong>Google Play</strong> (Android) using the <strong>same Google Account</strong>.</li>
+        <li>On your PC, open <strong>Settings &rarr; Environments &rarr; Remote Control</strong> and switch <strong>Enable Remote Control</strong> on.</li>
+        <li>On your phone, tap <strong>All devices &rarr; Connect a Computer…</strong> and scan the QR code shown on your PC screen.</li>
+      </ul>
+      <h4>Hands-Free Away From Your Desk</h4>
+      <ul class="clean">
+        <li><strong>Car, walking, or gardening:</strong> Tap the microphone (or Android’s <strong>Voice Run</strong> Quick Settings tile) to talk out ideas, dictate post-call notes, set a <span class="cmd">/schedule</span> reminder, or launch a task—and return to finished drafts on your PC.</li>
+        <li><strong>Steer your PC remotely:</strong> Read morning briefings, inspect charts and PDFs, and tap to approve waiting actions from anywhere.</li>
+        <li><strong>Private by default:</strong> Alerts split into <em>Needs you</em> and <em>Finished runs</em>, with sensitive details hidden on your lock screen until you unlock.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: PLAYBOOKS ==================== -->
+  <section id="playbooks">
+    <div class="section-kicker">Part 2 &bull; Copy-Paste Advisory &amp; Legal Playbooks</div>
+    <h2 class="section-title">Six Pragmatic Playbooks You Can Run Today</h2>
+    <p class="section-intro">Point Antigravity at a folder of client files, policy packs, or solicitor letters—then tap <strong>Copy Prompt</strong> and paste it straight in.</p>
+
+    <!-- Playbook A -->
+    <div class="card">
+      <span class="tag">Irish Legal &amp; Court Prep</span>
+      <h3><span class="badge">A</span> Solicitor-Ready Chronology, Exhibit Index &amp; Discovery Check</h3>
+      <p><strong>Use when:</strong> Preparing an indexed chronology, affidavit exhibits, or brief for Irish solicitors/counsel ahead of High Court, Circuit Court, or FSPO deadlines—cutting hours of billable document sorting.</p>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Copy-Paste Prompt</span>
+          <button class="copy-btn" data-copy>Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Read every PDF, email, fact-find, suitability report, and valuation in this folder. Build a chronological timeline Artifact: Date | Parties | Event or Figure (€) | Exact Short Quote | Source Filename &amp; Page #. Add a ‘Discovery Gaps &amp; Contradictions’ table flagging missing records, date gaps, or conflicting figures—never guess.</p>
+      </div>
+    </div>
+
+    <!-- Playbook B -->
+    <div class="card">
+      <span class="tag">Practice Operations</span>
+      <h3><span class="badge">B</span> Master Practice Obligations, Agencies &amp; Deadlines Register</h3>
+      <p><strong>Use when:</strong> Restructuring a practice, transitioning a client book, or closing out an entity—so you never miss a platform agreement, provider agency, PI insurance renewal, software contract, or notice period.</p>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Copy-Paste Prompt</span>
+          <button class="copy-btn" data-copy>Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Scan all platform agreements, provider agency letters, insurance policies, vendor contracts, and emails in this folder. Build a Master Register Artifact + CSV: Provider / Counterparty | Agreement or Obligation | Ongoing Cost (€) | Renewal / End Date | Notice Period | Handover or Cancellation Steps | Contact. Sort by earliest deadline and flag anything due within 60 days at the top.</p>
+      </div>
+    </div>
+
+    <!-- Playbook C -->
+    <div class="card">
+      <span class="tag">Portfolio Control</span>
+      <h3><span class="badge">C</span> Reconcile Valuations, Adviser Fees &amp; Transfer Statements</h3>
+      <p><strong>Use when:</strong> Cross-checking ongoing adviser charges, pension/PRSA/ARF transfer values, fund switches, or contribution histories against your master spreadsheet.</p>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Copy-Paste Prompt</span>
+          <button class="copy-btn" data-copy>Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Compare @Client_Valuations_and_Fees.xlsx against every PDF provider statement and platform report in this folder. Produce a Reconciliation Report Artifact grouped into: (1) Verified Matches, (2) Value, Fee, or Date Discrepancies, and (3) Items in Only One Source. Cite exact filename, valuation date, and page # for every variance.</p>
+      </div>
+    </div>
+
+    <!-- Playbook D -->
+    <div class="card">
+      <span class="tag">Solicitors &amp; Hearings</span>
+      <h3><span class="badge">D</span> Dissect Solicitor Letters &amp; Prep for Irish Court Hearings</h3>
+      <p><strong>Use when:</strong> Reviewing formal letters from solicitors, checking assertions against your documentary record, briefing your own Irish solicitor/counsel calmly, or rehearsing tough hearing questions.</p>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Copy-Paste Prompt</span>
+          <button class="copy-btn" data-copy>Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Compare the attached solicitor’s letter against our Timeline Artifact. Build a numbered table: (1) Each assertion or demand made, (2) What our records show (with exact filename &amp; page #), (3) Gaps needing proof, and (4) Calm, strictly factual briefing points for my solicitor—plus 5 tough cross-examination questions to prepare for.</p>
+      </div>
+    </div>
+
+    <!-- Playbook E: Calls -->
+    <div class="card ice">
+      <span class="tag">Handling Calls</span>
+      <h3><span class="badge gold">E</span> Pre-Call Briefings &amp; Post-Call File Notes</h3>
+      <ul class="clean">
+        <li><strong>2-Minute Pre-Call Brief:</strong> Tap copy below before any client or advisor call to refresh every detail instantly.</li>
+        <li><strong>Post-Call Notes (<span class="kbd">Ctrl + M</span>):</strong> Dictate rough notes right after hanging up (or drop in a call transcript) &rarr; Antigravity writes dated suitability file notes, reminders, and a calm follow-up email draft.</li>
+      </ul>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Pre-Call Prompt</span>
+          <button class="copy-btn" data-copy>Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Check Gmail and this client’s folder—give me a 1-page pre-call brief: current pension/investment pots, promises from our last meeting, open provider chases, and 3 smart questions to raise today.</p>
+      </div>
+    </div>
+
+    <!-- Playbook F: Marketing & BD -->
+    <div class="card ice">
+      <span class="tag">Growth &amp; Outreach</span>
+      <h3><span class="badge gold">F</span> Marketing &amp; Business Development</h3>
+      <ul class="clean">
+        <li><strong>Content in Minutes:</strong> Turn any pension, Budget, or market update into a plain-English LinkedIn post, client newsletter, seminar outline, or Canva graphic (via the Canva plugin).</li>
+        <li><strong>Warm Outreach:</strong> Draft tailored check-ins for dormant prospects, annual review invites, or concise briefings for local Irish accountants &amp; solicitors (introducers).</li>
+      </ul>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Marketing Prompt</span>
+          <button class="copy-btn" data-copy>Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Turn the attached Budget/pension update into: (1) a clear, non-jargon 180-word LinkedIn post for Irish business owners, (2) a warm 3-bullet client newsletter section, and (3) a short introducer email I can send to local accountants.</p>
+      </div>
+    </div>
+
+    <!-- Safeguards & Grill-me -->
+    <div class="card sage">
+      <h3>Three Golden Safeguards (Inc. Legal Matters)</h3>
+      <ul class="clean check">
+        <li><strong>One Matter = One Project:</strong> Keep legal, client, and operational files in separate Projects so records never cross-pollinate.</li>
+        <li><strong>Never Overwrite Originals:</strong> Always ask for drafts as an <strong>Artifact</strong> or inside a new <span class="cmd">_Drafts</span> folder.</li>
+        <li><strong>Brief, Don’t Replace Your Solicitor:</strong> Keep external email draft-only, demand filename + page # citations, and verify all Irish law or court citations with your solicitor.</li>
+      </ul>
+    </div>
+
+    <div class="card gold">
+      <h3>Avoid Wrong Drafts: <span class="cmd">/grill-me</span> &amp; <span class="cmd">/plan</span></h3>
+      <p>Start a big request with <span class="cmd">/grill-me</span> so Antigravity interviews you <strong>one quick question at a time</strong> (with recommended answers) before starting. Or use <span class="cmd">/plan</span> to approve the step-by-step outline first. Hit the red <strong>Cancel</strong> square anytime.</p>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: AUTOMATIONS & TEAMS ==================== -->
+  <section id="automations">
+    <div class="section-kicker">Part 3 &bull; Delegation &amp; Agent Patterns</div>
+    <h2 class="section-title">Automating Tedious Work &amp; Choosing the Right Pattern</h2>
+    <p class="section-intro">Tap what you’re trying to do below to see the exact Antigravity pattern to use:</p>
+
+    <!-- Interactive Pattern Selector -->
+    <div class="card ice">
+      <h3 style="margin-bottom: 4px;">10-Second Pattern Picker</h3>
+      <div class="picker-chips" id="patternPicker">
+        <button class="picker-chip active" data-pattern="chat">Quick email / 1–5 files</button>
+        <button class="picker-chip" data-pattern="automation">Daily brief / reminders</button>
+        <button class="picker-chip" data-pattern="workflow">20–100 policy PDFs</button>
+        <button class="picker-chip" data-pattern="boost">Affidavit / tough Q&amp;A</button>
+        <button class="picker-chip" data-pattern="swarm">Big multi-part dossier</button>
+        <button class="picker-chip" data-pattern="teamwork">Multi-day transition</button>
+      </div>
+      <div class="picker-result" id="pickerResult"></div>
+    </div>
+
+    <!-- 1. Automations & Reminders -->
+    <div class="card">
+      <span class="tag">Runs While You Sleep</span>
+      <h3>1. Scheduled Helpers &amp; Reminders &mdash; <span class="cmd">/automation</span> &amp; <span class="cmd">/schedule</span></h3>
+      <p>Use <span class="cmd">/automation</span> (or <strong>Automations &rarr; Create with Prompt</strong>) for recurring daily/weekly routines, or <span class="cmd">/schedule</span> for one-off reminders inside a chat (e.g., <em>“/schedule in 2 hours remind me to chase the pension transfer”</em>). Connected to <strong>Google Calendar</strong>, it can also block prep time.</p>
+      <div class="grid-responsive cols-3" style="margin-top: 10px;">
+        <div class="mini-card">
+          <div class="mini-time">Weekdays &bull; 7:30 AM</div>
+          <div class="mini-title">Priority Inbox &amp; Deadlines</div>
+          <p>Scans Gmail &amp; Calendar for urgent client, provider, and solicitor deadlines. Writes a 1-page morning brief + reply drafts (never sends).</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-time">Daily &bull; 8:00 AM</div>
+          <div class="mini-title">New Policy &amp; Statement Intake</div>
+          <p>Checks your Drive or local intake folder for newly added PDFs, summarizes each one, and logs dates &amp; values into your Master File.</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-time">Fridays &bull; 3:00 PM</div>
+          <div class="mini-title">Provider Chasers &amp; Open Loops</div>
+          <p>Reviews sent emails to providers, platforms, and external advisors, flags who hasn’t replied, and drafts Monday morning chasers.</p>
+        </div>
+      </div>
+      <p style="margin-top: 10px; font-size: 13.5px; color: var(--muted);"><strong>One-minute check:</strong> Always say <em>yes</em> to the guided test run so permissions are saved, flip <strong>Paused &rarr; On</strong>, and click <strong>Run Now</strong> once to verify.</p>
+    </div>
+
+    <!-- 2. Batch Workflows -->
+    <div class="card">
+      <span class="tag">Same Checklist, 50+ Files</span>
+      <h3>2. Batch-Processing Policy Packs &mdash; <span class="cmd">/run-workflow</span></h3>
+      <p>Asking one regular chat to read 40 PDFs at once can make it skim. <span class="cmd">/run-workflow</span> runs the <strong>exact same checklist</strong> across every file in parallel—giving every document fresh eyes—and rolls the answers into one clean table.</p>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Copy-Paste Prompt</span>
+          <button class="copy-btn" data-copy>Copy Prompt</button>
+        </div>
+        <p class="prompt-text">/run-workflow For every PDF inside ‘Client_Policies’, extract: Provider, Policy #, Scheme Type (PRSA/ARF/DB/DC/Bond), Valuation Date, Current Value (€), Annual Charges/AMC, Exit Penalties or Guarantees, and Adviser Servicing Status. Combine into one CSV and flag missing pages.</p>
+      </div>
+    </div>
+
+    <!-- 3. Swarm -->
+    <div class="card">
+      <span class="tag">Breadth Across Parts + Verifier</span>
+      <h3>3. Parallel Specialists &mdash; <span class="cmd">/swarm</span></h3>
+      <p>Splits a big dossier across named specialists working simultaneously on a shared board—plus an independent <strong>Verifier</strong> who cross-checks every date, policy number, and euro figure against the source PDFs before handing it back.</p>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Copy-Paste Prompt</span>
+          <button class="copy-btn" data-copy>Copy Prompt</button>
+        </div>
+        <p class="prompt-text">/swarm Divide this folder into 4 tracks: (1) advice &amp; email chronology, (2) valuations, transfers &amp; fees schedule, (3) open provider actions &amp; deadlines, and (4) a verifier to check every date, policy #, and figure against source PDFs.</p>
+      </div>
+    </div>
+
+    <!-- 4. Teamwork & Boost -->
+    <div class="grid-responsive cols-2">
+      <div class="card" style="margin-bottom: 0;">
+        <span class="tag">Depth on One Hard Problem</span>
+        <h3>4. Stress-Testing &mdash; <span class="cmd">/boost</span></h3>
+        <p>When one issue is thorny—stress-testing a draft affidavit for weak spots, rehearsing tough Irish court questions, or verifying a complex pension/tax calculation—<span class="cmd">/boost</span> has specialists challenge and re-verify until it holds up.</p>
+      </div>
+      <div class="card" style="margin-bottom: 0;">
+        <span class="tag">Multi-Day Milestones (Paid Plans)</span>
+        <h3>5. Major Initiatives &mdash; <span class="cmd">/teamwork</span></h3>
+        <p>Built for heavy, multi-day jobs like a full client-book transition or deep compliance audit—breaking work into formal milestones with strict independent quality gates at each stage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: HIDDEN GEMS ==================== -->
+  <section id="gems">
+    <div class="section-kicker">Part 4 &bull; Lesser-Known Superpowers</div>
+    <h2 class="section-title">6 New &amp; Overlooked Features Most People Miss</h2>
+    <p class="section-intro">Tap any card to expand practical tips you can use right away.</p>
+
+    <details class="accordion" open>
+      <summary>1. Inline Commenting on Drafts &amp; PDFs</summary>
+      <div class="accordion-body">
+        <p>Skip rewriting long prompts. Highlight any line inside a right-pane <strong>Artifact</strong> or <strong>PDF</strong> &rarr; click <strong>Comment</strong> &rarr; drop 5 quick notes &rarr; type <em>“Apply my comments.”</em> Press <span class="kbd">Ctrl + L</span> to quote any PDF clause straight into chat with its source attached.</p>
+      </div>
+    </details>
+
+    <details class="accordion">
+      <summary>2. Ask Side Questions Mid-Run (<span class="cmd">/btw</span>)</summary>
+      <div class="accordion-body">
+        <p>While Antigravity is busy processing a huge folder, type <span class="cmd">/btw</span> followed by a quick question (e.g., <em>“/btw what was the guarantee date on the legacy pension?”</em>). It answers immediately without interrupting or cluttering the main task.</p>
+      </div>
+    </details>
+
+    <details class="accordion">
+      <summary>3. Fork Conversations to Compare Options</summary>
+      <div class="accordion-body">
+        <p>Unsure whether to take a firmer or softer tone on a sensitive letter, or want to test two strategies? Click <strong>Fork</strong> on any turn to branch the chat into a parallel copy without losing a word of the original.</p>
+      </div>
+    </details>
+
+    <details class="accordion">
+      <summary>4. Hands-Free Voice: Calls, Car, Walking &amp; Gardening</summary>
+      <div class="accordion-body">
+        <p>Press <span class="kbd">Ctrl + M</span> on PC after a call to turn raw thoughts into suitability file notes, or click <strong>Start Voice mode</strong> for two-way live speech. Away from your desk? Dictate ideas, reminders, or tasks on <strong>Antigravity Mobile</strong> while walking, gardening, or hands-free in the car.</p>
+      </div>
+    </details>
+
+    <details class="accordion">
+      <summary>5. Data Visualization (<span class="cmd">/generative_ui</span>) &amp; <span class="cmd">/browser</span></summary>
+      <div class="accordion-body">
+        <p>Turn dense spreadsheets and pension packs into interactive <strong>charts, fee-drag comparisons, asset-mix breakdowns, and retirement timelines</strong> right in the side panel (or export client decks via Google Slides/Canva). Use <span class="cmd">/browser</span> to check live portals like <strong>Courts.ie</strong>, <strong>Revenue</strong>, or provider sites with live handoff anytime.</p>
+      </div>
+    </details>
+
+    <details class="accordion">
+      <summary>6. Teach Your House Style Once (<span class="cmd">/learn</span> &amp; <span class="cmd">/compact</span>)</summary>
+      <div class="accordion-body">
+        <p>Whenever you fix how Antigravity formats dates, euro amounts, or cautious advisory tone, run <span class="cmd">/learn</span> so it saves the preference automatically. On long chats that slow down, type <span class="cmd">/compact</span> to tidy memory cleanly without losing key facts. Also try picking <strong>Orchestrator</strong> in the model picker (<span class="kbd">Ctrl + /</span>) for fast, high-accuracy multi-file work.</p>
+      </div>
+    </details>
+
+    <!-- Quality Check -->
+    <div class="card sage" style="margin-top: 14px;">
+      <h3>The 5-Point Advisor Quality Check</h3>
+      <p style="font-size: 14px;">Treat Antigravity like a brilliant senior paraplanner: let it do 90% of the legwork, while <em>you</em> remain the signatory.</p>
+      <ul class="clean check">
+        <li><strong>Spot-check every value &amp; date</strong> using the filename and page # citations you required.</li>
+        <li><strong>Separate facts from gaps</strong>—insist on a dedicated “Needs Proof / Unverified” section.</li>
+        <li><strong>Keep external email draft-only</strong>—review tone and recipients before clicking Send.</li>
+        <li><strong>Isolate matters in Projects</strong> so client, legal, and operational folders stay separate.</li>
+        <li><strong>Ask for tables, not prose</strong>—blank dates and mismatched fees jump off the page instantly.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: TRY THIS WEEK ==================== -->
+  <section id="try-it">
+    <div class="section-kicker">Part 5 &bull; Interactive Starter Checklist</div>
+    <h2 class="section-title">6 Things to Try This Week</h2>
+    <p class="section-intro">Tap each quick win as you try it—your progress saves automatically on your phone.</p>
+
+    <div class="card gold">
+      <div class="checklist-header">
+        <strong style="color: var(--navy); font-size: 15px;">Zero-Overwhelm Quick Wins</strong>
+        <span class="progress-pill" id="progressPill">0 / 6 done</span>
+      </div>
+
+      <div class="check-item" data-id="try1">
+        <span class="check-box"></span>
+        <div class="check-body"><strong>1. Drop 5 pension PDFs—or a solicitor’s letter—into chat:</strong> Ask for a cited table of key figures or claims vs. your records (with filename &amp; page #).</div>
+      </div>
+      <div class="check-item" data-id="try2">
+        <span class="check-box"></span>
+        <div class="check-body"><strong>2. Handle your next call end-to-end:</strong> Ask for a 2-min pre-call brief, then dictate (<span class="kbd">Ctrl + M</span>) after for file notes, reminders &amp; follow-up draft.</div>
+      </div>
+      <div class="check-item" data-id="try3">
+        <span class="check-box"></span>
+        <div class="check-body"><strong>3. Work while walking, driving, or gardening:</strong> Use phone voice dictation to brainstorm a note, set a <span class="cmd">/schedule</span> reminder, or start a PC task.</div>
+      </div>
+      <div class="check-item" data-id="try4">
+        <span class="check-box"></span>
+        <div class="check-body"><strong>4. Create 1 week of marketing &amp; BD:</strong> Turn a pension/Budget update into a LinkedIn post, client newsletter &amp; accountant introducer email.</div>
+      </div>
+      <div class="check-item" data-id="try5">
+        <span class="check-box"></span>
+        <div class="check-body"><strong>5. Visualize client data (<span class="cmd">/generative_ui</span>):</strong> Turn pension pots, ongoing fees &amp; retirement dates into an interactive chart in the side panel.</div>
+      </div>
+      <div class="check-item" data-id="try6">
+        <span class="check-box"></span>
+        <div class="check-body"><strong>6. Put admin on autopilot (<span class="cmd">/automation</span> &amp; <span class="cmd">/swarm</span>):</strong> Turn on a 7:30 AM inbox/deadline brief, or run a mini <span class="cmd">/swarm</span> + Verifier on one messy folder.</div>
+      </div>
+    </div>
+
+    <!-- Shortcuts -->
+    <h3 style="font-family: 'Iowan Old Style', Georgia, serif; color: var(--navy); font-size: 18px; margin: 20px 0 8px;">Essential PC Shortcuts (Windows / Mac)</h3>
+    <div class="shortcuts-box">
+      <div>
+        <div class="sc-label">Dictate by Voice</div>
+        <div class="sc-keys">Ctrl + M</div>
+      </div>
+      <div>
+        <div class="sc-label">Search Past Chats</div>
+        <div class="sc-keys">Ctrl + K / Cmd + K</div>
+      </div>
+      <div>
+        <div class="sc-label">Quote Highlighted Text</div>
+        <div class="sc-keys">Ctrl + L / Cmd + L</div>
+      </div>
+      <div>
+        <div class="sc-label">New Conversation</div>
+        <div class="sc-keys">Ctrl + N / Cmd + N</div>
+      </div>
+      <div>
+        <div class="sc-label">Open Settings</div>
+        <div class="sc-keys">Ctrl + , / Cmd + ,</div>
+      </div>
+      <div>
+        <div class="sc-label">Switch Model</div>
+        <div class="sc-keys">Ctrl + / / Cmd + /</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p style="margin: 0 0 8px;"><strong>Google Antigravity &bull; Financial Advisor’s Practical Playbook</strong></p>
+  <p style="margin: 0;">
+    <a href="./Antigravity_Financial_Advisor_Playbook.pdf" download>Download 4-Page Print PDF</a>
+    &nbsp;&bull;&nbsp;
+    <a href="https://antigravity.google/download" target="_blank" rel="noopener">Download Antigravity</a>
+    &nbsp;&bull;&nbsp;
+    <a href="https://antigravity.google/docs/learn/knowledge-work" target="_blank" rel="noopener">Official Docs</a>
+  </p>
+</footer>
+
+<script>
+  // 1. Copy-to-clipboard buttons
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.closest('.prompt-box').querySelector('.prompt-text').innerText.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 1800);
+    });
+  });
+
+  // 2. Interactive Pattern Picker
+  const patterns = {
+    chat: {
+      mode: 'Single Chat or Orchestrator',
+      think: 'Think of it as: One sharp paraplanner (planner + fast helper).',
+      desc: 'Best for quick policy summaries, drafting one letter, or steady work across 2–8 linked files. Pick Orchestrator in the model picker (Ctrl + /) for speed + accuracy.',
+      tip: 'Try: “Summarize these 3 pension statements into one comparison table with page citations.”'
+    },
+    automation: {
+      mode: '/automation  &  /schedule',
+      think: 'Think of it as: A recurring morning assistant + instant reminders.',
+      desc: 'Use /automation for daily 7:30 AM inbox/deadline briefs and Friday provider chasers; use /schedule for quick one-off reminders inside a chat.',
+      tip: 'Try: “/automation every weekday at 7:30am, check Gmail & Calendar for urgent deadlines and draft replies (never send).”'
+    },
+    workflow: {
+      mode: '/run-workflow (Batch Audit)',
+      think: 'Think of it as: An assembly-line audit across 20–100 files.',
+      desc: 'Runs the exact same checklist across every PDF in parallel—giving every document fresh eyes—and combines everything into one clean CSV and summary.',
+      tip: 'Try: “/run-workflow extract Provider, Policy #, Value (€), AMC & Exit Penalties from every PDF in Client_Policies.”'
+    },
+    boost: {
+      mode: '/boost (Red-Team Stress Test)',
+      think: 'Think of it as: Specialists challenging and poking holes in one tricky issue.',
+      desc: 'Best for depth on one gnarly problem: stress-testing a draft affidavit, rehearsing tough Irish court questions, or verifying a complex pension/tax calculation.',
+      tip: 'Try: “/boost Review my draft factual summary against the solicitor’s letter and find every potential weak spot.”'
+    },
+    swarm: {
+      mode: '/swarm (Parallel Specialists + Verifier)',
+      think: 'Think of it as: A specialist team on a shared board + an independent checker.',
+      desc: 'Best for breadth across parts: split a messy folder into chronology + valuation/fee schedule + open actions, with a Verifier cross-checking every figure against PDFs.',
+      tip: 'Try: “/swarm Build chronology, fee/valuation schedule, and open actions—then verify every date and € figure.”'
+    },
+    teamwork: {
+      mode: '/teamwork (Multi-Stage Project Team)',
+      think: 'Think of it as: A dedicated project team with formal milestone gates.',
+      desc: 'Available on paid plans for heavy, multi-day initiatives such as a full client-book transition, practice restructuring, or deep compliance audit.',
+      tip: 'Try: “/teamwork Audit our client book, platform agencies, and PI/vendor obligations across 3 verified milestones.”'
+    }
+  };
+
+  const resultEl = document.getElementById('pickerResult');
+  function renderPattern(key) {
+    const p = patterns[key];
+    resultEl.innerHTML = `
+      <div class="picker-mode">${p.mode}</div>
+      <p style="font-size:13.5px; color:var(--gold); font-weight:600; margin:0 0 6px;">${p.think}</p>
+      <p style="font-size:14px; margin:0 0 8px;">${p.desc}</p>
+      <p style="font-size:13px; color:var(--muted); margin:0; font-style:italic;">${p.tip}</p>
+    `;
+  }
+  renderPattern('chat');
+
+  document.querySelectorAll('.picker-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.picker-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      renderPattern(chip.dataset.pattern);
+    });
+  });
+
+  // 3. Interactive Checklist with localStorage
+  const STORAGE_KEY = 'agy_advisor_try_v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+
+  const items = document.querySelectorAll('.check-item');
+  const pill = document.getElementById('progressPill');
+
+  function updateChecklist() {
+    let count = 0;
+    items.forEach(item => {
+      const done = !!saved[item.dataset.id];
+      item.classList.toggle('done', done);
+      item.querySelector('.check-box').textContent = done ? '✓' : '';
+      if (done) count++;
+    });
+    pill.textContent = `${count} / ${items.length} done`;
+  }
+
+  items.forEach(item => {
+    item.addEventListener('click', () => {
+      saved[item.dataset.id] = !saved[item.dataset.id];
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch {}
+      updateChecklist();
+    });
+  });
+  updateChecklist();
+
+  // 4. Active Nav Pill on Scroll
+  const navPills = document.querySelectorAll('.nav-pill');
+  const sections = ['start', 'playbooks', 'automations', 'gems', 'try-it'].map(id => document.getElementById(id));
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY + 110;
+    let current = 'start';
+    sections.forEach(sec => {
+      if (sec && sec.offsetTop <= y) current = sec.id;
+    });
+    navPills.forEach(p => {
+      p.classList.toggle('active', p.getAttribute('href') === '#' + current);
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
