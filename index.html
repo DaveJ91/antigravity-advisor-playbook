@@ -9,6 +9,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,-25..200&display=swap" rel="stylesheet">
 <title>Levelling Up for the Agentic Age — A Financial Advisor’s Google AI Guide</title>
 <meta name="description" content="A visual, zero-coding guide to Google’s AI toolkit for financial advisors: Gemini, NotebookLM audio podcasts, Google Antigravity, Nano Banana visuals, Irish legal &amp; solicitor prep, and copy-paste prompts.">
+<link rel="preload" as="image" href="./images/hero-agentic-desk.jpg">
+<link rel="preload" as="image" href="./images/intro-tools-ecosystem.jpg">
+<link rel="preload" as="image" href="./images/logos/antigravity.png">
+<link rel="preload" as="image" href="./images/logos/gemini.png">
+<link rel="preload" as="image" href="./images/logos/notebooklm.png">
 <style>
   /* Google Material Design 3 (Material You) Token System */
   :root {
@@ -879,9 +884,298 @@
     .grid-responsive.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
     .shortcuts-box { grid-template-columns: repeat(3, 1fr); }
   }
+
+  /* Material 3 Motion Tokens */
+  :root {
+    --md-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --md-ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --md-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Page Preloader Veil (eliminates FOUC & image pop-in) */
+  .page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    transition: opacity 0.42s var(--md-ease-decel), visibility 0.42s var(--md-ease-decel);
+  }
+
+  .page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .loader-mark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--md-on-surface);
+    letter-spacing: -0.2px;
+  }
+
+  .loader-mark img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    animation: loaderFloat 1.6s ease-in-out infinite;
+  }
+
+  @keyframes loaderFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .loader-track {
+    width: 180px;
+    height: 4px;
+    border-radius: 99px;
+    background: #E8F0FE;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .loader-bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 45%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #4285F4, #34A853, #FBBC04, #EA4335);
+    animation: loaderSlide 1.1s var(--md-ease-emphasized) infinite;
+  }
+
+  @keyframes loaderSlide {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(260%); }
+  }
+
+  /* Prevent layout shift & smooth image decode reveal */
+  .hero-art img,
+  .figure-card img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: linear-gradient(90deg, #F0F4F9 25%, #E8EEF7 50%, #F0F4F9 75%);
+    background-size: 200% 100%;
+    transition: opacity 0.45s var(--md-ease-decel), transform 0.6s var(--md-ease-decel);
+  }
+
+  .hero-art img.img-pending,
+  .figure-card img.img-pending {
+    opacity: 0;
+    transform: scale(1.015);
+    animation: shimmer 1.4s infinite linear;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Hero choreographed entrance after ready */
+  body.is-loading .hero-inner > * {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  body.is-ready .hero-inner > * {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.55s var(--md-ease-decel), transform 0.55s var(--md-ease-decel);
+  }
+
+  body.is-ready .hero-inner > *:nth-child(1) { transition-delay: 0.04s; }
+  body.is-ready .hero-inner > *:nth-child(2) { transition-delay: 0.10s; }
+  body.is-ready .hero-inner > *:nth-child(3) { transition-delay: 0.16s; }
+  body.is-ready .hero-inner > *:nth-child(4) { transition-delay: 0.22s; }
+  body.is-ready .hero-inner > *:nth-child(5) { transition-delay: 0.28s; }
+  body.is-ready .hero-inner > *:nth-child(6) { transition-delay: 0.34s; }
+
+  /* Live Reading Progress Bar under Sticky Nav */
+  .read-progress {
+    height: 2.5px;
+    width: 100%;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .read-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #1A73E8 0%, #34A853 100%);
+    transition: width 0.12s linear;
+  }
+
+  /* Scroll-reveal animation for cards, figures & diagrams */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.52s var(--md-ease-decel), transform 0.52s var(--md-ease-decel);
+    will-change: opacity, transform;
+  }
+
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Polished hover elevation & micro-motion */
+  .card,
+  .tool-card,
+  .mini-card,
+  .diagram-wrap {
+    transition: transform 0.24s var(--md-ease-emphasized), box-shadow 0.24s var(--md-ease-emphasized), border-color 0.24s ease;
+  }
+
+  @media (hover: hover) {
+    .tool-card:hover,
+    .mini-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--elev-2);
+      border-color: #BDD3F9;
+    }
+    .logo-chip:hover {
+      transform: translateY(-1px);
+      border-color: #AECBFA;
+      transition: transform 0.18s var(--md-ease-spring), border-color 0.18s ease;
+    }
+  }
+
+  /* Material 3 Ripple Effect */
+  .btn, .copy-btn, .picker-chip {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .m3-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.16;
+    transform: scale(0);
+    animation: m3Ripple 0.52s var(--md-ease-decel) forwards;
+    pointer-events: none;
+  }
+
+  @keyframes m3Ripple {
+    to { transform: scale(3.2); opacity: 0; }
+  }
+
+  /* Smooth Pattern Picker Crossfade */
+  .picker-result {
+    transition: opacity 0.22s var(--md-ease-emphasized), transform 0.22s var(--md-ease-emphasized);
+  }
+
+  .picker-result.switching {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  /* Smooth Accordion Indicator & Content Reveal */
+  details.accordion summary::after {
+    transition: transform 0.25s var(--md-ease-emphasized);
+  }
+
+  details.accordion[open] summary::after {
+    content: "+";
+    transform: rotate(45deg);
+  }
+
+  details.accordion[open] .accordion-body {
+    animation: accordionFade 0.28s var(--md-ease-decel);
+  }
+
+  @keyframes accordionFade {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Checklist Spring Bounce & Complete State */
+  .check-item.done .check-box {
+    animation: checkPop 0.34s var(--md-ease-spring);
+  }
+
+  @keyframes checkPop {
+    0% { transform: scale(0.7); }
+    65% { transform: scale(1.16); }
+    100% { transform: scale(1); }
+  }
+
+  .progress-pill.all-done {
+    background: var(--g-green);
+    color: #FFFFFF;
+    border-color: var(--g-green);
+    animation: checkPop 0.4s var(--md-ease-spring);
+  }
+
+  /* Floating Back-to-Top Material 3 FAB */
+  .m3-fab {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    border: 1px solid #BDD3F9;
+    box-shadow: var(--elev-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 90;
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+    pointer-events: none;
+    transition: opacity 0.25s var(--md-ease-emphasized), transform 0.28s var(--md-ease-spring), background 0.15s ease;
+  }
+
+  .m3-fab.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .m3-fab:hover {
+    background: #C2D7FC;
+  }
+
+  .m3-fab:active {
+    transform: scale(0.94);
+  }
+
+  /* Respect Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal, body.is-loading .hero-inner > * {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
 </style>
 </head>
-<body>
+<body class="is-loading">
+<div class="page-loader" id="pageLoader" aria-hidden="true">
+  <div class="loader-mark">
+    <img src="./images/logos/antigravity.png" width="34" height="34" alt="">
+    <span>Levelling Up for the Agentic Age</span>
+  </div>
+  <div class="loader-track"><div class="loader-bar"></div></div>
+</div>
 
 <!-- ==================== HERO ==================== -->
 <header class="hero">
@@ -898,7 +1192,7 @@
     <p>When paperwork piles up, solicitor letters demand precision, Irish regulations shift, and admin steals your week, ordinary chat AI isn’t enough. Here is your visual, zero-coding guide to the agentic toolkit—and how to start in 15 minutes.</p>
 
     <figure class="hero-art">
-      <img src="./images/hero-agentic-desk.jpg" alt="Editorial illustration showing a chaotic stack of paper folders transforming into an organised laptop, smartphone, charts, golden timeline, and green checkmark">
+      <img src="./images/hero-agentic-desk.jpg" width="1200" height="675" decoding="async" fetchpriority="high" alt="Editorial illustration showing a chaotic stack of paper folders transforming into an organised laptop, smartphone, charts, golden timeline, and green checkmark">
       <figcaption class="hero-art-cap">From scattered folders and late-evening admin &rarr; calm, cited timelines, visuals &amp; quiet autopilot</figcaption>
     </figure>
 
@@ -921,6 +1215,7 @@
     <a class="nav-pill" href="#whats-next">What’s Next</a>
     <a class="nav-pill" href="#try-it">Try This Week</a>
   </div>
+  <div class="read-progress"><div class="read-progress-fill" id="readProgress"></div></div>
 </nav>
 
 <main>
@@ -964,7 +1259,7 @@
 
     <!-- Editorial Illustration: 4 Tools Ecosystem -->
     <figure class="figure-card">
-      <img src="./images/intro-tools-ecosystem.jpg" alt="Four editorial vignettes: Gemini chat sparkle, NotebookLM open book with headphones and soundwaves, Antigravity folder with assistant orbs and checkmark shield, and Nano Banana design frame with charts and brush">
+      <img src="./images/intro-tools-ecosystem.jpg" width="1200" height="675" decoding="async" alt="Four editorial vignettes: Gemini chat sparkle, NotebookLM open book with headphones and soundwaves, Antigravity folder with assistant orbs and checkmark shield, and Nano Banana design frame with charts and brush">
       <figcaption class="figure-cap"><strong>Four distinct tools, one seamless stack:</strong> Chat (Gemini) &rarr; Learn &amp; Listen (NotebookLM) &rarr; Do the Work (Antigravity) &rarr; Create Visuals (Nano Banana).</figcaption>
     </figure>
 
@@ -1151,7 +1446,7 @@
 
     <!-- Step 3: Phone & Lifestyle Illustration -->
     <figure class="figure-card">
-      <img src="./images/hands-free-walk-garden.jpg" alt="Editorial illustration of a relaxed advisor walking along a sunlit green Irish garden lane with wireless earbuds and smartphone as golden audio waves transform into calendar, checklist, and email cards">
+      <img src="./images/hands-free-walk-garden.jpg" width="1200" height="675" decoding="async" alt="Editorial illustration of a relaxed advisor walking along a sunlit green Irish garden lane with wireless earbuds and smartphone as golden audio waves transform into calendar, checklist, and email cards">
       <figcaption class="figure-cap"><strong>Work away from the desk:</strong> Listen to NotebookLM regulatory podcasts, dictate call notes, or launch PC tasks while walking, gardening, or hands-free in the car.</figcaption>
     </figure>
 
@@ -1360,7 +1655,7 @@
 
     <!-- Editorial Illustration: Chaos to Clarity Funnel -->
     <figure class="figure-card">
-      <img src="./images/legal-clarity-chronology.jpg" alt="Editorial illustration of binders, envelopes, and scattered receipts flowing through a golden funnel into tidy tabbed folders, a bar chart, and a brass magnifying glass over a sage green checkmark">
+      <img src="./images/legal-clarity-chronology.jpg" width="1200" height="675" decoding="async" alt="Editorial illustration of binders, envelopes, and scattered receipts flowing through a golden funnel into tidy tabbed folders, a bar chart, and a brass magnifying glass over a sage green checkmark">
       <figcaption class="figure-cap"><strong>Chaos to clarity:</strong> Turn messy folders of binders, emails, and statements into indexed chronologies, verified ledgers, and calm briefing packs.</figcaption>
     </figure>
 
@@ -1931,7 +2226,62 @@
 </footer>
 
 <script>
-  // 1. Copy-to-clipboard buttons
+  // 0. Full-Page Readiness Gate (waits for fonts + visible images to decode so zero glitchy pop-in occurs, with safe 1.2s cap)
+  (function initPreloader() {
+    const loader = document.getElementById('pageLoader');
+    const imgs = Array.from(document.querySelectorAll('img'));
+
+    // Smooth decode reveal for large illustrations
+    document.querySelectorAll('.hero-art img, .figure-card img').forEach(img => {
+      if (!img.complete) {
+        img.classList.add('img-pending');
+        const revealImg = () => img.classList.remove('img-pending');
+        img.addEventListener('load', revealImg, { once: true });
+        img.addEventListener('error', revealImg, { once: true });
+      }
+    });
+
+    const criticalImages = imgs.slice(0, 12).map(img => {
+      if (img.complete && img.naturalWidth > 0) return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+      return new Promise(res => {
+        img.addEventListener('load', () => (img.decode ? img.decode().catch(() => {}).finally(res) : res()), { once: true });
+        img.addEventListener('error', res, { once: true });
+      });
+    });
+
+    const fontsReady = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+    const minPaint = new Promise(res => setTimeout(res, 180));
+    const maxCap = new Promise(res => setTimeout(res, 1200));
+
+    function finishLoad() {
+      if (document.body.classList.contains('is-ready')) return;
+      document.body.classList.remove('is-loading');
+      document.body.classList.add('is-ready');
+      if (loader) loader.classList.add('hidden');
+    }
+
+    Promise.race([
+      Promise.all([Promise.all(criticalImages), fontsReady, minPaint]),
+      maxCap
+    ]).then(finishLoad);
+  })();
+
+  // 1. Material 3 Ripple Effect on buttons & chips
+  document.addEventListener('pointerdown', e => {
+    const target = e.target.closest('.btn, .copy-btn, .picker-chip');
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const ripple = document.createElement('span');
+    ripple.className = 'm3-ripple';
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+    target.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 550);
+  });
+
+  // 2. Copy-to-clipboard buttons + M3 Snackbar
   document.querySelectorAll('[data-copy]').forEach(btn => {
     btn.addEventListener('click', async () => {
       const text = btn.closest('.prompt-box').querySelector('.prompt-text').innerText.trim();
@@ -1949,7 +2299,11 @@
       btn.textContent = 'Copied ✓';
       btn.classList.add('copied');
       const sb = document.getElementById('m3Snackbar');
-      if (sb) { sb.classList.add('show'); clearTimeout(window._sbT); window._sbT = setTimeout(() => sb.classList.remove('show'), 2000); }
+      if (sb) {
+        sb.classList.add('show');
+        clearTimeout(window._sbT);
+        window._sbT = setTimeout(() => sb.classList.remove('show'), 2100);
+      }
       setTimeout(() => {
         btn.textContent = orig;
         btn.classList.remove('copied');
@@ -1957,7 +2311,7 @@
     });
   });
 
-  // 2. Interactive Pattern Picker
+  // 3. Interactive Pattern Picker with Smooth Crossfade
   const patterns = {
     chat: {
       mode: 'Single Chat or Orchestrator',
@@ -1998,26 +2352,32 @@
   };
 
   const resultEl = document.getElementById('pickerResult');
-  function renderPattern(key) {
+  function renderPattern(key, animate = false) {
     const p = patterns[key];
-    resultEl.innerHTML = `
-      <div class="picker-mode">${p.mode}</div>
-      <p style="font-size:13.5px; color:var(--gold); font-weight:600; margin:0 0 6px;">${p.think}</p>
-      <p style="font-size:14px; margin:0 0 8px;">${p.desc}</p>
-      <p style="font-size:13px; color:var(--muted); margin:0; font-style:italic;">${p.tip}</p>
-    `;
+    const apply = () => {
+      resultEl.innerHTML = `
+        <div class="picker-mode">${p.mode}</div>
+        <p style="font-size:13.5px; color:var(--md-primary); font-weight:600; margin:0 0 6px;">${p.think}</p>
+        <p style="font-size:14px; margin:0 0 8px;">${p.desc}</p>
+        <p style="font-size:13px; color:var(--muted); margin:0; font-style:italic;">${p.tip}</p>
+      `;
+      resultEl.classList.remove('switching');
+    };
+    if (!animate) return apply();
+    resultEl.classList.add('switching');
+    setTimeout(apply, 150);
   }
-  renderPattern('chat');
+  renderPattern('chat', false);
 
   document.querySelectorAll('.picker-chip').forEach(chip => {
     chip.addEventListener('click', () => {
       document.querySelectorAll('.picker-chip').forEach(c => c.classList.remove('active'));
       chip.classList.add('active');
-      renderPattern(chip.dataset.pattern);
+      renderPattern(chip.dataset.pattern, true);
     });
   });
 
-  // 3. Interactive Checklist with localStorage
+  // 4. Interactive Checklist with localStorage & Celebration
   const STORAGE_KEY = 'agy_advisor_try_v2';
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
@@ -2033,7 +2393,9 @@
       item.querySelector('.check-box').textContent = done ? '✓' : '';
       if (done) count++;
     });
-    pill.textContent = `${count} / ${items.length} done`;
+    const allDone = count === items.length && items.length > 0;
+    pill.textContent = allDone ? `All ${items.length} Done! ✓` : `${count} / ${items.length} done`;
+    pill.classList.toggle('all-done', allDone);
   }
 
   items.forEach(item => {
@@ -2045,20 +2407,64 @@
   });
   updateChecklist();
 
-  // 4. Active Nav Pill on Scroll
+  // 5. Scroll-Triggered Staggered Reveal (IntersectionObserver)
+  const revealTargets = document.querySelectorAll('main .card, main .figure-card, main .diagram-wrap, main .tool-card, main details.accordion');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    revealTargets.forEach(el => el.classList.add('reveal'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = Math.min(idx * 35, 140) + 'ms';
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+    revealTargets.forEach(el => io.observe(el));
+  }
+
+  // 6. Active Nav Pill Auto-Center + Reading Progress Bar + Back-to-Top FAB
   const navPills = document.querySelectorAll('.nav-pill');
   const sections = ['intro', 'setup', 'plugins', 'commands', 'playbooks', 'automations', 'gems', 'whats-next', 'try-it'].map(id => document.getElementById(id));
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY + 110;
+  const progressBar = document.getElementById('readProgress');
+  const fab = document.getElementById('backToTop');
+  let lastActive = 'intro';
+
+  function onScroll() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docHeight > 0) {
+      progressBar.style.width = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) + '%';
+    }
+    if (fab) {
+      fab.classList.toggle('visible', scrollTop > 480);
+    }
+    const y = scrollTop + 120;
     let current = 'intro';
     sections.forEach(sec => {
       if (sec && sec.offsetTop <= y) current = sec.id;
     });
-    navPills.forEach(p => {
-      p.classList.toggle('active', p.getAttribute('href') === '#' + current);
-    });
-  }, { passive: true });
+    if (current !== lastActive) {
+      lastActive = current;
+      navPills.forEach(p => {
+        const isActive = p.getAttribute('href') === '#' + current;
+        p.classList.toggle('active', isActive);
+        if (isActive && p.scrollIntoView) {
+          p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (fab) {
+    fab.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
 </script>
-<div class="m3-snackbar" id="m3Snackbar" role="status" aria-live="polite">Prompt copied to clipboard</div>
+<button class="m3-fab" id="backToTop" aria-label="Back to top" title="Back to top">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+<div class="m3-snackbar"  id="m3Snackbar" role="status" aria-live="polite">Prompt copied to clipboard</div>
 </body>
 </html>
