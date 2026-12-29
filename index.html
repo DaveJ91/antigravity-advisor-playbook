@@ -117,15 +117,58 @@
     text-decoration: underline;
   }
 
-  /* Material 3 Light Hero Surface */
+  /* Material 3 Light Hero Surface with Subtle Ambient Google Aura */
   .hero {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(180deg, #FFFFFF 0%, #F0F4F9 100%);
     color: var(--md-on-surface);
     padding: 32px 16px 26px;
     border-bottom: 1px solid var(--md-outline-variant);
   }
 
+  .hero::before,
+  .hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(56px);
+    opacity: 0.42;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero::before {
+    width: 340px;
+    height: 340px;
+    top: -120px;
+    right: -80px;
+    background: radial-gradient(circle, #D2E3FC 0%, rgba(210,227,252,0) 70%);
+    animation: auraDriftA 11s ease-in-out infinite alternate;
+  }
+
+  .hero::after {
+    width: 300px;
+    height: 300px;
+    bottom: -130px;
+    left: -90px;
+    background: radial-gradient(circle, #CEEAD6 0%, rgba(206,234,214,0) 70%);
+    animation: auraDriftB 13s ease-in-out infinite alternate;
+  }
+
+  @keyframes auraDriftA {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-24px, 18px) scale(1.1); }
+  }
+
+  @keyframes auraDriftB {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(26px, -16px) scale(1.12); }
+  }
+
   .hero-inner {
+    position: relative;
+    z-index: 1;
     max-width: 820px;
     margin: 0 auto;
   }
@@ -212,6 +255,8 @@
   }
 
   .hero-art-cap {
+    position: relative;
+    z-index: 2;
     background: #FFFFFF;
     color: var(--md-on-surface-variant);
     border-top: 1px solid var(--md-outline-variant);
@@ -314,6 +359,7 @@
   .nav-rail.fade-right::after { opacity: 1; }
 
   .nav-scroll {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 4px;
@@ -325,7 +371,26 @@
 
   .nav-scroll::-webkit-scrollbar { display: none; }
 
+  /* Sliding Material 3 Tonal Pill Indicator */
+  .nav-indicator {
+    position: absolute;
+    top: 9px;
+    left: 0;
+    height: calc(100% - 18px);
+    border-radius: var(--radius-pill);
+    background: var(--md-primary-container);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: transform 0.36s var(--md-ease-emphasized), width 0.36s var(--md-ease-emphasized), opacity 0.2s ease;
+    will-change: transform, width;
+  }
+
+  .nav-indicator.ready { opacity: 1; }
+
   .nav-pill {
+    position: relative;
+    z-index: 1;
     flex: 0 0 auto;
     white-space: nowrap;
     text-decoration: none;
@@ -337,18 +402,22 @@
     border-radius: var(--radius-pill);
     background: transparent;
     border: 1px solid transparent;
-    transition: background 0.15s ease, color 0.15s ease;
+    transition: color 0.22s ease, background 0.18s ease;
   }
 
   .nav-pill:hover {
-    background: var(--md-surface-container);
+    background: rgba(240, 244, 249, 0.8);
     color: var(--md-on-surface);
     text-decoration: none;
   }
 
   .nav-pill.active {
-    background: var(--md-primary-container);
+    background: transparent;
     color: var(--md-on-primary-container);
+  }
+
+  .nav-pill.active:hover {
+    background: transparent;
   }
 
   /* Container */
@@ -401,6 +470,8 @@
   .figure-card img { display: block; width: 100%; height: auto; }
 
   .figure-cap {
+    position: relative;
+    z-index: 2;
     background: #FFFFFF;
     border-top: 1px solid var(--md-outline-variant);
     padding: 10px 16px;
@@ -1019,21 +1090,324 @@
     100% { transform: translateX(260%); }
   }
 
-  /* Prevent layout shift & smooth image decode reveal */
+  /* Prevent layout shift & smooth image decode + subtle living motion */
+  .hero-art,
+  .figure-card {
+    position: relative;
+  }
+
+  .art-frame {
+    position: relative;
+    overflow: hidden;
+  }
+
   .hero-art img,
   .figure-card img {
     aspect-ratio: 16 / 9;
     object-fit: cover;
     background: linear-gradient(90deg, #F0F4F9 25%, #E8EEF7 50%, #F0F4F9 75%);
     background-size: 200% 100%;
-    transition: opacity 0.45s var(--md-ease-decel), transform 0.6s var(--md-ease-decel);
+    transition: opacity 0.45s var(--md-ease-decel), transform 1.1s var(--md-ease-decel);
+    will-change: transform;
   }
 
   .hero-art img.img-pending,
   .figure-card img.img-pending {
     opacity: 0;
-    transform: scale(1.015);
+    transform: scale(1.04);
     animation: shimmer 1.4s infinite linear;
+  }
+
+  /* Gentle editorial breathing zoom on loaded illustrations */
+  body.is-ready .hero-art img:not(.img-pending) {
+    animation: gentleKenBurns 18s ease-in-out infinite alternate;
+  }
+
+  .figure-card.in-view img:not(.img-pending) {
+    animation: gentleKenBurns 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes gentleKenBurns {
+    0% { transform: scale(1.0) translate3d(0, 0, 0); }
+    100% { transform: scale(1.036) translate3d(0, -4px, 0); }
+  }
+
+  /* Light sheen sweep when illustrations enter view */
+  .hero-art::after,
+  .figure-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(112deg, transparent 32%, rgba(255, 255, 255, 0.34) 50%, transparent 68%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+
+  body.is-ready .hero-art::after {
+    animation: artSheen 1.25s var(--md-ease-decel) 0.45s 1 forwards;
+  }
+
+  .figure-card.in-view::after {
+    animation: artSheen 1.2s var(--md-ease-decel) 0.15s 1 forwards;
+  }
+
+  @keyframes artSheen {
+    to { transform: translateX(130%); }
+  }
+
+  /* Staggered pop-in for Hero Logo Chips */
+  body.is-loading .logo-chip { opacity: 0; transform: translateY(8px) scale(0.94); }
+  body.is-ready .logo-chip {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.42s var(--md-ease-decel), transform 0.45s var(--md-ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  body.is-ready .logo-chip:nth-child(1) { transition-delay: 0.18s; }
+  body.is-ready .logo-chip:nth-child(2) { transition-delay: 0.24s; }
+  body.is-ready .logo-chip:nth-child(3) { transition-delay: 0.30s; }
+  body.is-ready .logo-chip:nth-child(4) { transition-delay: 0.36s; }
+  body.is-ready .logo-chip:nth-child(5) { transition-delay: 0.42s; }
+
+  @media (hover: hover) {
+    .logo-chip:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 4px 10px rgba(26, 115, 232, 0.14);
+    }
+    .logo-chip:hover img {
+      transform: rotate(-6deg) scale(1.1);
+      transition: transform 0.24s var(--md-ease-spring);
+    }
+    .card:hover .icon-box,
+    .mini-card:hover .icon-box,
+    .tool-card:hover .tool-logo,
+    .mini-card:hover .mini-logo {
+      transform: scale(1.08) translateY(-1px);
+      transition: transform 0.25s var(--md-ease-spring);
+    }
+  }
+
+  /* ==================== ANIMATED SVG DIAGRAM MOTION ==================== */
+  /* 1. Continuous flowing data streams */
+  .svg-flow {
+    stroke-dasharray: 6 5;
+    animation: svgFlowMove 1.35s linear infinite;
+  }
+  .svg-flow-slow {
+    stroke-dasharray: 8 6;
+    animation: svgFlowMove 2.2s linear infinite;
+  }
+  .svg-flow-green {
+    stroke-dasharray: 6 5;
+    animation: svgFlowMove 1.4s linear infinite;
+  }
+  @keyframes svgFlowMove {
+    from { stroke-dashoffset: 22; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* 2. Ambient core pulse & subtle float */
+  .svg-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: svgSoftPulse 2.8s ease-in-out infinite;
+  }
+  .svg-pulse-d1 { animation-delay: 0s; }
+  .svg-pulse-d2 { animation-delay: 0.45s; }
+  .svg-pulse-d3 { animation-delay: 0.9s; }
+  .svg-pulse-d4 { animation-delay: 1.35s; }
+  @keyframes svgSoftPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+
+  .svg-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: svgHaloRing 2.6s ease-out infinite;
+  }
+  @keyframes svgHaloRing {
+    0% { opacity: 0.55; transform: scale(0.98); }
+    70% { opacity: 0; transform: scale(1.08); }
+    100% { opacity: 0; transform: scale(1.08); }
+  }
+
+  .svg-dot-live {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dotLive 1.8s ease-in-out infinite;
+  }
+  @keyframes dotLive {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.75); }
+  }
+
+  .svg-float {
+    animation: svgGentleFloat 3.6s ease-in-out infinite;
+  }
+  @keyframes svgGentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+
+  /* 3. Slash command blinking cursor & cycling highlight bar */
+  .svg-caret {
+    animation: caretBlink 1s step-end infinite;
+  }
+  @keyframes caretBlink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  .svg-menu-hi {
+    transition: transform 0.38s var(--md-ease-emphasized);
+  }
+  .svg-cmd-row text {
+    transition: fill 0.25s ease;
+  }
+
+  /* 4. 4-Step legal wave highlight */
+  .svg-step-card {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: stepWave 6.4s ease-in-out infinite;
+  }
+  .svg-step-1 { animation-delay: 0s; }
+  .svg-step-2 { animation-delay: 1.6s; }
+  .svg-step-3 { animation-delay: 3.2s; }
+  .svg-step-4 { animation-delay: 4.8s; }
+  @keyframes stepWave {
+    0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 0 rgba(26,115,232,0)); }
+    10%, 20% { transform: translateY(-2.5px) scale(1.025); filter: drop-shadow(0 3px 6px rgba(26,115,232,0.18)); }
+    30% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 0 rgba(26,115,232,0)); }
+  }
+
+  /* 5. Weekly rhythm travelling light bead */
+  .svg-timeline-bead {
+    animation: timelineGlide 5.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  @keyframes timelineGlide {
+    0% { transform: translateX(0px); opacity: 0; }
+    6% { opacity: 1; }
+    92% { opacity: 1; }
+    100% { transform: translateX(480px); opacity: 0; }
+  }
+
+  .svg-node-beat {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nodeBeat 5.6s ease-in-out infinite;
+  }
+  .svg-nb-1 { animation-delay: 0s; }
+  .svg-nb-2 { animation-delay: 1.65s; }
+  .svg-nb-3 { animation-delay: 3.3s; }
+  .svg-nb-4 { animation-delay: 4.95s; }
+  @keyframes nodeBeat {
+    0%, 14%, 100% { transform: scale(1); }
+    6% { transform: scale(1.22); }
+  }
+
+  /* 6. Power Modes: Clock hand rotation, Boost alternation */
+  .svg-clock-min {
+    transform-origin: 79px 68px;
+    animation: clockSpin 8s linear infinite;
+  }
+  .svg-clock-hr {
+    transform-origin: 79px 68px;
+    animation: clockSpin 48s linear infinite;
+  }
+  @keyframes clockSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .svg-boost-a {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: boostSwapA 3.2s ease-in-out infinite;
+  }
+  .svg-boost-b {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: boostSwapB 3.2s ease-in-out infinite;
+  }
+  @keyframes boostSwapA {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.045); }
+    50%, 75% { transform: scale(0.985); }
+  }
+  @keyframes boostSwapB {
+    0%, 25%, 100% { transform: scale(0.985); }
+    75% { transform: scale(1.045); }
+  }
+
+  /* 7. Live ARF Simulator SVG smooth transitions */
+  .arf-bar, .arf-fill, .arf-knob {
+    transition: all 0.75s var(--md-ease-emphasized);
+  }
+  .arf-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--g-green);
+    background: var(--g-green-soft);
+    border: 1px solid var(--g-green-border);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .arf-live-badge:hover { background: #D7EFE0; }
+  .arf-live-badge:active { transform: scale(0.96); }
+  .arf-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--g-green);
+    animation: dotLive 1.5s ease-in-out infinite;
+  }
+
+  /* Diagram header flex row for optional live chip */
+  .diagram-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 10px 4px;
+  }
+  .diagram-head .diagram-caption { margin: 0; }
+
+  /* Subtle Confetti Particle for 7/7 Checklist Completion */
+  .m3-confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 300;
+    will-change: transform, opacity;
+    animation: confettiBurst 1.15s var(--md-ease-decel) forwards;
+  }
+  @keyframes confettiBurst {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.3); opacity: 0; }
+  }
+
+  /* Enhanced scroll-reveal with gentle scale */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px) scale(0.988);
+    transition: opacity 0.56s var(--md-ease-decel), transform 0.56s var(--md-ease-decel);
+    will-change: opacity, transform;
+  }
+
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 
   @keyframes shimmer {
@@ -1071,21 +1445,8 @@
   .read-progress-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #1A73E8 0%, #34A853 100%);
-    transition: width 0.12s linear;
-  }
-
-  /* Scroll-reveal animation for cards, figures & diagrams */
-  .reveal {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.52s var(--md-ease-decel), transform 0.52s var(--md-ease-decel);
-    will-change: opacity, transform;
-  }
-
-  .reveal.in-view {
-    opacity: 1;
-    transform: translateY(0);
+    background: linear-gradient(90deg, #4285F4 0%, #34A853 55%, #FBBC04 100%);
+    transition: width 0.14s linear;
   }
 
   /* Polished hover elevation & micro-motion */
@@ -1268,6 +1629,7 @@
 <nav class="nav-wrap" aria-label="Guide sections">
   <div class="nav-rail" id="navRail">
     <div class="nav-scroll" id="navScroll">
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
       <a class="nav-pill active" href="#intro">Tools</a>
       <a class="nav-pill" href="#setup">Setup</a>
       <a class="nav-pill" href="#plugins">Plugins</a>
@@ -1425,18 +1787,20 @@
         <rect x="20" y="160" width="142" height="22" rx="5" fill="#FFFFFF" stroke="#D2E3FC"/>
         <text x="91" y="175" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#1D2B3A">Voice (PC / Car / Walk)</text>
 
-        <line x1="166" y1="117" x2="222" y2="136" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-navy)"/>
-        <line x1="166" y1="144" x2="222" y2="144" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-navy)"/>
-        <line x1="166" y1="171" x2="222" y2="152" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+        <line x1="166" y1="117" x2="222" y2="136" stroke="#1A73E8" stroke-width="1.8" class="svg-flow" marker-end="url(#arr-navy)"/>
+        <line x1="166" y1="144" x2="222" y2="144" stroke="#1A73E8" stroke-width="1.8" class="svg-flow" marker-end="url(#arr-navy)"/>
+        <line x1="166" y1="171" x2="222" y2="152" stroke="#1A73E8" stroke-width="1.8" class="svg-flow" marker-end="url(#arr-navy)"/>
 
+        <rect x="224" y="108" width="184" height="72" rx="13" fill="none" stroke="#4285F4" stroke-width="2" class="svg-halo"/>
         <rect x="228" y="112" width="176" height="64" rx="10" fill="#1A73E8" stroke="#1557B0" stroke-width="1.5"/>
+        <circle cx="242" cy="126" r="3.5" fill="#81C995" class="svg-dot-live"/>
         <text x="316" y="135" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Antigravity Agents</text>
         <text x="316" y="152" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="600" fill="#E8F0FE">Reads • Plans • Cross-Checks</text>
         <text x="316" y="166" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#FFFFFF">Runs while you’re away</text>
 
-        <line x1="408" y1="136" x2="458" y2="117" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-gold)"/>
-        <line x1="408" y1="144" x2="458" y2="144" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-gold)"/>
-        <line x1="408" y1="152" x2="458" y2="171" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-gold)"/>
+        <line x1="408" y1="136" x2="458" y2="117" stroke="#137333" stroke-width="1.8" class="svg-flow-green" marker-end="url(#arr-gold)"/>
+        <line x1="408" y1="144" x2="458" y2="144" stroke="#137333" stroke-width="1.8" class="svg-flow-green" marker-end="url(#arr-gold)"/>
+        <line x1="408" y1="152" x2="458" y2="171" stroke="#137333" stroke-width="1.8" class="svg-flow-green" marker-end="url(#arr-gold)"/>
 
         <rect x="464" y="106" width="156" height="22" rx="5" fill="#E6F4EA" stroke="#CEEAD6"/>
         <text x="542" y="121" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#137333">Cited Timelines &amp; CSVs</text>
@@ -1651,34 +2015,44 @@
         <rect x="10" y="8" width="620" height="178" rx="12" fill="#F6F8FB" stroke="#CFDCEB" stroke-width="1.5"/>
         <!-- Pop-up Menu -->
         <rect x="28" y="18" width="420" height="114" rx="10" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6"/>
-        <rect x="34" y="24" width="408" height="22" rx="6" fill="#1A73E8"/>
-        <text x="46" y="39" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">/swarm</text>
-        <text x="148" y="39" font-family="-apple-system,sans-serif" font-size="10.5" fill="#FFFFFF">Split big job across parallel specialists + verifier</text>
+        <rect id="slashHighlight" class="svg-menu-hi" x="34" y="24" width="408" height="21" rx="6" fill="#1A73E8"/>
 
-        <text x="46" y="61" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#1A73E8">/automation</text>
-        <text x="148" y="61" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Schedule a daily or weekly recurring task</text>
-
-        <text x="46" y="82" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#1A73E8">/grill-me</text>
-        <text x="148" y="82" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Ask me 1 smart question at a time before starting</text>
-
-        <text x="46" y="103" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#1A73E8">/run-workflow</text>
-        <text x="148" y="103" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Run the exact same checklist on 20–100 PDFs</text>
-
-        <text x="46" y="123" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#1A73E8">/schedule</text>
-        <text x="148" y="123" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Set a quick one-off reminder or follow-up check</text>
+        <g class="svg-cmd-row" data-row="0">
+          <text x="46" y="39" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">/swarm</text>
+          <text x="148" y="39" font-family="-apple-system,sans-serif" font-size="10.5" fill="#FFFFFF">Split big job across parallel specialists + verifier</text>
+        </g>
+        <g class="svg-cmd-row" data-row="1">
+          <text x="46" y="60" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#1A73E8">/automation</text>
+          <text x="148" y="60" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Schedule a daily or weekly recurring task</text>
+        </g>
+        <g class="svg-cmd-row" data-row="2">
+          <text x="46" y="81" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#1A73E8">/grill-me</text>
+          <text x="148" y="81" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Ask me 1 smart question at a time before starting</text>
+        </g>
+        <g class="svg-cmd-row" data-row="3">
+          <text x="46" y="102" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#1A73E8">/run-workflow</text>
+          <text x="148" y="102" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Run the exact same checklist on 20–100 PDFs</text>
+        </g>
+        <g class="svg-cmd-row" data-row="4">
+          <text x="46" y="123" font-family="SF Mono,Menlo,monospace" font-size="10.5" font-weight="700" fill="#1A73E8">/schedule</text>
+          <text x="148" y="123" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Set a quick one-off reminder or follow-up check</text>
+        </g>
 
         <!-- Right Callout Bubble -->
-        <rect x="462" y="34" width="154" height="82" rx="9" fill="#FEF7E0" stroke="#FDE293"/>
-        <text x="539" y="54" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#1A73E8">NO MEMORISING!</text>
-        <text x="539" y="72" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">Just type a forward</text>
-        <text x="539" y="87" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">slash ( / ) and click</text>
-        <text x="539" y="102" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">the helper you want.</text>
+        <g class="svg-float">
+          <rect x="462" y="34" width="154" height="82" rx="9" fill="#FEF7E0" stroke="#FDE293"/>
+          <text x="539" y="54" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#1A73E8">NO MEMORISING!</text>
+          <text x="539" y="72" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">Just type a forward</text>
+          <text x="539" y="87" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">slash ( / ) and click</text>
+          <text x="539" y="102" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#1D2B3A">the helper you want.</text>
+        </g>
 
         <!-- Input Box at Bottom -->
         <rect x="28" y="140" width="588" height="34" rx="9" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6"/>
         <text x="44" y="161" font-family="SF Mono,Menlo,monospace" font-size="13" font-weight="700" fill="#1A73E8">/</text>
-        <text x="58" y="161" font-family="-apple-system,sans-serif" font-size="12" fill="#8A99AA">Type a slash to pick a specialist workflow, then write in plain English…</text>
-        <rect x="552" y="146" width="56" height="22" rx="6" fill="#1A73E8"/>
+        <rect x="53" y="149" width="2" height="15" rx="1" fill="#1A73E8" class="svg-caret"/>
+        <text x="61" y="161" font-family="-apple-system,sans-serif" font-size="12" fill="#8A99AA">Type a slash to pick a specialist workflow, then write in plain English…</text>
+        <rect x="552" y="146" width="56" height="22" rx="6" fill="#1A73E8" class="svg-pulse"/>
         <text x="580" y="161" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Send</text>
       </svg>
     </div>
@@ -1776,31 +2150,39 @@
       <div class="diagram-wrap" style="background: #FAFBFD; margin: 10px 0;">
         <div class="diagram-caption">4-Step Cool-Headed Legal Correspondence Flow</div>
         <svg viewBox="0 0 640 84" role="img" aria-label="4-step flow: Drop Solicitor Letter, Strip Heat, Match Exhibits, Brief Your Solicitor">
-          <rect x="4" y="10" width="142" height="64" rx="8" fill="#F0F4F9" stroke="#D2E3FC"/>
-          <text x="75" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">STEP 1</text>
-          <text x="75" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Drop Letter In</text>
-          <text x="75" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">PDF or phone photo</text>
+          <g class="svg-step-card svg-step-1">
+            <rect x="4" y="10" width="142" height="64" rx="8" fill="#F0F4F9" stroke="#D2E3FC"/>
+            <text x="75" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">STEP 1</text>
+            <text x="75" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1F1F1F">Drop Letter In</text>
+            <text x="75" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">PDF or phone photo</text>
+          </g>
 
-          <line x1="149" y1="42" x2="168" y2="42" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+          <line x1="149" y1="42" x2="168" y2="42" stroke="#1A73E8" stroke-width="1.8" class="svg-flow" marker-end="url(#arr-navy)"/>
 
-          <rect x="172" y="10" width="142" height="64" rx="8" fill="#FEF7E0" stroke="#FDE293"/>
-          <text x="243" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">STEP 2</text>
-          <text x="243" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Strip the Heat</text>
-          <text x="243" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Facts &amp; real deadlines</text>
+          <g class="svg-step-card svg-step-2">
+            <rect x="172" y="10" width="142" height="64" rx="8" fill="#FEF7E0" stroke="#FDE293"/>
+            <text x="243" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#B06000">STEP 2</text>
+            <text x="243" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1F1F1F">Strip the Heat</text>
+            <text x="243" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Facts &amp; real deadlines</text>
+          </g>
 
-          <line x1="317" y1="42" x2="336" y2="42" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+          <line x1="317" y1="42" x2="336" y2="42" stroke="#1A73E8" stroke-width="1.8" class="svg-flow" marker-end="url(#arr-navy)"/>
 
-          <rect x="340" y="10" width="142" height="64" rx="8" fill="#F0F4F9" stroke="#D2E3FC"/>
-          <text x="411" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">STEP 3</text>
-          <text x="411" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Match Exhibits</text>
-          <text x="411" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Exact file &amp; page #</text>
+          <g class="svg-step-card svg-step-3">
+            <rect x="340" y="10" width="142" height="64" rx="8" fill="#F0F4F9" stroke="#D2E3FC"/>
+            <text x="411" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">STEP 3</text>
+            <text x="411" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1F1F1F">Match Exhibits</text>
+            <text x="411" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Exact file &amp; page #</text>
+          </g>
 
-          <line x1="485" y1="42" x2="504" y2="42" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arr-gold)"/>
+          <line x1="485" y1="42" x2="504" y2="42" stroke="#137333" stroke-width="1.8" class="svg-flow-green" marker-end="url(#arr-gold)"/>
 
-          <rect x="508" y="10" width="128" height="64" rx="8" fill="#E6F4EA" stroke="#137333" stroke-width="1.5"/>
-          <text x="572" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#137333">✓ STEP 4</text>
-          <text x="572" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Brief Solicitor</text>
-          <text x="572" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#137333">Save billable hours</text>
+          <g class="svg-step-card svg-step-4">
+            <rect x="508" y="10" width="128" height="64" rx="8" fill="#E6F4EA" stroke="#137333" stroke-width="1.5"/>
+            <text x="572" y="33" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#137333">✓ STEP 4</text>
+            <text x="572" y="49" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1F1F1F">Brief Solicitor</text>
+            <text x="572" y="64" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#137333">Save billable hours</text>
+          </g>
         </svg>
       </div>
 
@@ -1893,8 +2275,14 @@
 
     <!-- Visual SVG Mockup: Interactive ARF Calculator Mini-App -->
     <div class="diagram-wrap">
-      <div class="diagram-caption">Example On-the-Fly Mini-App: Live Client ARF Drawdown Simulator (Runs Offline on Your PC)</div>
-      <svg viewBox="0 0 640 216" role="img" aria-label="Wireframe mockup of an interactive HTML mini-app built in Antigravity showing sliders for ARF pot, drawdown rate, and growth rate alongside a live projection chart">
+      <div class="diagram-head">
+        <div class="diagram-caption">Live Preview: On-the-Fly ARF Drawdown Simulator (Runs Offline)</div>
+        <button type="button" class="arf-live-badge" id="arfToggleBtn" title="Switch client scenario">
+          <span class="arf-live-dot"></span>
+          <span id="arfScenarioLabel">Scenario: Balanced 5%</span>
+        </button>
+      </div>
+      <svg id="arfDemoSvg" viewBox="0 0 640 216" role="img" aria-label="Live animated wireframe mockup of an interactive HTML mini-app built in Antigravity showing sliders for ARF pot, drawdown rate, and growth rate alongside a live projection chart">
         <!-- Browser Window Frame -->
         <rect x="8" y="6" width="624" height="204" rx="12" fill="#FFFFFF" stroke="#D2E3FC" stroke-width="1.6"/>
         <!-- Top Chrome Bar -->
@@ -1915,43 +2303,43 @@
 
         <!-- Slider 1 -->
         <text x="36" y="89" font-family="-apple-system,sans-serif" font-size="10" font-weight="600" fill="#1F1F1F">Starting ARF Pot</text>
-        <text x="244" y="89" text-anchor="end" font-family="SF Mono,Menlo,monospace" font-size="10" font-weight="700" fill="#1A73E8">€450,000</text>
+        <text id="arfPotVal" x="244" y="89" text-anchor="end" font-family="SF Mono,Menlo,monospace" font-size="10" font-weight="700" fill="#1A73E8">€450,000</text>
         <rect x="36" y="96" width="208" height="5" rx="2.5" fill="#D2E3FC"/>
-        <rect x="36" y="96" width="128" height="5" rx="2.5" fill="#1A73E8"/>
-        <circle cx="164" cy="98.5" r="6" fill="#FFFFFF" stroke="#1A73E8" stroke-width="2.2"/>
+        <rect id="arfPotFill" class="arf-fill" x="36" y="96" width="128" height="5" rx="2.5" fill="#1A73E8"/>
+        <circle id="arfPotKnob" class="arf-knob" cx="164" cy="98.5" r="6" fill="#FFFFFF" stroke="#1A73E8" stroke-width="2.2"/>
 
         <!-- Slider 2 -->
         <text x="36" y="125" font-family="-apple-system,sans-serif" font-size="10" font-weight="600" fill="#1F1F1F">Annual Drawdown</text>
-        <text x="244" y="125" text-anchor="end" font-family="SF Mono,Menlo,monospace" font-size="10" font-weight="700" fill="#1A73E8">5.0% / yr</text>
+        <text id="arfDrawVal" x="244" y="125" text-anchor="end" font-family="SF Mono,Menlo,monospace" font-size="10" font-weight="700" fill="#1A73E8">5.0% / yr</text>
         <rect x="36" y="132" width="208" height="5" rx="2.5" fill="#D2E3FC"/>
-        <rect x="36" y="132" width="96" height="5" rx="2.5" fill="#1A73E8"/>
-        <circle cx="132" cy="134.5" r="6" fill="#FFFFFF" stroke="#1A73E8" stroke-width="2.2"/>
+        <rect id="arfDrawFill" class="arf-fill" x="36" y="132" width="96" height="5" rx="2.5" fill="#1A73E8"/>
+        <circle id="arfDrawKnob" class="arf-knob" cx="132" cy="134.5" r="6" fill="#FFFFFF" stroke="#1A73E8" stroke-width="2.2"/>
 
         <!-- Slider 3 -->
         <text x="36" y="161" font-family="-apple-system,sans-serif" font-size="10" font-weight="600" fill="#1F1F1F">Annual AMC Fee</text>
-        <text x="244" y="161" text-anchor="end" font-family="SF Mono,Menlo,monospace" font-size="10" font-weight="700" fill="#137333">0.85%</text>
+        <text id="arfFeeVal" x="244" y="161" text-anchor="end" font-family="SF Mono,Menlo,monospace" font-size="10" font-weight="700" fill="#137333">0.85%</text>
         <rect x="36" y="168" width="208" height="5" rx="2.5" fill="#CEEAD6"/>
-        <rect x="36" y="168" width="76" height="5" rx="2.5" fill="#137333"/>
-        <circle cx="112" cy="170.5" r="6" fill="#FFFFFF" stroke="#137333" stroke-width="2.2"/>
+        <rect id="arfFeeFill" class="arf-fill" x="36" y="168" width="76" height="5" rx="2.5" fill="#137333"/>
+        <circle id="arfFeeKnob" class="arf-knob" cx="112" cy="170.5" r="6" fill="#FFFFFF" stroke="#137333" stroke-width="2.2"/>
 
         <!-- Right Chart & KPI Panel -->
         <rect x="272" y="48" width="346" height="44" rx="8" fill="#E6F4EA" stroke="#CEEAD6"/>
         <text x="286" y="66" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#137333">YEAR 1 INCOME</text>
-        <text x="286" y="83" font-family="Plus Jakarta Sans,sans-serif" font-size="13.5" font-weight="800" fill="#1F1F1F">€22,500 / yr</text>
+        <text id="arfIncVal" x="286" y="83" font-family="Plus Jakarta Sans,sans-serif" font-size="13.5" font-weight="800" fill="#1F1F1F">€22,500 / yr</text>
         <line x1="418" y1="56" x2="418" y2="84" stroke="#CEEAD6" stroke-width="1.2"/>
         <text x="434" y="66" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#137333">POT AT AGE 85 (NET)</text>
-        <text x="434" y="83" font-family="Plus Jakarta Sans,sans-serif" font-size="13.5" font-weight="800" fill="#1F1F1F">€386,400</text>
+        <text id="arfEndVal" x="434" y="83" font-family="Plus Jakarta Sans,sans-serif" font-size="13.5" font-weight="800" fill="#1F1F1F">€386,400</text>
 
         <!-- Bar Chart Area -->
         <rect x="272" y="100" width="346" height="96" rx="8" fill="#FFFFFF" stroke="#E0E3E7"/>
         <text x="286" y="116" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#444746">PROJECTED FUND VALUE BY AGE (INSTANT UPDATE)</text>
-        <!-- Bars -->
-        <rect x="292" y="128" width="34" height="50" rx="4" fill="#1A73E8"/>
-        <rect x="342" y="131" width="34" height="47" rx="4" fill="#1A73E8" opacity="0.88"/>
-        <rect x="392" y="135" width="34" height="43" rx="4" fill="#1A73E8" opacity="0.78"/>
-        <rect x="442" y="140" width="34" height="38" rx="4" fill="#1A73E8" opacity="0.68"/>
-        <rect x="492" y="144" width="34" height="34" rx="4" fill="#34A853" opacity="0.85"/>
-        <rect x="542" y="149" width="34" height="29" rx="4" fill="#34A853"/>
+        <!-- Animated Bars (baseline y=178) -->
+        <rect id="arfBar0" class="arf-bar" x="292" y="128" width="34" height="50" rx="4" fill="#1A73E8"/>
+        <rect id="arfBar1" class="arf-bar" x="342" y="131" width="34" height="47" rx="4" fill="#1A73E8" opacity="0.88"/>
+        <rect id="arfBar2" class="arf-bar" x="392" y="135" width="34" height="43" rx="4" fill="#1A73E8" opacity="0.78"/>
+        <rect id="arfBar3" class="arf-bar" x="442" y="140" width="34" height="38" rx="4" fill="#1A73E8" opacity="0.68"/>
+        <rect id="arfBar4" class="arf-bar" x="492" y="144" width="34" height="34" rx="4" fill="#34A853" opacity="0.85"/>
+        <rect id="arfBar5" class="arf-bar" x="542" y="149" width="34" height="29" rx="4" fill="#34A853"/>
         <text x="309" y="190" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#5F6368">Age 65</text>
         <text x="359" y="190" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#5F6368">Age 70</text>
         <text x="409" y="190" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#5F6368">Age 75</text>
@@ -2058,33 +2446,43 @@
       <div class="diagram-caption">Visual Rhythm: A Calm Week Running on Scheduled Tasks</div>
       <svg viewBox="0 0 640 112" role="img" aria-label="Weekly autopilot timeline: 7:30 AM Inbox Brief, Monday 8 AM Week Prep, Daily 8:15 AM New PDF Intake, Friday 3 PM Provider Chasers">
         <line x1="48" y1="30" x2="592" y2="30" stroke="#D2E3FC" stroke-width="3" stroke-linecap="round"/>
+        <line x1="80" y1="30" x2="560" y2="30" stroke="#1A73E8" stroke-width="2.5" stroke-linecap="round" class="svg-flow-slow" opacity="0.55"/>
+        <circle cx="80" cy="30" r="5" fill="#4285F4" class="svg-timeline-bead"/>
 
         <!-- Node 1 -->
-        <circle cx="80" cy="30" r="11" fill="#1A73E8" stroke="#1A73E8" stroke-width="2"/>
-        <text x="80" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+        <g class="svg-node-beat svg-nb-1">
+          <circle cx="80" cy="30" r="11" fill="#1A73E8" stroke="#1A73E8" stroke-width="2"/>
+          <text x="80" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+        </g>
         <text x="80" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">WEEKDAYS 7:30 AM</text>
-        <text x="80" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Inbox Triage</text>
+        <text x="80" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1F1F1F">Inbox Triage</text>
         <text x="80" y="89" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Urgent dates + drafts</text>
 
         <!-- Node 2 -->
-        <circle cx="240" cy="30" r="11" fill="#1A73E8" stroke="#1A73E8" stroke-width="2"/>
-        <text x="240" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+        <g class="svg-node-beat svg-nb-2">
+          <circle cx="240" cy="30" r="11" fill="#1A73E8" stroke="#1A73E8" stroke-width="2"/>
+          <text x="240" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+        </g>
         <text x="240" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">MONDAYS 8:00 AM</text>
-        <text x="240" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Week Call Prep</text>
+        <text x="240" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1F1F1F">Week Call Prep</text>
         <text x="240" y="89" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Calendar + client notes</text>
 
         <!-- Node 3 -->
-        <circle cx="400" cy="30" r="11" fill="#1A73E8" stroke="#1A73E8" stroke-width="2"/>
-        <text x="400" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+        <g class="svg-node-beat svg-nb-3">
+          <circle cx="400" cy="30" r="11" fill="#1A73E8" stroke="#1A73E8" stroke-width="2"/>
+          <text x="400" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+        </g>
         <text x="400" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">DAILY 8:15 AM</text>
-        <text x="400" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">PDF Intake Log</text>
+        <text x="400" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1F1F1F">PDF Intake Log</text>
         <text x="400" y="89" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">New policies &amp; € values</text>
 
         <!-- Node 4 -->
-        <circle cx="560" cy="30" r="11" fill="#137333" stroke="#137333" stroke-width="2"/>
-        <text x="560" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">✓</text>
+        <g class="svg-node-beat svg-nb-4">
+          <circle cx="560" cy="30" r="11" fill="#137333" stroke="#137333" stroke-width="2"/>
+          <text x="560" y="34" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">✓</text>
+        </g>
         <text x="560" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#137333">FRIDAYS 3:00 PM</text>
-        <text x="560" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Provider Chasers</text>
+        <text x="560" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1F1F1F">Provider Chasers</text>
         <text x="560" y="89" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">Unanswered follow-ups</text>
       </svg>
     </div>
@@ -2133,31 +2531,41 @@
           <text x="69" y="135" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#FFFFFF">Splits big folder</text>
           <text x="69" y="150" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" fill="#FFFFFF">into clean tracks</text>
 
-          <path d="M 130 105 C 155 105, 155 44, 182 44" fill="none" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#sw-navy)"/>
-          <line x1="130" y1="120" x2="182" y2="120" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#sw-navy)"/>
-          <path d="M 130 135 C 155 135, 155 196, 182 196" fill="none" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#sw-navy)"/>
+          <path d="M 130 105 C 155 105, 155 44, 182 44" fill="none" stroke="#1A73E8" stroke-width="1.8" class="svg-flow" marker-end="url(#sw-navy)"/>
+          <line x1="130" y1="120" x2="182" y2="120" stroke="#1A73E8" stroke-width="1.8" class="svg-flow" marker-end="url(#sw-navy)"/>
+          <path d="M 130 135 C 155 135, 155 196, 182 196" fill="none" stroke="#1A73E8" stroke-width="1.8" class="svg-flow" marker-end="url(#sw-navy)"/>
 
           <rect x="176" y="8" width="218" height="229" rx="12" fill="#F0F4F9" stroke="#D2E3FC" stroke-dasharray="5 3"/>
           <text x="285" y="25" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8" letter-spacing="0.7">SHARED TEAM BOARD (@MENTIONS)</text>
 
-          <rect x="188" y="34" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
-          <text x="200" y="53" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">@chronology</text>
-          <text x="200" y="69" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Dates, quotes &amp; exhibit index</text>
+          <g class="svg-pulse svg-pulse-d1">
+            <rect x="188" y="34" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+            <circle cx="370" cy="46" r="3.5" fill="#34A853" class="svg-dot-live"/>
+            <text x="200" y="53" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">@chronology</text>
+            <text x="200" y="69" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Dates, quotes &amp; exhibit index</text>
+          </g>
 
-          <rect x="188" y="96" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
-          <text x="200" y="115" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">@valuations</text>
-          <text x="200" y="131" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Pensions, transfers &amp; € fees</text>
+          <g class="svg-pulse svg-pulse-d2">
+            <rect x="188" y="96" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+            <circle cx="370" cy="108" r="3.5" fill="#34A853" class="svg-dot-live"/>
+            <text x="200" y="115" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">@valuations</text>
+            <text x="200" y="131" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Pensions, transfers &amp; € fees</text>
+          </g>
 
-          <rect x="188" y="158" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
-          <text x="200" y="177" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">@obligations</text>
-          <text x="200" y="193" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Agencies, notices &amp; deadlines</text>
+          <g class="svg-pulse svg-pulse-d3">
+            <rect x="188" y="158" width="194" height="52" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+            <circle cx="370" cy="170" r="3.5" fill="#34A853" class="svg-dot-live"/>
+            <text x="200" y="177" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">@obligations</text>
+            <text x="200" y="193" font-family="-apple-system,sans-serif" font-size="10.5" fill="#526477">Agencies, notices &amp; deadlines</text>
+          </g>
 
           <text x="285" y="228" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" fill="#526477">All 3 work in parallel with fresh memory</text>
 
-          <path d="M 384 60 C 410 60, 410 105, 434 105" fill="none" stroke="#137333" stroke-width="1.8" marker-end="url(#sw-sage)"/>
-          <line x1="384" y1="122" x2="434" y2="122" stroke="#137333" stroke-width="1.8" marker-end="url(#sw-sage)"/>
-          <path d="M 384 184 C 410 184, 410 139, 434 139" fill="none" stroke="#137333" stroke-width="1.8" marker-end="url(#sw-sage)"/>
+          <path d="M 384 60 C 410 60, 410 105, 434 105" fill="none" stroke="#137333" stroke-width="1.8" class="svg-flow-green" marker-end="url(#sw-sage)"/>
+          <line x1="384" y1="122" x2="434" y2="122" stroke="#137333" stroke-width="1.8" class="svg-flow-green" marker-end="url(#sw-sage)"/>
+          <path d="M 384 184 C 410 184, 410 139, 434 139" fill="none" stroke="#137333" stroke-width="1.8" class="svg-flow-green" marker-end="url(#sw-sage)"/>
 
+          <rect x="436" y="60" width="198" height="124" rx="13" fill="none" stroke="#34A853" stroke-width="2" class="svg-halo"/>
           <rect x="440" y="64" width="190" height="116" rx="10" fill="#E6F4EA" stroke="#137333" stroke-width="2"/>
           <text x="535" y="88" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#137333" letter-spacing="0.6">✓ INDEPENDENT VERIFIER</text>
           <text x="535" y="108" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#1A73E8">@verifier</text>
@@ -2184,9 +2592,10 @@
         <rect x="4" y="6" width="150" height="150" rx="10" fill="#F0F4F9" stroke="#D2E3FC"/>
         <text x="79" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#1A73E8">/automation</text>
         <circle cx="79" cy="68" r="22" fill="#FFFFFF" stroke="#1A73E8" stroke-width="2"/>
-        <line x1="79" y1="68" x2="79" y2="55" stroke="#1A73E8" stroke-width="2.2" stroke-linecap="round"/>
-        <line x1="79" y1="68" x2="90" y2="68" stroke="#1A73E8" stroke-width="2.2" stroke-linecap="round"/>
-        <text x="79" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#1A73E8">On a Schedule</text>
+        <line x1="79" y1="68" x2="79" y2="54" stroke="#1A73E8" stroke-width="2.2" stroke-linecap="round" class="svg-clock-min"/>
+        <line x1="79" y1="68" x2="89" y2="68" stroke="#1A73E8" stroke-width="2.2" stroke-linecap="round" class="svg-clock-hr"/>
+        <circle cx="79" cy="68" r="2.2" fill="#1A73E8"/>
+        <text x="79" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#1F1F1F">On a Schedule</text>
         <text x="79" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">7:30 AM inbox briefs</text>
         <text x="79" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">&amp; Friday chasers</text>
 
@@ -2195,40 +2604,46 @@
         <rect x="184" y="50" width="24" height="30" rx="3" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
         <rect x="190" y="55" width="24" height="30" rx="3" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
         <rect x="196" y="60" width="24" height="30" rx="3" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
-        <line x1="226" y1="72" x2="254" y2="72" stroke="#1A73E8" stroke-width="2.2" marker-end="url(#arr-gold)"/>
-        <rect x="260" y="54" width="38" height="34" rx="4" fill="#E6F4EA" stroke="#137333" stroke-width="1.5"/>
+        <line x1="224" y1="72" x2="254" y2="72" stroke="#1A73E8" stroke-width="2.2" class="svg-flow" marker-end="url(#arr-gold)"/>
+        <rect x="260" y="54" width="38" height="34" rx="4" fill="#E6F4EA" stroke="#137333" stroke-width="1.5" class="svg-pulse"/>
         <line x1="266" y1="64" x2="292" y2="64" stroke="#137333" stroke-width="1.5"/>
         <line x1="266" y1="72" x2="292" y2="72" stroke="#137333" stroke-width="1.5"/>
         <line x1="266" y1="80" x2="292" y2="80" stroke="#137333" stroke-width="1.5"/>
-        <text x="239" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#1A73E8">Batch 50+ PDFs</text>
+        <text x="239" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#1F1F1F">Batch 50+ PDFs</text>
         <text x="239" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">Same checklist across</text>
         <text x="239" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">every file → 1 CSV</text>
 
         <rect x="324" y="6" width="150" height="150" rx="10" fill="#FEF7E0" stroke="#FDE293"/>
-        <text x="399" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#1A73E8">/boost</text>
-        <rect x="352" y="48" width="94" height="20" rx="5" fill="#FFFFFF" stroke="#1A73E8"/>
-        <text x="399" y="62" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">Draft &amp; Test</text>
-        <rect x="352" y="74" width="94" height="20" rx="5" fill="#1A73E8"/>
-        <text x="399" y="88" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">Challenge &amp; Fix</text>
-        <text x="399" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#1A73E8">Depth on 1 Problem</text>
+        <text x="399" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#B06000">/boost</text>
+        <g class="svg-boost-a">
+          <rect x="352" y="48" width="94" height="20" rx="5" fill="#FFFFFF" stroke="#1A73E8"/>
+          <text x="399" y="62" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#1A73E8">Draft &amp; Test</text>
+        </g>
+        <g class="svg-boost-b">
+          <rect x="352" y="74" width="94" height="20" rx="5" fill="#1A73E8"/>
+          <text x="399" y="88" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">Challenge &amp; Fix</text>
+        </g>
+        <text x="399" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#1F1F1F">Depth on 1 Problem</text>
         <text x="399" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">Stress-test affidavits</text>
         <text x="399" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">&amp; tough court Q&amp;A</text>
 
         <rect x="484" y="6" width="152" height="150" rx="10" fill="#E6F4EA" stroke="#CEEAD6"/>
-        <text x="560" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#1A73E8">/swarm</text>
+        <text x="560" y="28" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="11.5" font-weight="700" fill="#137333">/swarm</text>
         <circle cx="520" cy="68" r="11" fill="#1A73E8"/>
-        <circle cx="558" cy="52" r="8" fill="#1A73E8"/>
-        <circle cx="558" cy="70" r="8" fill="#1A73E8"/>
-        <circle cx="558" cy="88" r="8" fill="#1A73E8"/>
-        <circle cx="600" cy="68" r="12" fill="#137333"/>
-        <text x="600" y="72" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">✓</text>
-        <line x1="531" y1="64" x2="549" y2="54" stroke="#1A73E8" stroke-width="1.5"/>
-        <line x1="531" y1="68" x2="549" y2="70" stroke="#1A73E8" stroke-width="1.5"/>
-        <line x1="531" y1="72" x2="549" y2="86" stroke="#1A73E8" stroke-width="1.5"/>
-        <line x1="566" y1="54" x2="588" y2="65" stroke="#137333" stroke-width="1.5"/>
-        <line x1="566" y1="70" x2="588" y2="68" stroke="#137333" stroke-width="1.5"/>
-        <line x1="566" y1="86" x2="588" y2="72" stroke="#137333" stroke-width="1.5"/>
-        <text x="560" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#1A73E8">Breadth + Audit</text>
+        <circle cx="558" cy="52" r="8" fill="#1A73E8" class="svg-pulse svg-pulse-d1"/>
+        <circle cx="558" cy="70" r="8" fill="#1A73E8" class="svg-pulse svg-pulse-d2"/>
+        <circle cx="558" cy="88" r="8" fill="#1A73E8" class="svg-pulse svg-pulse-d3"/>
+        <g class="svg-pulse svg-pulse-d4">
+          <circle cx="600" cy="68" r="12" fill="#137333"/>
+          <text x="600" y="72" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">✓</text>
+        </g>
+        <line x1="531" y1="64" x2="549" y2="54" stroke="#1A73E8" stroke-width="1.5" class="svg-flow"/>
+        <line x1="531" y1="68" x2="549" y2="70" stroke="#1A73E8" stroke-width="1.5" class="svg-flow"/>
+        <line x1="531" y1="72" x2="549" y2="86" stroke="#1A73E8" stroke-width="1.5" class="svg-flow"/>
+        <line x1="566" y1="54" x2="588" y2="65" stroke="#137333" stroke-width="1.5" class="svg-flow-green"/>
+        <line x1="566" y1="70" x2="588" y2="68" stroke="#137333" stroke-width="1.5" class="svg-flow-green"/>
+        <line x1="566" y1="86" x2="588" y2="72" stroke="#137333" stroke-width="1.5" class="svg-flow-green"/>
+        <text x="560" y="109" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#1F1F1F">Breadth + Audit</text>
         <text x="560" y="126" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">Parallel specialists +</text>
         <text x="560" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#526477">independent verifier</text>
       </svg>
@@ -2598,7 +3013,30 @@
   const items = document.querySelectorAll('.check-item');
   const pill = document.getElementById('progressPill');
 
-  function updateChecklist() {
+  function burstConfetti(anchorEl) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !anchorEl) return;
+    const rect = anchorEl.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const colors = ['#4285F4', '#EA4335', '#FBBC04', '#34A853'];
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('span');
+      p.className = 'm3-confetti';
+      const angle = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.35;
+      const dist = 42 + Math.random() * 64;
+      p.style.left = cx + 'px';
+      p.style.top = cy + 'px';
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+      p.style.setProperty('--dy', Math.round(Math.sin(angle) * dist - 18) + 'px');
+      p.style.setProperty('--rot', Math.round((Math.random() - 0.5) * 540) + 'deg');
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1200);
+    }
+  }
+
+  let wasAllDone = false;
+  function updateChecklist(fromClick = false) {
     let count = 0;
     items.forEach(item => {
       const done = !!saved[item.dataset.id];
@@ -2609,16 +3047,18 @@
     const allDone = count === items.length && items.length > 0;
     pill.textContent = allDone ? `All ${items.length} Done! ✓` : `${count} / ${items.length} done`;
     pill.classList.toggle('all-done', allDone);
+    if (fromClick && allDone && !wasAllDone) burstConfetti(pill);
+    wasAllDone = allDone;
   }
 
   items.forEach(item => {
     item.addEventListener('click', () => {
       saved[item.dataset.id] = !saved[item.dataset.id];
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch {}
-      updateChecklist();
+      updateChecklist(true);
     });
   });
-  updateChecklist();
+  updateChecklist(false);
 
   // 5. Scroll-Triggered Staggered Reveal (IntersectionObserver with eager margin + jump safety)
   const revealTargets = Array.from(document.querySelectorAll('main .card, main .figure-card, main .diagram-wrap, main .tool-card, main details.accordion'));
@@ -2646,14 +3086,22 @@
     revealVisibleNow();
   }
 
-  // 6. Active Nav Pill Horizontal Sync (Never Hijacks Vertical Scroll) + Edge Fades + Progress Bar + FAB
+  // 6. Active Nav Pill Sliding Indicator + Horizontal Sync (Never Hijacks Vertical Scroll) + Edge Fades + Progress Bar + FAB
   const navRail = document.getElementById('navRail');
   const navScroll = document.getElementById('navScroll');
+  const navIndicator = document.getElementById('navIndicator');
   const navPills = Array.from(document.querySelectorAll('.nav-pill'));
   const sections = ['intro', 'setup', 'plugins', 'commands', 'playbooks', 'mini-apps', 'automations', 'gems', 'whats-next', 'try-it'].map(id => document.getElementById(id));
   const progressBar = document.getElementById('readProgress');
   const fab = document.getElementById('backToTop');
   let lastActive = 'intro';
+
+  function moveNavIndicator(pillEl) {
+    if (!navIndicator || !pillEl) return;
+    navIndicator.style.width = pillEl.offsetWidth + 'px';
+    navIndicator.style.transform = `translateX(${pillEl.offsetLeft}px)`;
+    navIndicator.classList.add('ready');
+  }
 
   function updateNavFades() {
     if (!navRail || !navScroll) return;
@@ -2664,7 +3112,11 @@
 
   if (navScroll) {
     navScroll.addEventListener('scroll', updateNavFades, { passive: true });
-    window.addEventListener('resize', updateNavFades, { passive: true });
+    window.addEventListener('resize', () => {
+      updateNavFades();
+      const active = navPills.find(p => p.classList.contains('active'));
+      if (active) moveNavIndicator(active);
+    }, { passive: true });
     updateNavFades();
   }
 
@@ -2675,6 +3127,25 @@
     const targetLeft = pillEl.offsetLeft - (navScroll.clientWidth - pillEl.offsetWidth) / 2;
     navScroll.scrollTo({ left: Math.max(0, Math.min(maxScroll, targetLeft)), behavior: 'smooth' });
   }
+
+  function setActiveNav(sectionId) {
+    navPills.forEach(p => {
+      const isActive = p.getAttribute('href') === '#' + sectionId;
+      p.classList.toggle('active', isActive);
+      if (isActive) {
+        moveNavIndicator(p);
+        centerActivePill(p);
+      }
+    });
+  }
+
+  navPills.forEach(p => {
+    p.addEventListener('click', () => {
+      const targetId = p.getAttribute('href').slice(1);
+      lastActive = targetId;
+      setActiveNav(targetId);
+    });
+  });
 
   function onScroll() {
     const scrollTop = window.scrollY;
@@ -2697,19 +3168,108 @@
     }
     if (current !== lastActive) {
       lastActive = current;
-      navPills.forEach(p => {
-        const isActive = p.getAttribute('href') === '#' + current;
-        p.classList.toggle('active', isActive);
-        if (isActive) centerActivePill(p);
-      });
+      setActiveNav(current);
     }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+  requestAnimationFrame(() => setActiveNav(lastActive));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      const active = navPills.find(p => p.classList.contains('active'));
+      if (active) moveNavIndicator(active);
+    });
+  }
 
   if (fab) {
     fab.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
+
+  // 7. Animated Slash Command Menu Preview (Cycles cleanly through all 5 commands)
+  (function initSlashMenuDemo() {
+    const hi = document.getElementById('slashHighlight');
+    const rows = Array.from(document.querySelectorAll('.svg-cmd-row'));
+    if (!hi || !rows.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let idx = 0;
+    function applyRow(i) {
+      hi.style.transform = `translateY(${i * 21}px)`;
+      rows.forEach((r, ri) => {
+        const texts = r.querySelectorAll('text');
+        if (texts[0]) texts[0].setAttribute('fill', ri === i ? '#FFFFFF' : '#1A73E8');
+        if (texts[1]) texts[1].setAttribute('fill', ri === i ? '#FFFFFF' : '#526477');
+      });
+    }
+    setInterval(() => {
+      idx = (idx + 1) % rows.length;
+      applyRow(idx);
+    }, 2300);
+  })();
+
+  // 8. Live Animated ARF Drawdown Simulator SVG (Smoothly morphs sliders, bars & € figures)
+  (function initArfDemo() {
+    const btn = document.getElementById('arfToggleBtn');
+    const lbl = document.getElementById('arfScenarioLabel');
+    if (!btn || !lbl) return;
+    const scenarios = [
+      {
+        name: 'Scenario: Balanced 5%',
+        pot: '€450,000', potW: 128,
+        draw: '5.0% / yr', drawW: 96,
+        fee: '0.85%', feeW: 76,
+        inc: '€22,500 / yr', end: '€386,400',
+        bars: [50, 47, 43, 38, 34, 29]
+      },
+      {
+        name: 'Scenario: Cautious 4%',
+        pot: '€450,000', potW: 128,
+        draw: '4.0% / yr', drawW: 62,
+        fee: '0.75%', feeW: 60,
+        inc: '€18,000 / yr', end: '€468,900',
+        bars: [50, 51, 52, 53, 52, 50]
+      },
+      {
+        name: 'Scenario: Director €650k',
+        pot: '€650,000', potW: 174,
+        draw: '5.5% / yr', drawW: 118,
+        fee: '0.65%', feeW: 48,
+        inc: '€35,750 / yr', end: '€542,100',
+        bars: [56, 54, 51, 47, 43, 38]
+      }
+    ];
+    let cur = 0;
+    function applyScenario(s) {
+      lbl.textContent = s.name;
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const setSlider = (fillId, knobId, w) => {
+        const f = document.getElementById(fillId), k = document.getElementById(knobId);
+        if (f) f.setAttribute('width', w);
+        if (k) k.setAttribute('cx', 36 + w);
+      };
+      setTxt('arfPotVal', s.pot); setSlider('arfPotFill', 'arfPotKnob', s.potW);
+      setTxt('arfDrawVal', s.draw); setSlider('arfDrawFill', 'arfDrawKnob', s.drawW);
+      setTxt('arfFeeVal', s.fee); setSlider('arfFeeFill', 'arfFeeKnob', s.feeW);
+      setTxt('arfIncVal', s.inc); setTxt('arfEndVal', s.end);
+      s.bars.forEach((h, i) => {
+        const b = document.getElementById('arfBar' + i);
+        if (b) { b.setAttribute('y', 178 - h); b.setAttribute('height', h); }
+      });
+    }
+    let timer = null;
+    function startCycle() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      clearInterval(timer);
+      timer = setInterval(() => {
+        cur = (cur + 1) % scenarios.length;
+        applyScenario(scenarios[cur]);
+      }, 3600);
+    }
+    btn.addEventListener('click', () => {
+      cur = (cur + 1) % scenarios.length;
+      applyScenario(scenarios[cur]);
+      startCycle();
+    });
+    startCycle();
+  })();
 </script>
 <button class="m3-fab" id="backToTop" aria-label="Back to top" title="Back to top">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
