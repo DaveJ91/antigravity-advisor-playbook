@@ -1004,37 +1004,46 @@
       </div>
     </div>
 
-    <!-- Playbook E: Calls -->
+    <!-- Playbook E: Inbox, Meetings & Calls -->
     <div class="card ice">
-      <span class="tag">Handling Calls</span>
-      <h3><span class="badge gold">E</span> Pre-Call Briefings &amp; Post-Call File Notes</h3>
+      <span class="tag">Inbox, Meetings &amp; Calls</span>
+      <h3><span class="badge gold">E</span> Tame Your Inbox, Book Meetings &amp; Nail Every Call</h3>
       <ul class="clean">
-        <li><strong>2-Minute Pre-Call Brief:</strong> Tap copy below before any client or advisor call to refresh every detail instantly.</li>
-        <li><strong>Post-Call Notes (<span class="kbd">Ctrl + M</span>):</strong> Dictate rough notes right after hanging up (or drop in a call transcript) &rarr; Antigravity writes dated suitability file notes, reminders, and a calm follow-up email draft.</li>
+        <li><strong>Inbox Management (Draft-Only):</strong> Sort unread Gmail into <em>Urgent / Solicitor / Client / Provider / Noise</em>, flag anything waiting 48+ hours, and queue calm draft replies ready for your approval.</li>
+        <li><strong>Setting Up Meetings &amp; Calls:</strong> Ask Antigravity to check your <strong>Google Calendar</strong> for open slots, email options to the client or solicitor, send the invite once confirmed, and add a 15-minute prep block beforehand.</li>
+        <li><strong>Before &amp; After Calls:</strong> Get a 2-minute pre-call brief from Gmail + client folders, then dictate rough notes (<span class="kbd">Ctrl + M</span>) after hanging up to generate dated suitability file notes, follow-up reminders, and a confirmation email draft.</li>
       </ul>
       <div class="prompt-box">
         <div class="prompt-top">
-          <span class="prompt-label">Pre-Call Prompt</span>
+          <span class="prompt-label">Inbox &amp; Calendar Prompt</span>
+          <button class="copy-btn" data-copy>Copy Prompt</button>
+        </div>
+        <p class="prompt-text">Scan my unread Gmail from the last 48 hours and group into: (1) Urgent / Deadlines / Solicitors, (2) Client queries, (3) Provider updates, and (4) Low-priority clutter. Draft calm replies for groups 1–2 in Gmail Drafts (never send). Also check my Google Calendar next week for three 30-min call slots between 10am and 4pm to offer [Name].</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Pre-Call Brief Prompt</span>
           <button class="copy-btn" data-copy>Copy Prompt</button>
         </div>
         <p class="prompt-text">Check Gmail and this client’s folder—give me a 1-page pre-call brief: current pension/investment pots, promises from our last meeting, open provider chases, and 3 smart questions to raise today.</p>
       </div>
     </div>
 
-    <!-- Playbook F: Marketing & BD -->
+    <!-- Playbook F: Attracting Clients & BD -->
     <div class="card ice">
-      <span class="tag">Growth &amp; Outreach</span>
-      <h3><span class="badge gold">F</span> Marketing &amp; Business Development</h3>
+      <span class="tag">Attracting Clients &amp; Growth</span>
+      <h3><span class="badge gold">F</span> Attract Clients, Build Referrals &amp; Stay Visible</h3>
       <ul class="clean">
-        <li><strong>Content in Minutes:</strong> Turn any pension, Budget, or market update into a plain-English LinkedIn post, client newsletter, seminar outline, or Canva graphic (via the Canva plugin).</li>
-        <li><strong>Warm Outreach:</strong> Draft tailored check-ins for dormant prospects, annual review invites, or concise briefings for local Irish accountants &amp; solicitors (introducers).</li>
+        <li><strong>Turn Everyday Questions Into Content:</strong> Whenever a client asks a great pension, retirement, or Budget question, dictate your answer for 60 seconds and let Antigravity turn it into a plain-English LinkedIn post, client newsletter, short video script, or Canva visual.</li>
+        <li><strong>Introducer &amp; Referral Engine:</strong> Send helpful 3-bullet quarterly tax/pension briefings to local Irish accountants &amp; solicitors, re-engage dormant leads with non-salesy check-ins, and turn anonymised client wins into clear 1-page case studies.</li>
+        <li><strong>Workshops &amp; Client Reviews:</strong> Draft seminar slide outlines (via Google Slides/Canva), invitation emails, and warm annual-review reminders in minutes.</li>
       </ul>
       <div class="prompt-box">
         <div class="prompt-top">
-          <span class="prompt-label">Marketing Prompt</span>
+          <span class="prompt-label">Client-Attraction Prompt</span>
           <button class="copy-btn" data-copy>Copy Prompt</button>
         </div>
-        <p class="prompt-text">Turn the attached Budget/pension update into: (1) a clear, non-jargon 180-word LinkedIn post for Irish business owners, (2) a warm 3-bullet client newsletter section, and (3) a short introducer email I can send to local accountants.</p>
+        <p class="prompt-text">Turn this pension/Budget update into: (1) a plain-English 180-word LinkedIn post for Irish business owners and pre-retirees, (2) a warm 3-bullet client newsletter section with a gentle call-to-book a review, and (3) a helpful briefing email I can send to local accountants and solicitors to spark referrals.</p>
       </div>
     </div>
 
@@ -1077,23 +1086,28 @@
     <!-- 1. Automations & Reminders -->
     <div class="card">
       <span class="tag">Runs While You Sleep</span>
-      <h3>1. Scheduled Helpers &amp; Reminders &mdash; <span class="cmd">/automation</span> &amp; <span class="cmd">/schedule</span></h3>
-      <p>Use <span class="cmd">/automation</span> (or <strong>Automations &rarr; Create with Prompt</strong>) for recurring daily/weekly routines, or <span class="cmd">/schedule</span> for one-off reminders inside a chat (e.g., <em>“/schedule in 2 hours remind me to chase the pension transfer”</em>). Connected to <strong>Google Calendar</strong>, it can also block prep time.</p>
-      <div class="grid-responsive cols-3" style="margin-top: 10px;">
+      <h3>1. Reminders &amp; Scheduled Tasks &mdash; <span class="cmd">/schedule</span> &amp; <span class="cmd">/automation</span></h3>
+      <p>Stop keeping deadlines in your head. Use <span class="cmd">/schedule</span> for instant <strong>one-off reminders</strong> inside any chat (e.g., <em>“/schedule in 3 days check if [Name] replied—if not, draft a polite follow-up”</em> or <em>“/schedule at 3:30pm remind me to ring the pension provider”</em>). Use <span class="cmd">/automation</span> (or <strong>Automations &rarr; Create with Prompt</strong>) for <strong>recurring scheduled tasks</strong> that run daily or weekly:</p>
+      <div class="grid-responsive cols-2" style="margin-top: 10px;">
         <div class="mini-card">
           <div class="mini-time">Weekdays &bull; 7:30 AM</div>
-          <div class="mini-title">Priority Inbox &amp; Deadlines</div>
-          <p>Scans Gmail &amp; Calendar for urgent client, provider, and solicitor deadlines. Writes a 1-page morning brief + reply drafts (never sends).</p>
+          <div class="mini-title">Inbox Triage &amp; Deadlines</div>
+          <p>Scans Gmail &amp; Calendar for urgent client, provider, and solicitor emails. Writes a 1-page morning brief + reply drafts (never sends).</p>
         </div>
         <div class="mini-card">
-          <div class="mini-time">Daily &bull; 8:00 AM</div>
+          <div class="mini-time">Mondays &bull; 8:00 AM</div>
+          <div class="mini-title">Week-Ahead Meetings &amp; Prep</div>
+          <p>Reviews every call on your Google Calendar for the week, pulls key notes from each client folder, and flags any missing docs ahead of time.</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-time">Daily &bull; 8:15 AM</div>
           <div class="mini-title">New Policy &amp; Statement Intake</div>
           <p>Checks your Drive or local intake folder for newly added PDFs, summarizes each one, and logs dates &amp; values into your Master File.</p>
         </div>
         <div class="mini-card">
           <div class="mini-time">Fridays &bull; 3:00 PM</div>
           <div class="mini-title">Provider Chasers &amp; Open Loops</div>
-          <p>Reviews sent emails to providers, platforms, and external advisors, flags who hasn’t replied, and drafts Monday morning chasers.</p>
+          <p>Reviews sent emails to providers, platforms, and external advisors, flags who hasn’t replied, and drafts polite Monday chasers.</p>
         </div>
       </div>
       <p style="margin-top: 10px; font-size: 13.5px; color: var(--muted);"><strong>One-minute check:</strong> Always say <em>yes</em> to the guided test run so permissions are saved, flip <strong>Paused &rarr; On</strong>, and click <strong>Run Now</strong> once to verify.</p>
@@ -1313,6 +1327,19 @@
         <p>Whenever you fix how Antigravity formats dates, euro amounts, or cautious advisory tone, run <span class="cmd">/learn</span> so it saves the preference automatically. On long chats that slow down, type <span class="cmd">/compact</span> to tidy memory cleanly without losing key facts. Also try picking <strong>Orchestrator</strong> in the model picker (<span class="kbd">Ctrl + /</span>) for fast, high-accuracy multi-file work.</p>
       </div>
     </details>
+
+    <!-- Eliminating Everyday Friction -->
+    <div class="card gold" style="margin-top: 14px;">
+      <h3>5 Habits That Eliminate Everyday Friction</h3>
+      <p style="font-size: 14px;">The biggest win isn’t one fancy prompt—it’s removing the tiny daily drag that drains your energy:</p>
+      <ul class="clean">
+        <li><strong>Talk, don’t type:</strong> Use <span class="kbd">Ctrl + M</span> on PC or your phone mic while walking, gardening, or hands-free in the car. Messy spoken thoughts turn into clean emails, reminders, and file notes.</li>
+        <li><strong>Never stare at a blank page:</strong> Give Antigravity 3 rough bullet points (<em>“Say X, keep it warm, ask for their latest pension statement”</em>) and edit the draft instead of writing from scratch.</li>
+        <li><strong>Dump first, organise later:</strong> Drop messy PDFs, letters, and screenshots into one folder and tell Antigravity to rename, date-sort, and summarise the whole pile for you.</li>
+        <li><strong>Stop copy-pasting between apps:</strong> Connect Gmail, Calendar, Drive, Docs, and Canva once—then let Antigravity read your inbox, check free slots, and save drafts directly where you work.</li>
+        <li><strong>Offload memory immediately:</strong> The moment a follow-up pops into your head, type <span class="cmd">/schedule</span> (<em>“in 4 days check if the provider replied”</em>) so your brain stays clear.</li>
+      </ul>
+    </div>
 
     <!-- Quality Check -->
     <div class="card sage" style="margin-top: 14px;">
